@@ -1,0 +1,73 @@
+START HERE - FIRST RUN IN A NEW FOLDER (28 December 2026)
+=========================================================
+Run everything inside the new folder. No step here downloads anything.
+Already set up? See _reference.txt and __sharescan_llm_guide.txt for operational commands. Every action is a named --option; run each script with --help for examples.
+Stop at the first step that does not give the expected answer and send me the text.
+
+1  FOLDER
+   Make the new folder and unpack the zip into it. Make a folder called database inside it.
+   With no scan or download running, copy datalayer.sqlite, datalayer.sqlite-wal and datalayer.sqlite-shm into database.
+   Copy all the ones that exist, together. The old folder keeps its own copy, untouched.
+
+       NEW\scan.py, NEW\tests\, NEW\docs\ ...
+       NEW\database\datalayer.sqlite  (-wal, -shm)
+
+2  LIBRARIES
+   Install these:
+	# Versions pinned with python download.py --freeze on 2026-12-24 (Termux, Python 3.13).
+	python -m pip install pandas==3.1.2
+	python -m pip install numpy==2.4.4
+	python -m pip install yfinance==1.9.0
+	python -m pip install exchange-calendars
+	python -m pip install openpyxl
+	python -m pip install pytest==9.2.0
+	python -m pip install pytest-xdist
+
+3  DATABASE COPY
+       python -c "import sqlite3; c=sqlite3.connect('file:database/datalayer.sqlite?mode=rw',uri=True); print(c.execute('PRAGMA quick_check').fetchone()[0]); c.close()"
+   Expect: ok.   It can take a few minutes.
+
+4  TESTS
+       python -m pytest -q -n 4
+   Expect: all passed. They use made-up data and never open your database.
+
+5  MAKE THE WATCHLIST
+       python scan.py --run
+   Expect: a ranking on screen, and either "Identical to snapshot N" (nothing has changed, a good sign) or a new scan number.
+
+6  SEE THE WATCHLIST
+       python scan.py --view              the last scan: the best 30, flagged shares left out
+       python scan.py --view --top 50     more of them
+       python scan.py --list              every stored scan
+       python scan.py --view 34           the watchlist of scan 34
+       python scan.py --view 34 --full    its full report, with flagged and skipped shares
+
+7  IF STEP 5 GAVE A NEW SCAN NUMBER
+   Compare it with the last scan before it:
+       python ut_scan.py --compare OLDNUMBER NEWNUMBER
+   With the same database and the same code there should be no changes.
+
+8  SAVE THE CODE
+       python ut_pack.py
+   Expect: backup_yymmdd_hhmmss.zip in the archive folder. Only code, tests and docs go in.
+   Add --tests to run the tests first. Add --full to put the database folder in too: archive/full_yymmdd_hhmmss.zip,
+   large and slow, backups left out. To put a zip back:
+       python ut_unpack.py --name NAME.zip      shows what would change, writes nothing
+       python ut_unpack.py --name NAME.zip --apply  saves the current code, then writes
+   Add --full to bring the database back too; it never replaces one that is there.
+
+THE SEVEN UTILITIES
+   ut_ticker.py     universe: export and import the ticker list                       changes the tickers table (--apply)
+   ut_tick.py       price rows: export, fix, accept, exclude, drop                    changes the bars table (--apply)
+   ut_scan.py       stored scans: compare, pin, delete; look at indicators            uses scan_data.py and scan_store.py
+   ut_setting.py    show or change one setting                                        changes the settings table (--apply)
+   ut_download.py   what each price source returns, next to what is stored            uses dl_providers.py and dl_fallback.py; goes online
+   ut_pack.py       save code, tests and docs as one zip                              database only with --full
+   ut_unpack.py     put such a zip into the project folder (dry run unless --apply)   database only with --full, never replaces one
+   None of the core scripts needs any of them.
+
+GOOD TO KNOW
+   Scores are 0-1 now. They were 0-100; the order is the same. Old stored scans are not changed, only shown as 0-1.
+   Windows of every rule:   python scan.py --tests
+   Change one (saves a new version, which --run then uses; the old version stays):
+       python scan.py --clone --window p_mom20=10

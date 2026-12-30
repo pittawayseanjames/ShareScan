@@ -1,0 +1,961 @@
+Ticker,Name,Category,Currency,Price_Unit,Instrument_Type,Sector,Benchmark,PeerGroup,ISIN,Excluded
+III.L,3i,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00B1YW4409,0
+ABDN.L,Aberdeen Group,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00BF8Q6K64,0
+ADM.L,Admiral Group,FTSE 100,GBP,,Stock,Non-life Insurance,ISF.L,FTSE 100 Stock,GB00B02J6398,0
+AAF.L,Airtel Africa,FTSE 100,GBP,,Stock,Telecommunications Service Providers,ISF.L,FTSE 100 Stock,GB00BKDRYJ47,0
+ALW.L,Alliance Witan,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00B11V7W98,0
+AAL.L,Anglo American plc,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,GB00BTK05J60,0
+ANTO.L,Antofagasta plc,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,GB0000456144,0
+ABF.L,Associated British Foods,FTSE 100,GBP,,Stock,Food Producers,ISF.L,FTSE 100 Stock,GB0006731235,0
+AZN.L,AstraZeneca,FTSE 100,GBP,,Stock,"Pharmaceuticals, Biotechnology and Marijuana Producers",ISF.L,FTSE 100 Stock,GB0009895292,0
+AUTO.L,Autotrader Group,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00BVYVFW23,0
+AV.L,Aviva,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB00BPQY8M80,0
+BAB.L,Babcock International,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB0009697037,0
+BA.L,BAE Systems,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB0002634946,0
+BBY.L,Balfour Beatty,FTSE 100,GBP,,Stock,Construction and Materials,ISF.L,FTSE 100 Stock,GB0000961622,0
+BARC.L,Barclays,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0031348658,0
+BTRW.L,Barratt Redrow,FTSE 100,GBP,,Stock,Household Goods and Home Construction,ISF.L,FTSE 100 Stock,GB0000811801,0
+BP.L,BP,FTSE 100,GBP,,Stock,Non-Renewable Energy,ISF.L,FTSE 100 Stock,GB0007980591,0
+BATS.L,British American Tobacco,FTSE 100,GBP,,Stock,Tobacco,ISF.L,FTSE 100 Stock,GB0002875804,0
+BLND.L,British Land,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB0001367019,0
+BT-A.L,BT Group,FTSE 100,GBP,,Stock,Telecommunications Service Providers,ISF.L,FTSE 100 Stock,GB0030913577,0
+BNZL.L,Bunzl,FTSE 100,GBP,,Stock,General Industrials,ISF.L,FTSE 100 Stock,GB00B0744B38,0
+BRBY.L,Burberry Group,FTSE 100,GBP,,Stock,Personal Goods,ISF.L,FTSE 100 Stock,GB0031743007,0
+CNA.L,Centrica,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00B033F229,0
+CCEP.L,Coca-Cola Europacific Partners,FTSE 100,GBP,,Stock,Beverages,ISF.L,FTSE 100 Stock,GB00BDCPN049,0
+CCH.L,Coca-Cola HBC,FTSE 100,GBP,,Stock,Beverages,ISF.L,FTSE 100 Stock,CH0198251305,0
+CPG.L,Compass Group,FTSE 100,USD,,Stock,Consumer Services,ISF.L,FTSE 100 Stock,GB00BD6K4575,0
+CCC.L,Computacenter,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00BV9FP302,0
+CTEC.L,Convatec,FTSE 100,GBP,,Stock,Medical Equipment and Services,ISF.L,FTSE 100 Stock,GB00BD3VFW73,0
+CRDA.L,Croda International,FTSE 100,GBP,,Stock,Chemicals,ISF.L,FTSE 100 Stock,GB00BJFFLV09,0
+DCC.L,DCC Energy,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,IE0002424939,0
+DGE.L,Diageo,FTSE 100,GBP,,Stock,Beverages,ISF.L,FTSE 100 Stock,GB0002374006,0
+DPLM.L,Diploma,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB0001826634,0
+EZJ.L,EasyJet,FTSE 100,GBP,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,GB00B7KR2P84,0
+EDV.L,Endeavour Mining,FTSE 100,GBP,,Stock,Precious Metals and Mining,ISF.L,FTSE 100 Stock,GB00BL6K5J42,0
+EXPN.L,Experian,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB00B19NLV48,0
+FCIT.L,F & C Investment Trust,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00BS88V647,0
+FRES.L,Fresnillo plc,FTSE 100,GBP,,Stock,Precious Metals and Mining,ISF.L,FTSE 100 Stock,GB00B2QPKJ12,0
+GAW.L,Games Workshop,FTSE 100,GBP,,Stock,Leisure Goods,ISF.L,FTSE 100 Stock,GB0003718474,0
+GLEN.L,Glencore,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,JE00B4T3BW64,0
+GSK.L,GSK plc,FTSE 100,GBP,,Stock,"Pharmaceuticals, Biotechnology and Marijuana Producers",ISF.L,FTSE 100 Stock,GB00BN7SWP63,0
+HLN.L,Haleon,FTSE 100,GBP,,Stock,"Pharmaceuticals, Biotechnology and Marijuana Producers",ISF.L,FTSE 100 Stock,GB00BMX86B70,0
+HLMA.L,Halma plc,FTSE 100,GBP,,Stock,Electronic and Electrical Equipment,ISF.L,FTSE 100 Stock,GB0004052071,0
+HSX.L,Hiscox,FTSE 100,GBP,,Stock,Non-life Insurance,ISF.L,FTSE 100 Stock,BMG4593F1389,0
+HWDN.L,Howdens Joinery,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB0005576813,0
+HSBA.L,HSBC,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0005405286,0
+ICG.L,ICG,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00BYT1DJ19,0
+IHG.L,IHG Hotels & Resorts,FTSE 100,USD,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,GB00BHJYC057,0
+IMI.L,IMI,FTSE 100,GBP,,Stock,Electronic and Electrical Equipment,ISF.L,FTSE 100 Stock,GB00BGLP8L22,0
+IMB.L,Imperial Brands,FTSE 100,GBP,,Stock,Tobacco,ISF.L,FTSE 100 Stock,GB0004544929,0
+INF.L,Informa,FTSE 100,GBP,,Stock,Media,ISF.L,FTSE 100 Stock,GB00BMJ6DW54,0
+IAG.L,International Airlines Group,FTSE 100,GBP,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,ES0177542018,0
+ITRK.L,Intertek,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB0031638363,0
+INVP.L,Investec,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB00B17BBQ50,0
+ITH.L,Ithaca Energy,FTSE 100,GBP,,Stock,Non-Renewable Energy,ISF.L,FTSE 100 Stock,GB00BPJHV584,0
+JD.L,JD Sports,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB00BM8Q5M07,0
+BGEO.L,Lion Finance Group,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB00BF4HYT85,0
+KGF.L,Kingfisher plc,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB0033195214,0
+LAND.L,Land Securities,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00BYW0PQ60,0
+LGEN.L,Legal & General,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB0005603997,0
+LLOY.L,Lloyds Banking Group,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0008706128,0
+LMP.L,LondonMetric Property,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00B4WFW713,0
+LSEG.L,London Stock Exchange Group,FTSE 100,GBP,,Stock,Finance and Credit Services,ISF.L,FTSE 100 Stock,GB00B0SWJX34,0
+MNG.L,M&G,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00BKFB1C65,0
+MKS.L,Marks & Spencer,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB0031274896,0
+MRO.L,Melrose Industries,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB00BNGDN821,0
+MTLN.L,Metlen Energy & Metals,FTSE 100,EUR,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00BTQGS779,0
+NG.L,National Grid plc,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00BDR05C01,0
+NWG.L,NatWest Group,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB00BM8PJY71,0
+NXT.L,Next plc,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB0032089863,0
+PSON.L,Pearson plc,FTSE 100,GBP,,Stock,Media,ISF.L,FTSE 100 Stock,GB0006776081,0
+PSH.L,Pershing Square Holdings,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GG00BPFJTF46,0
+PCT.L,Polar Capital Technology Trust,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00BR3YV268,0
+PRU.L,Prudential plc,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB0007099541,0
+RKT.L,Reckitt,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00BSZBP530,0
+REL.L,RELX,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00B2B0DG97,0
+RTO.L,Rentokil Initial,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB00B082RF11,0
+RIO.L,Rio Tinto,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,GB0007188757,0
+RR.L,Rolls-Royce Holdings,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB00B63H8491,0
+SGE.L,Sage Group,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00B8C3BL03,0
+SBRY.L,Sainsbury's,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00B019KW72,0
+SMT.L,Scottish Mortgage Investment Trust,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00BLDYK618,0
+SGRO.L,Segro,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00B5ZN1N88,0
+SVT.L,Severn Trent,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00B1FH8J72,0
+SHEL.L,Shell plc,FTSE 100,GBP,,Stock,Non-Renewable Energy,ISF.L,FTSE 100 Stock,GB00BP6MXD84,0
+SMIN.L,Smiths Group,FTSE 100,GBP,,Stock,General Industrials,ISF.L,FTSE 100 Stock,GB00B1WY2338,0
+SN.L,Smith & Nephew,FTSE 100,GBP,,Stock,Medical Equipment and Services,ISF.L,FTSE 100 Stock,GB0009223206,0
+SPX.L,Spirax Group,FTSE 100,GBP,,Stock,Industrial Engineering,ISF.L,FTSE 100 Stock,GB00BWFGQN14,0
+SSE.L,SSE plc,FTSE 100,GBP,,Stock,Electricity,ISF.L,FTSE 100 Stock,GB0007908733,0
+STAN.L,Standard Chartered,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0004082847,0
+SDLF.L,Standard Life,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB00BGXQNP29,0
+STJ.L,St. James's Place,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB0007669376,0
+TSCO.L,Tesco,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00BLGZ9862,0
+BBOX.L,Tritax Big Box REIT,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00BG49KP99,0
+ULVR.L,Unilever,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00BVZK7T90,0
+UU.L,United Utilities,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00B39J2M42,0
+VOD.L,Vodafone Group,FTSE 100,GBP,,Stock,Telecommunications Service Providers,ISF.L,FTSE 100 Stock,GB00BH4HKS39,0
+WEIR.L,Weir,FTSE 100,GBP,,Stock,Industrial Engineering,ISF.L,FTSE 100 Stock,GB0009465807,0
+WTB.L,Whitbread,FTSE 100,GBP,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,GB00B1KJJ408,0
+WPP.L,WPP,FTSE 100,GBP,,Stock,Media,ISF.L,FTSE 100 Stock,JE00B8KF9B49,0
+AMC.L,Airtel Mobile Commerce,FTSE 100,GBP,,Stock,Finance and Credit Services,ISF.L,FTSE 100 Stock,NL0015074C60,0
+IGG.L,IG Group,FTSE 250,GBP,,Stock,Investment Banking and Brokerage Services,VMID.L,FTSE 250 Stock,,0
+3IN.L,3i Infrastructure,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,JE00BF5FX167,0
+FOUR.L,4imprint,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB0006640972,0
+AAS.L,Aberdeen Asia Focus,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMF19B58,0
+ASL.L,Aberforth Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0000066554,0
+AEP.L,AEP Plantations,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00BWPD4D87,0
+ALFA.L,Alfa Financial Software,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00BDHXPG30,0
+ATT.L,Allianz Technology Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BNG2M159,0
+AMRQ.L,Amaroq,FTSE 250,GBP,,Stock,Industrial Metals and Mining,VMID.L,FTSE 250 Stock,CA02311U1030,0
+AO.L,AO World,FTSE 250,GBP,,Stock,Retail,VMID.L,FTSE 250 Stock,GB00BJTNFH41,0
+APN.L,Applied Nutrition,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00BPVDXX64,0
+ASHM.L,Ashmore Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B132NW22,0
+AIE.L,Ashoka India Equity Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BF50VS41,0
+ASC.L,ASOS,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB0030927254,0
+ATYM.L,Atalaya Mining,FTSE 250,GBP,,Stock,Industrial Metals and Mining,VMID.L,FTSE 250 Stock,CY0106002112,0
+ATG.L,Auction Technology Group,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00BMVQDZ64,0
+AGT.L,AVI Global Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BLH3CY60,0
+AVON.L,Avon Technologies,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,GB0000667013,0
+BME.L,B&M,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,JE00BVSYJW51,0
+BGFD.L,Baillie Gifford Japan Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0000485838,0
+USA.L,Baillie Gifford US Growth Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BDFGHW41,0
+BCG.L,Baltic Classifieds,FTSE 250,EUR,,Stock,Consumer Digital Services,VMID.L,FTSE 250 Stock,GB00BN44P254,0
+BNKR.L,Bankers Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BN4NDR39,0
+BAG.L,A.G. Barr,FTSE 250,GBP,,Stock,Beverages,VMID.L,FTSE 250 Stock,GB00B6XZKY75,0
+AJB.L,AJ Bell,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BFZNLB60,0
+BWY.L,Bellway,FTSE 250,GBP,,Stock,Home Construction,VMID.L,FTSE 250 Stock,GB0000904986,0
+BKG.L,Berkeley Group Holdings,FTSE 250,GBP,,Stock,Household goods & home construction,VMID.L,FTSE 250 Stock,GB00BP0RGD03,0
+BHMG.L,BH Macro,FTSE 250,GBP,,Investment Trust,Hedge Funds,VMID.L,FTSE 250 Trust,GG00BQBFY362,0
+BYG.L,Big Yellow Group,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB0002869419,0
+BPCR.L,Biopharma Credit,FTSE 250,USD,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BDGKMY29,0
+BRGE.L,BlackRock Greater Europe Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B01RDH75,0
+BRSC.L,BlackRock Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BWQGKH23,0
+BRWM.L,BlackRock World Mining Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0005774855,0
+BMY.L,Bloomsbury Publishing,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB0033147751,0
+BOY.L,Bodycote,FTSE 250,GBP,,Stock,Industrial Engineering,VMID.L,FTSE 250 Stock,GB00B3FLWH99,0
+BREE.L,Breedon Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB00BM8NFJ84,0
+BPT.L,Bridgepoint Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BND88V85,0
+BUT.L,Brunner Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0001490001,0
+BYIT.L,Bytes Technology Group,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00BMH18Q19,0
+CLDN.L,Caledonia Investments,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BTNQ8K38,0
+CGT.L,Capital Gearing Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BT66KP92,0
+CWR.L,Ceres Power,FTSE 250,GBP,,Stock,Alternative Energy,VMID.L,FTSE 250 Stock,GB00BG5KQW09,0
+CHG.L,Chemring Group,FTSE 250,GBP,,Stock,Aerospace & Defence,VMID.L,FTSE 250 Stock,GB00B45C9X44,0
+CSN.L,Chesnara,FTSE 250,GBP,,Stock,Life Insurance,VMID.L,FTSE 250 Stock,GB00B00FPT80,0
+CTY.L,City of London Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0001990497,0
+CKN.L,Clarkson,FTSE 250,GBP,,Stock,Industrial Transportation,VMID.L,FTSE 250 Stock,GB0002018363,0
+CBG.L,Close Brothers Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB0007668071,0
+CMCX.L,CMC Markets,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B14SKR37,0
+COA.L,Coats Group,FTSE 250,GBP,,Stock,Consumer Staples,VMID.L,FTSE 250 Stock,GB00B4YZN328,0
+CORD.L,Cordiant Digital Infrastructure,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BMC7TM77,0
+COST.L,Costain Group,FTSE 250,GBP,,Stock,Engineering and Construction,VMID.L,FTSE 250 Stock,GB00B64NSP76,0
+CWK.L,Cranswick,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB0002318888,0
+CURY.L,Currys,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B4Y7R145,0
+CVSG.L,CVS Group,FTSE 250,GBP,,Stock,Health Care,VMID.L,FTSE 250 Stock,GB00B2863827,0
+DLN.L,Derwent London,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB0002652740,0
+DSCV.L,discoverIE,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0000055888,0
+DOM.L,Domino's Pizza,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB00BYN59130,0
+DRX.L,Drax Group,FTSE 250,GBP,,Stock,Electricity,VMID.L,FTSE 250 Stock,GB00B1VNSX38,0
+DOCS.L,Dr. Martens,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BL6NGV24,0
+DNLM.L,Dunelm Group,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B1CKQ739,0
+EDIN.L,Edinburgh Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0003052338,0
+EWI.L,Edinburgh Worldwide Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BHSRZC82,0
+ELM.L,Elementis,FTSE 250,GBP,,Stock,Chemicals,VMID.L,FTSE 250 Stock,GB0002418548,0
+ENOG.L,Energean,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00BG12Y042,0
+ENQ.L,EnQuest,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00B635TG28,0
+ENT.L,Entain,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,IM00B5VQMV65,0
+ESCT.L,European Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMCF8689,0
+EWG.L,Eurowag,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BLGXWY71,0
+FCSS.L,Fidelity China Special Situations,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B62Z3C74,0
+FEML.L,Fidelity Emerging Markets,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00B4L0PD47,0
+FEV.L,Fidelity European Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BK1PKQ95,0
+FSV.L,Fidelity Special Values,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BWXC7Y93,0
+FGT.L,Finsbury Growth & Income Trust,FTSE 250,GBP,,Investment Trust,Equity Investments,VMID.L,FTSE 250 Trust,GB0007816068,0
+FGP.L,FirstGroup,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB0003452173,0
+FGEN.L,Foresight Environmental Infrastructure,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BJL5FH87,0
+FSG.L,Foresight Group,FTSE 250,GBP,,Stock,Investment Banking and Brokerage Services,VMID.L,FTSE 250 Stock,GG00BMD8MJ76,0
+FRAS.L,Frasers Group,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B1QH8P22,0
+FCH.L,Funding Circle,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BG0TPX62,0
+GFRD.L,Galliford Try,FTSE 250,GBP,,Stock,Construction,VMID.L,FTSE 250 Stock,GB00BKY40Q38,0
+GAMA.L,Gamma Communications,FTSE 250,GBP,,Stock,Telecommunications,VMID.L,FTSE 250 Stock,GB00BQS10J50,0
+GCP.L,GCP Infrastructure Investments,FTSE 250,GBP,,Investment Trust,General Financial,VMID.L,FTSE 250 Trust,JE00B6173J15,0
+GEN.L,Genuit Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB00BKRC5K31,0
+GNS.L,Genus,FTSE 250,GBP,,Stock,Pharmaceuticals & Biotechnology,VMID.L,FTSE 250 Stock,GB0002074580,0
+DATA.L,GlobalData,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,GB00BR3VDF43,0
+GSCT.L,Global Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKLXD974,0
+GDWN.L,Goodwin,FTSE 250,GBP,,Stock,General Industrials,VMID.L,FTSE 250 Stock,GB0003781050,0
+GFTU.L,Grafton Group,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,IE00B00MZ448,0
+GRI.L,Grainger,FTSE 250,GBP,,Stock,Real Estate Investment & Services,VMID.L,FTSE 250 Stock,GB00B04V1276,0
+GPE.L,Great Portland Estates,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BF5H9P87,0
+UKW.L,Greencoat UK Wind,FTSE 250,GBP,,Stock,"Gas, Water & Multiutilities",VMID.L,FTSE 250 Stock,GB00B8SC6K54,0
+GNC.L,Greencore,FTSE 250,GBP,,Stock,"Food, Beverage and Tobacco",VMID.L,FTSE 250 Stock,IE0003864109,0
+GRG.L,Greggs,FTSE 250,GBP,,Stock,Food & Drug Retailers,VMID.L,FTSE 250 Stock,GB00B63QSB39,0
+HFD.L,Halfords,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B012TP20,0
+HMSO.L,Hammerson,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BRJQ8J25,0
+HANA.L,Hansa Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,BMG428941089,0
+HBR.L,Harbour Energy,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00BMBVGQ36,0
+HVPE.L,HarbourVest Global Private Equity,FTSE 250,GBP,,Investment Trust,Equity Investments,VMID.L,FTSE 250 Trust,GG00BR30MJ80,0
+HAS.L,Hays,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0004161021,0
+HTWS.L,Helios Towers,FTSE 250,GBP,,Stock,Telecomms,VMID.L,FTSE 250 Stock,GB00BJVQC708,0
+HFEL.L,Henderson Far East Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,JE00B1GXH751,0
+HSL.L,Henderson Smaller Companies Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0009065060,0
+HRI.L,Herald Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0004228648,0
+HGT.L,Hg Capital Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BJ0LT190,0
+HICL.L,HICL Infrastructure Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BJLP1Y77,0
+HIK.L,Hikma Pharmaceuticals,FTSE 250,GBP,,Stock,Pharmaceuticals and Biotechnology,VMID.L,FTSE 250 Stock,GB00B0LCW083,0
+HILS.L,Hill & Smith,FTSE 250,GBP,,Stock,Industrial Engineering,VMID.L,FTSE 250 Stock,GB0004270301,0
+HFG.L,Hilton Food Group,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00B1V9NW54,0
+HOC.L,Hochschild Mining,FTSE 250,GBP,,Stock,Basic Resources,VMID.L,FTSE 250 Stock,GB00B1FW5029,0
+BOWL.L,Hollywood Bowl Group,FTSE 250,GBP,,Stock,Travel and leisure,VMID.L,FTSE 250 Stock,GB00BD0NVK62,0
+HTG.L,Hunting,FTSE 250,GBP,,Stock,"Oil, Gas and Coal",VMID.L,FTSE 250 Stock,GB0004478896,0
+ICGT.L,ICG Enterprise Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0003292009,0
+INCH.L,Inchcape,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B61TVQ02,0
+IHP.L,IntegraFin Holdings,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BD45SH49,0
+INPP.L,International Public Partnerships,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GB00B188SR50,0
+IWG.L,International Workplace Group,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,JE00BYVQYS01,0
+IAD.L,Invesco Asia Dragon Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0004535307,0
+IGET.L,Invesco Global Equity Income Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B1DQ6472,0
+IPO.L,IP Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B128J450,0
+ITV.L,ITV,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB0033986497,0
+JMAT.L,Johnson Matthey,FTSE 250,GBP,,Stock,Chemicals,VMID.L,FTSE 250 Stock,GB00BTQHVY80,0
+JSG.L,Johnson Service Group,FTSE 250,GBP,,Stock,Industrial Support Services,VMID.L,FTSE 250 Stock,GB0004762810,0
+JAM.L,JPMorgan American Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKZGVH64,0
+JCH.L,JPMorgan Claverhouse Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0003422184,0
+JEMI.L,JPMorgan Emerging Markets Dividend Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B5ZZY915,0
+JMGI.L,JPMorgan Emerging Markets Growth & Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMXWN182,0
+JEDT.L,JPMorgan European Discovery,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMTS0Z37,0
+JEGI.L,JPMorgan European Growth & Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BPR9Y246,0
+JGGI.L,JPMorgan Global Growth & Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BYMKY695,0
+JFJ.L,JPMorgan Japanese Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0001740025,0
+JUP.L,Jupiter Fund Management,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B53P2009,0
+KNOS.L,Kainos,FTSE 250,GBP,,Stock,Software & Computer Services,VMID.L,FTSE 250 Stock,GB00BZ0D6727,0
+KLR.L,Keller Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB0004866223,0
+KIE.L,Kier Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB0004915632,0
+LRE.L,Lancashire Holdings,FTSE 250,GBP,,Stock,Nonlife Insurance,VMID.L,FTSE 250 Stock,BMG5361W1047,0
+LWDB.L,Law Debenture,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0031429219,0
+EMG.L,Man Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,JE00BJ1DLW90,0
+MEGP.L,ME Group International,FTSE 250,GBP,,Stock,Leisure Goods,VMID.L,FTSE 250 Stock,GB0008481250,0
+MRC.L,Mercantile Investment Trust,FTSE 250,GBP,,Investment Trust,Collective Investments,VMID.L,FTSE 250 Trust,GB00BF4JDH58,0
+MRCH.L,Merchants Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0005800072,0
+MNO.L,Meridian Mining,FTSE 250,GBP,,Stock,Industrial Metals and Mining,VMID.L,FTSE 250 Stock,GB00BVPND783,0
+MTRO.L,Metro Bank,FTSE 250,GBP,,Stock,Banks,VMID.L,FTSE 250 Stock,GB00BMX3W479,0
+PAGE.L,Michael Page,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0030232317,0
+MAB.L,Mitchells & Butlers,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB00B1FP6H53,0
+MTO.L,Mitie,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0004657408,0
+GROW.L,Molten Ventures,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BY7QYJ50,0
+MNDI.L,Mondi,FTSE 250,GBP,,Stock,Containers & packaging,VMID.L,FTSE 250 Stock,GB00BMWC6P49,0
+MNKS.L,Monks Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0030517261,0
+MONY.L,MONY Group,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB00B1ZBKY84,0
+MOON.L,Moonpig,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BMT9K014,0
+MGAM.L,Morgan Advanced Materials,FTSE 250,GBP,,Stock,Electronic & Electrical Equipment,VMID.L,FTSE 250 Stock,GB0006027295,0
+MGNS.L,Morgan Sindall Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB0008085614,0
+MUT.L,Murray Income Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0006111123,0
+MYI.L,Murray International Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BQZCCB79,0
+NCC.L,NCC Group,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00B01QGK86,0
+NBPE.L,Neuberger Private Equity Partners,FTSE 250,GBP,,Investment Trust,Collective Investments,VMID.L,FTSE 250 Trust,GG00B1ZBD492,0
+N91.L,Ninety One,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BJHPLV88,0
+NAIT.L,North American Income Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BJ00Z303,0
+NAS.L,North Atlantic Smaller Companies Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BRDXZ870,0
+OCI.L,Oakley Capital Investments,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,BMG670131058,0
+OCDO.L,Ocado Group,FTSE 250,GBP,,Stock,Food & drug retailers,VMID.L,FTSE 250 Stock,GB00B3MBS747,0
+OSB.L,OSB Group,FTSE 250,GBP,,Stock,Banks,VMID.L,FTSE 250 Stock,GB00BLDRH360,0
+OXB.L,Oxford Biomedica,FTSE 250,GBP,,Stock,Pharmaceuticals and Biotechnology,VMID.L,FTSE 250 Stock,GB00BDFBVT43,0
+OXIG.L,Oxford Instruments,FTSE 250,GBP,,Stock,Electronic & Electrical Equipment,VMID.L,FTSE 250 Stock,GB0006650450,0
+ONT.L,Oxford Nanopore Technologies,FTSE 250,GBP,,Stock,Health Care,VMID.L,FTSE 250 Stock,GB00BP6S8Z30,0
+PHI.L,Pacific Horizon Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0006667470,0
+PAF.L,Pan African Resources,FTSE 250,GBP,,Stock,Precious Metals and Mining,VMID.L,FTSE 250 Stock,GB0004300496,0
+PINT.L,Pantheon Infrastructure,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BLNNFL88,0
+PIN.L,Pantheon International,FTSE 250,GBP,,Investment Trust,Equity Investments,VMID.L,FTSE 250 Trust,GB00BP37WF17,0
+PAG.L,Paragon Banking Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B2NGPM57,0
+PPET.L,Patria Private Equity Trust,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GB0030474687,0
+PNN.L,Pennon Group,FTSE 250,GBP,,Stock,"Gas, Water & Multiutilities",VMID.L,FTSE 250 Stock,GB00BNNTLN49,0
+PSN.L,Persimmon,FTSE 250,GBP,,Stock,Household goods & home construction,VMID.L,FTSE 250 Stock,GB0006825383,0
+PNL.L,Personal Assets Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BM8B5H06,0
+PETS.L,Pets at Home,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BJ62K685,0
+PTEC.L,Playtech,FTSE 250,GBP,,Stock,Software & Computer Services,VMID.L,FTSE 250 Stock,IM00B7S9G985,0
+PLUS.L,Plus500,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,IL0011284465,0
+PCGH.L,Polar Capital Global Healthcare Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B6832P16,0
+POLN.L,Pollen Street Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GG00BMHG0H12,0
+PPH.L,PPHE Hotel Group,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GG00B1Z5FH87,0
+PFD.L,Premier Foods,FTSE 250,GBP,,Stock,Food & Drug Retailers,VMID.L,FTSE 250 Stock,GB00B7N0K053,0
+PHP.L,Primary Health Properties,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BYRJ5J14,0
+PRN.L,Princes Group,FTSE 250,GBP,,Stock,Food and drink,VMID.L,FTSE 250 Stock,GB00BVZNY531,0
+QQ.L,Qinetiq,FTSE 250,GBP,,Stock,Aerospace & Defence,VMID.L,FTSE 250 Stock,GB00B0WMWD03,0
+QLT.L,Quilter,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BNHSJN34,0
+RNK.L,Rank Group,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GB00B1L5QH97,0
+RPI.L,Raspberry Pi Holdings,FTSE 250,GBP,,Stock,Technology,VMID.L,FTSE 250 Stock,GB00BS3DYQ52,0
+RAT.L,Rathbones,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB0002148343,0
+RSW.L,Renishaw,FTSE 250,GBP,,Stock,Electronic & Electrical Equipment,VMID.L,FTSE 250 Stock,GB0007323586,0
+RHIM.L,RHI Magnesita,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,NL0012650360,0
+RMV.L,Rightmove,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB00BGDT3G23,0
+RCP.L,RIT Capital Partners,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0007366395,0
+ROSE.L,Rosebank Industries,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,JE00BSBJ5M88,0
+ROR.L,Rotork,FTSE 250,GBP,,Stock,Industrial Engineering,VMID.L,FTSE 250 Stock,GB00BVFNZH21,0
+RS1.L,RS Group,FTSE 250,GBP,,Stock,Industrials,VMID.L,FTSE 250 Stock,GB0003096442,0
+RTW.L,RTW Biotech Opportunities,FTSE 250,USD,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,,0
+RICA.L,Ruffer Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B018CS46,0
+SAFE.L,Safestore,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00B1N7Z094,0
+SAGA.L,Saga,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GB00BMX64W89,0
+SVS.L,Savills,FTSE 250,GBP,,Stock,Real Estate Investment & Services,VMID.L,FTSE 250 Stock,GB00B135BJ46,0
+MNTN.L,Schiehallion Fund,FTSE 250,USD,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BJ0CDD21,0
+ATR.L,Schroder Asian Total Return Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0008710799,0
+SDP.L,Schroder AsiaPacific Fund,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0007918872,0
+SOI.L,Schroder Oriental Income Fund,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GB00B0CRWN59,0
+SAIN.L,Scottish American Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0007873697,0
+SEQI.L,Sequoia Economic Infrastructure Income Fund,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GG00BV54HY67,0
+SSIT.L,Seraphim Space Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKPG0138,0
+SRP.L,Serco,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0007973794,0
+SHC.L,Shaftesbury Capital,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00B62G9D36,0
+SHAW.L,Shawbrook Bank,FTSE 250,GBP,,Stock,Banking,VMID.L,FTSE 250 Stock,GB00BV9DPV21,0
+SRE.L,Sirius Real Estate,FTSE 250,GBP,,Stock,Real Estate,VMID.L,FTSE 250 Stock,GG00B1W3VF54,0
+SCT.L,Softcat,FTSE 250,GBP,,Stock,Software & Computer Services,VMID.L,FTSE 250 Stock,GB00BYZDVK82,0
+SSPG.L,SSP Group,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BGBN7C04,0
+SUPR.L,Supermarket Income REIT,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BF345X11,0
+SYNC.L,Syncona,FTSE 250,GBP,,Stock,Pharmaceuticals & Biotechnology,VMID.L,FTSE 250 Stock,GG00B8P59C08,0
+THRL.L,Target Healthcare REIT,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BJGTLF51,0
+TATE.L,Tate & Lyle,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00BP92CJ43,0
+TW.L,Taylor Wimpey,FTSE 250,GBP,,Stock,Household goods & home construction,VMID.L,FTSE 250 Stock,GB0008782301,0
+TBCG.L,TBC Bank,FTSE 250,GBP,,Stock,Banks,VMID.L,FTSE 250 Stock,GB00BYT18307,0
+TEP.L,Telecom Plus,FTSE 250,GBP,,Stock,Telecomms,VMID.L,FTSE 250 Stock,GB0008794710,0
+TMPL.L,Temple Bar Investment Trust,FTSE 250,GBP,,Investment Trust,Collective Investments,VMID.L,FTSE 250 Trust,GB00BMV92D64,0
+TEM.L,Templeton Emerging Markets Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKPG0S09,0
+TRIG.L,The Renewables Infrastructure Group,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BBHX2H91,0
+THG.L,THG,FTSE 250,GBP,,Stock,Personal Products,VMID.L,FTSE 250 Stock,GB00BMTV7393,0
+TCAP.L,TP ICAP,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,JE00BMDZN391,0
+TRN.L,Trainline,FTSE 250,GBP,,Stock,Industrial Transportation,VMID.L,FTSE 250 Stock,GB00BKDTK925,0
+TPK.L,Travis Perkins,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB00BK9RKT01,0
+TRY.L,TR Property Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0009064097,0
+TRST.L,Trustpilot,FTSE 250,GBP,,Stock,Technology,VMID.L,FTSE 250 Stock,GB00BNK9TP58,0
+TFIF.L,Twentyfour Income Fund,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00B90J5Z95,0
+UTG.L,Unite Group,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB0006928617,0
+UEM.L,Utilico Emerging Markets,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BD45S967,0
+VSVS.L,Vesuvius,FTSE 250,GBP,,Stock,General Industrials,VMID.L,FTSE 250 Stock,GB00B82YXW83,0
+VCT.L,Victrex,FTSE 250,GBP,,Stock,Chemicals,VMID.L,FTSE 250 Stock,GB0009292243,0
+VEIL.L,Vietnam Enterprise Investments,FTSE 250,GBP,,Investment Trust,General Financial,VMID.L,FTSE 250 Trust,KYG9361H1092,0
+VOF.L,VinaCapital Vietnam Opportunity Fund,FTSE 250,GBP,,Investment Trust,General Financial,VMID.L,FTSE 250 Trust,GG00BYXVT888,0
+VLX.L,Volex,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,GB0009390070,0
+FAN.L,Volution Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB00BN3ZZ526,0
+WOSG.L,Watches of Switzerland,FTSE 250,GBP,,Stock,Personal Goods,VMID.L,FTSE 250 Stock,GB00BJDQQ870,0
+JDW.L,Wetherspoons,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB0001638955,0
+SMWH.L,WHSmith,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B2PDGW16,0
+WIX.L,Wickes,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BL6C2002,0
+WIZZ.L,Wizz Air,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,JE00BN574F90,0
+WKP.L,Workspace Group,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00B67G5X01,0
+WWH.L,Worldwide Healthcare Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BN455J50,0
+XPP.L,XP Power,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,SG9999003735,0
+XPS.L,XPS Pensions,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BDDN1T20,0
+YNGA.L,Young's,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GB00B2NDK765,0
+ZIG.L,Zigup,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB00B41H7391,0
+SER.L,Serica Energy,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00B0CY5V57,0
+TBTG.L,The Beauty Tech Group,FTSE 250,GBP,,Stock,Personal Goods,VMID.L,FTSE 250 Stock,GB00BTWSXB68,0
+AAPL,Apple Inc.,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ABBV,AbbVie,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+ABT,Abbott Laboratories,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+ACN,Accenture,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ADBE,Adobe Inc.,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AMAT,Applied Materials,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AMD,Advanced Micro Devices,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AMGN,Amgen,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+AMT,American Tower,S&P 100,USD,,Stock,Real Estate,XLRE,S&P 100,,0
+AMZN,Amazon,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+ANET,Arista Networks,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AVGO,Broadcom,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AXP,American Express,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BA,Boeing,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+BAC,Bank of America,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BKNG,Booking Holdings,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+BLK,BlackRock,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BMY,Bristol Myers Squibb,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+BNY,BNY Mellon,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BRK-B,Berkshire Hathaway (Class B),S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+C,Citigroup,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+CAT,Caterpillar Inc.,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+CMCSA,Comcast,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+COF,Capital One,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+COP,ConocoPhillips,S&P 100,USD,,Stock,Energy,XLE,S&P 100,,0
+COST,Costco,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+CRM,Salesforce,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+CSCO,Cisco,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+CVS,CVS Health,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+CVX,Chevron Corporation,S&P 100,USD,,Stock,Energy,XLE,S&P 100,,0
+DE,Deere & Company,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+DELL,Dell Technologies,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+DHR,Danaher Corporation,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+DIS,Walt Disney Company (The),S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+DUK,Duke Energy,S&P 100,USD,,Stock,Utilities,XLU,S&P 100,,0
+EMR,Emerson Electric,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+FDX,FedEx,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GD,General Dynamics,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GE,GE Aerospace,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GEV,GE Vernova,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GILD,Gilead Sciences,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+GM,General Motors,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+GOOG,Alphabet Inc. (Class C),S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+GOOGL,Alphabet Inc. (Class A),S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+GS,Goldman Sachs,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+HD,Home Depot,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+IBM,IBM,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+INTC,Intel,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+INTU,Intuit,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ISRG,Intuitive Surgical,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+JNJ,Johnson & Johnson,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+JPM,JPMorgan Chase,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+KO,Coca-Cola Company (The),S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+LIN,Linde plc,S&P 100,USD,,Stock,Materials,XLB,S&P 100,,0
+LLY,Eli Lilly and Company,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+LMT,Lockheed Martin,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+LOW,Lowe's,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+LRCX,Lam Research,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+MA,Mastercard,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+MCD,McDonald's,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+MDLZ,Mondelēz International,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+MDT,Medtronic,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+META,Meta Platforms,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+MMM,3M,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+MO,Altria,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+MRK,Merck & Co.,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+MS,Morgan Stanley,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+MSFT,Microsoft,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+MU,Micron Technology,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+NEE,NextEra Energy,S&P 100,USD,,Stock,Utilities,XLU,S&P 100,,0
+NFLX,"Netflix, Inc.",S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+NOW,ServiceNow,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+NVDA,Nvidia,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ORCL,Oracle Corporation,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+PANW,Palo Alto Networks,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+PEP,PepsiCo,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+PFE,Pfizer,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+PG,Procter & Gamble,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+PLTR,Palantir Technologies,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+PM,Philip Morris International,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+QCOM,Qualcomm,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+RTX,RTX Corporation,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+SBUX,Starbucks,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+SCHW,Charles Schwab Corporation,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+SNDK,Sandisk,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+SO,Southern Company,S&P 100,USD,,Stock,Utilities,XLU,S&P 100,,0
+T,AT&T,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+TMO,Thermo Fisher Scientific,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+TMUS,T-Mobile US,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+TSLA,"Tesla, Inc.",S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+TXN,Texas Instruments,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+UBER,Uber,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+UNH,UnitedHealth Group,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+UNP,Union Pacific Corporation,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+UPS,United Parcel Service,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+USB,U.S. Bancorp,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+V,Visa Inc.,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+VZ,Verizon,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+WFC,Wells Fargo,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+WMT,Walmart,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+XOM,ExxonMobil,S&P 100,USD,,Stock,Energy,XLE,S&P 100,,0
+CRWD,"CrowdStrike Holdings, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+APH,Amphenol Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+KLAC,KLA Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+WELL,Welltower Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ADI,"Analog Devices, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+MRVL,"Marvell Technology, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TJX,"The TJX Companies, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+STX,Seagate Technology Holdings plc,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SPGI,S&P Global Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+WDC,Western Digital Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+VRTX,Vertex Pharmaceuticals Incorporated,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+APP,AppLovin Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ETN,Eaton Corporation plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PGR,The Progressive Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MCK,McKesson Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CB,Chubb Limited,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PLD,"Prologis, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ADP,"Automatic Data Processing, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+FTNT,"Fortinet, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+PH,Parker-Hannifin Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CME,CME Group Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NEM,Newmont Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+EQIX,"Equinix, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+REGN,"Regeneron Pharmaceuticals, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VLO,Valero Energy Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+SYK,Stryker Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+MPC,Marathon Petroleum Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+ICE,"Intercontinental Exchange, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MRSH,"Marsh & McLennan Companies, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PWR,"Quanta Services, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+HWM,Howmet Aerospace Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PSX,Phillips 66,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+MSI,"Motorola Solutions, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SNPS,"Synopsys, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CEG,Constellation Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WMB,"The Williams Companies, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+MRNA,"Moderna, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CDNS,"Cadence Design Systems, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CSX,CSX Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+WM,"Waste Management, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+GLW,Corning Incorporated,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+BX,Blackstone Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+TT,Trane Technologies plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+MAR,"Marriott International, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+JCI,Johnson Controls International plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ELV,"Elevance Health, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+RCL,Royal Caribbean Cruises Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+PNC,"The PNC Financial Services Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ABNB,"Airbnb, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+HLT,Hilton Worldwide Holdings Inc.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TRV,"The Travelers Companies, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SHW,The Sherwin-Williams Company,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CTAS,Cintas Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ECL,Ecolab Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+NOC,Northrop Grumman Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+VRT,Vertiv Holdings Co,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CL,Colgate-Palmolive Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+EOG,"EOG Resources, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+FCX,Freeport-McMoRan Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+MPWR,"Monolithic Power Systems, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TGT,Target Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+HON,Honeywell International Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+AJG,Arthur J. Gallagher & Co.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NSC,Norfolk Southern Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+SPG,"Simon Property Group, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+MCO,Moody's Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ITW,Illinois Tool Works Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+TDG,TransDigm Group Incorporated,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ORLY,"O'Reilly Automotive, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+DDOG,"Datadog, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+HCA,"HCA Healthcare, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+URI,"United Rentals, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CI,The Cigna Group,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+AON,Aon plc,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SLB,SLB N.V.,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+NXPI,NXP Semiconductors N.V.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+AEP,"American Electric Power Company, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+COR,"Cencora, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+DASH,"DoorDash, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TRGP,Targa Resources Corp.,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+BSX,Boston Scientific Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+KMI,"Kinder Morgan, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+APD,"Air Products and Chemicals, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KKR,KKR & Co. Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+HPE,Hewlett Packard Enterprise Company,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ALL,The Allstate Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LNG,"Cheniere Energy, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+KMB,Kimberly-Clark Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+ROST,"Ross Stores, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+MNST,Monster Beverage Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+CAH,"Cardinal Health, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+TEL,TE Connectivity plc,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+DLR,"Digital Realty Trust, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+LITE,Lumentum Holdings Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+BE,Bloom Energy Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+GWW,"W.W. Grainger, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+EW,Edwards Lifesciences Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CMI,Cummins Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+HOOD,"Robinhood Markets, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NUE,Nucor Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CVNA,Carvana Co.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+FAST,Fastenal Company,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CRH,CRH plc,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+D,"Dominion Energy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+OKE,"ONEOK, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+BDX,"Becton, Dickinson and Company",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+IDXX,"IDEXX Laboratories, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+COHR,Coherent Corp.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+KEYS,"Keysight Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+AME,"AMETEK, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+O,Realty Income Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+APO,"Apollo Global Management, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PCAR,PACCAR Inc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PSA,Public Storage,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+HONA,Honeywell Aerospace Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+A,"Agilent Technologies, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HUM,Humana Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+SRE,Sempra,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+LHX,"L3Harris Technologies, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+TFC,Truist Financial Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AFL,Aflac Incorporated,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+XEL,Xcel Energy Inc.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+ETR,Entergy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+NDAQ,"Nasdaq, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+DAL,"Delta Air Lines, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+F,Ford Motor Company,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+WAT,Waters Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VTR,"Ventas, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+BKR,Baker Hughes Company,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+DVN,Devon Energy Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+VST,Vistra Corp.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WAB,Westinghouse Air Brake Technologies Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+MET,"MetLife, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VMRK,Vivmark Residential,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+RSG,"Republic Services, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ADSK,"Autodesk, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+AZO,"AutoZone, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+KDP,Keurig Dr Pepper Inc.,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+GRMN,Garmin Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+CMG,"Chipotle Mexican Grill, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+FERG,Ferguson Enterprises Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PYPL,"PayPal Holdings, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MSCI,MSCI Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VYLR,Vylor Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+ROP,"Roper Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+IQV,IQVIA Holdings Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+P,"Everpure, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+EXC,Exelon Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+YUM,"Yum! Brands, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+BIIB,Biogen Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+ROK,"Rockwell Automation, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+FIX,"Comfort Systems USA, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ED,"Consolidated Edison, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+FITB,Fifth Third Bancorp,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+STT,State Street Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AMP,"Ameriprise Financial, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CIEN,Ciena Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+XYZ,"Block, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VEEV,Veeva Systems Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CARR,Carrier Global Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CCL,Carnival Corporation Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+EBAY,eBay Inc.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+AIG,"American International Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NTAP,"NetApp, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+NKE,"NIKE, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+CBRE,"CBRE Group, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+CBOE,"Cboe Global Markets, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CCI,Crown Castle Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+TTWO,"Take-Two Interactive Software, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+IBKR,"Interactive Brokers Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+WEC,"WEC Energy Group, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+PRU,"Prudential Financial, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+KR,The Kroger Co.,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+TER,"Teradyne, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+OKTA,"Okta, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+OXY,Occidental Petroleum Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+SYY,Sysco Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+PEG,Public Service Enterprise Group Incorporated,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+AXON,"Axon Enterprise, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ILMN,"Illumina, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VMC,Vulcan Materials Company,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+FANG,"Diamondback Energy, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+GEHC,GE HealthCare Technologies Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+UAL,"United Airlines Holdings, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+MCHP,Microchip Technology Incorporated,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+PAYX,"Paychex, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+RMD,ResMed Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+MTD,Mettler-Toledo International Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HIG,"The Hartford Insurance Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+IRM,Iron Mountain Incorporated,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ZTS,Zoetis Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+MLM,"Martin Marietta Materials, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+WDAY,"Workday, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ACGL,Arch Capital Group Ltd.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EXR,Extra Space Storage Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+PCG,PG&E Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WTW,Willis Towers Watson Public Limited Company,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+FLEX,Flex Ltd.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+JBL,Jabil Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+DHI,"D.R. Horton, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+ODFL,"Old Dominion Freight Line, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+TDY,Teledyne Technologies Incorporated,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CNC,Centene Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+DG,Dollar General Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+LH,Labcorp Holdings Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+AWK,"American Water Works Company, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+LYV,"Live Nation Entertainment, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+EME,"EMCOR Group, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+DXCM,"DexCom, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+AEE,Ameren Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+DGX,Quest Diagnostics Incorporated,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+EQT,EQT Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+ARES,Ares Management Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CPAY,"Corpay, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ADM,Archer-Daniels-Midland Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+IR,Ingersoll Rand Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+STLD,"Steel Dynamics, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CASY,"Casey's General Stores, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+VLTO,Veralto Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+NTRS,Northern Trust Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CPRT,"Copart, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+DTE,DTE Energy Company,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+ATO,Atmos Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+DRI,"Darden Restaurants, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+DLTR,"Dollar Tree, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+HPQ,HP Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ON,ON Semiconductor Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TWLO,Twilio Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CINF,Cincinnati Financial Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MTB,M&T Bank Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EXPE,"Expedia Group, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+HBAN,Huntington Bancshares Incorporated,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CTSH,Cognizant Technology Solutions Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+VRSN,"VeriSign, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+OTIS,Otis Worldwide Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+WST,"West Pharmaceutical Services, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CNP,"CenterPoint Energy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+RJF,"Raymond James Financial, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VRSK,"Verisk Analytics, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+DOV,Dover Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ULTA,"Ulta Beauty, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+CHD,"Church & Dwight Co., Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+ES,Eversource Energy,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+FISV,"Fiserv, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EL,The Estée Lauder Companies Inc.,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+VICI,VICI Properties Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+EXPD,"Expeditors International of Washington, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PPG,"PPG Industries, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+FFIV,"F5, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+HAL,Halliburton Company,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+FOXA,Fox Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+PPL,PPL Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+EIX,Edison International,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+HSY,The Hershey Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+TPR,"Tapestry, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+OMC,Omnicom Group Inc.,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+STE,STERIS plc,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+Q,"Qnity Electronics, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+FE,FirstEnergy Corp.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+HUBB,Hubbell Incorporated,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CFG,"Citizens Financial Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CDW,CDW Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+NRG,"NRG Energy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+ROIV,Roivant Sciences Ltd.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VTRS,Viatris Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+COIN,"Coinbase Global, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+XYL,Xylem Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+BR,"Broadridge Financial Solutions, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CMS,CMS Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WSM,"Williams-Sonoma, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+PTC,PTC Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SN,"SharkNinja, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+BRO,"Brown & Brown, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LUV,Southwest Airlines Co.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PHM,"PulteGroup, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+RF,Regions Financial Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CHTR,"Charter Communications, Inc.",S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+NI,NiSource Inc.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+PKG,Packaging Corporation of America,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+DD,"DuPont de Nemours, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KHC,The Kraft Heinz Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+SW,Smurfit Westrock Plc,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+IFF,International Flavors & Fragrances Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+INCY,Incyte Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+TROW,"T. Rowe Price Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EFX,Equifax Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+STZ,"Constellation Brands, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+GPN,Global Payments Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SBAC,SBA Communications Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+SYF,Synchrony Financial,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ZBH,"Zimmer Biomet Holdings, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+FTV,Fortive Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+EVRG,"Evergy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+EXE,Expand Energy Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+PFG,"Principal Financial Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AMCR,Amcor plc,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+DOW,Dow Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+BBY,"Best Buy Co., Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+SWKS,"Skyworks Solutions, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TSCO,Tractor Supply Company,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TSN,"Tyson Foods, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+LNT,Alliant Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+RVTY,"Revvity, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+SNA,Snap-on Incorporated,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ESS,"Essex Property Trust, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+GEN,Gen Digital Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+NDSN,Nordson Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+L,Loews Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AKAM,"Akamai Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+IEX,IDEX Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+LDOS,"Leidos Holdings, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+J,Jacobs Solutions Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CRL,"Charles River Laboratories International, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CHRW,"C.H. Robinson Worldwide, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+HST,"Host Hotels & Resorts, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+BALL,Ball Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KIM,Kimco Realty Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+RDDT,"Reddit, Inc.",S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+WRB,W. R. Berkley Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+FSLR,"First Solar, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+JBHT,"J.B. Hunt Transport Services, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CF,"CF Industries Holdings, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KEY,KeyCorp,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+TPL,Texas Pacific Land Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+GIS,"General Mills, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+GPC,Genuine Parts Company,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+RKT,"Rocket Companies, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ZBRA,Zebra Technologies Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SMCI,"Super Micro Computer, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ALLE,Allegion plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+IP,International Paper Company,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+TYL,"Tyler Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+HAS,"Hasbro, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+MAS,Masco Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+SWK,"Stanley Black & Decker, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+AIZ,"Assurant, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+FDXF,"FedEx Freight Holding Company, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+RL,Ralph Lauren Corporation,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+INVH,Invitation Homes Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+DOC,"Healthpeak Properties, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ECHO,EchoStar Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+APA,APA Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+BG,Bunge Global SA,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+MAA,"Mid-America Apartment Communities, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+TXT,Textron Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+EG,"Everest Group, Ltd.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+WY,Weyerhaeuser Company,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+BAX,Baxter International Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+GNRC,Generac Holdings Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+FICO,Fair Isaac Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SJM,The J. M. Smucker Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+AVY,Avery Dennison Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+TKO,"TKO Group Holdings, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TRMB,Trimble Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CLX,The Clorox Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+FIS,"Fidelity National Information Services, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SOLV,Solventum Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HII,"Huntington Ingalls Industries, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CSGP,"CoStar Group, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+GDDY,GoDaddy Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+IVZ,Invesco Ltd.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LYB,LyondellBasell Industries N.V.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+DPZ,"Domino's Pizza, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+PNW,Pinnacle West Capital Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+REG,Regency Centers Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+NVR,"NVR, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+LEN,Lennar Corporation,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+MKC,"McCormick & Company, Incorporated",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+ROL,"Rollins, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+COO,"The Cooper Companies, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+FDS,FactSet Research Systems Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LII,Lennox International Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+UDR,"UDR, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+GL,Globe Life Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+IT,"Gartner, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+JKHY,"Jack Henry & Associates, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PNR,Pentair plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+DECK,Deckers Outdoor Corporation,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+BXP,"BXP, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ALB,Albemarle Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CPT,Camden Property Trust,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+PODD,Insulet Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+ALGN,"Align Technology, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+UHS,"Universal Health Services, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+NWSA,News Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+BEN,Franklin Templeton Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LULU,lululemon athletica inc.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+NCLH,Norwegian Cruise Line Holdings Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+LVS,Las Vegas Sands Corp.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+FRT,Federal Realty Investment Trust,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+HSIC,"Henry Schein, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+APTV,Aptiv PLC,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+AOS,A. O. Smith Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ERIE,Erie Indemnity Company,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MGM,MGM Resorts International,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+WYNN,"Wynn Resorts, Limited",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+DVA,DaVita Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HRL,Hormel Foods Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+BF-B,Brown-Forman Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+SKYD,Skydance Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+ASML,ASML Holding (ADR),US ADR,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ARM,Arm Holdings (ADR),US ADR,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TSM,Taiwan Semiconductor (ADR),US ADR,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+VWRP.L,Vanguard FTSE All-World UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BK5BQT80,0
+VWRL.L,Vanguard FTSE All-World UCITS ETF (Dist),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B3RBWM25,0
+VHVG.L,Vanguard FTSE Developed World UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BK5BQV03,0
+VEVE.L,Vanguard FTSE Developed World UCITS ETF (Dist),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BKX55T58,0
+VALL.L,Vanguard FTSE Global All Cap UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE000VAHT5T0,0
+SWDA.L,iShares Core MSCI World UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B4L5Y983,0
+IWDA.L,iShares Core MSCI World UCITS ETF (Acc),Global Equity,USD,,ETF,Diversified,ISAC.L,Equity ETFs,IE00B4L5Y983,0
+ISAC.L,iShares MSCI ACWI UCITS ETF (Acc),Benchmark,USD,,ETF,Diversified,,Equity ETFs,IE00B6R52259,0
+SSAC.L,iShares MSCI ACWI UCITS ETF (Acc) GBP line,Benchmark,GBP,,ETF,Diversified,,Equity ETFs,IE00B6R52259,0
+VUSD.L,Vanguard S&P 500 UCITS ETF (USD) Distributing,Benchmark,USD,,ETF,Diversified,ISAC.L,Equity ETFs,IE00B3XXRP09,0
+HMWO.L,HSBC MSCI World UCITS ETF,Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B4X9L533,0
+WSML.L,iShares MSCI World Small Cap UCITS ETF (Acc),Global Small Cap Equity,USD,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BF4RFH31,0
+VHYL.L,Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist),Global Equity Income,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B8GKDB10,0
+VUSA.L,Vanguard S&P 500 UCITS ETF (Dist),Benchmark,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B3XXRP09,0
+VUAG.L,Vanguard S&P 500 UCITS ETF (Acc),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00BFMXXD54,0
+CSP1.L,iShares Core S&P 500 UCITS ETF (Dist),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00B5BMR087,0
+CSPX.L,iShares Core S&P 500 UCITS ETF (Acc),US Equity,USD,,ETF,Diversified,VUSD.L,Equity ETFs,IE00B5BMR087,0
+VNRT.L,Vanguard FTSE North America UCITS ETF (Acc),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00BKX55R35,0
+EQQQ.L,Invesco EQQQ Nasdaq-100 UCITS ETF (Dist),US Equity,GBP,,ETF,Technology,VUSA.L,Equity ETFs,IE0032077012,0
+CNDX.L,iShares NASDAQ 100 UCITS ETF (Acc),US Equity,USD,,ETF,Technology,VUSD.L,Equity ETFs,IE00B53SZB19,0
+ISF.L,iShares Core FTSE 100 UCITS ETF (Dist),Benchmark,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE0005042456,0
+CUKX.L,iShares Core FTSE 100 UCITS ETF (Acc),UK Equity,GBP,,ETF,Diversified,ISF.L,Equity ETFs,IE00B53HP851,0
+VUKE.L,Vanguard FTSE 100 UCITS ETF (Dist),UK Equity,GBP,,ETF,Diversified,ISF.L,Equity ETFs,IE00B810Q511,0
+VMID.L,Vanguard FTSE 250 UCITS ETF (Dist),Benchmark,GBP,,ETF,Diversified,ISF.L,Equity ETFs,IE00BKX55Q28,0
+MIDD.L,iShares FTSE 250 UCITS ETF (Dist),UK Mid Cap Equity,GBP,,ETF,Diversified,VMID.L,Equity ETFs,IE00B00FV128,0
+VERX.L,Vanguard FTSE Developed Europe ex UK UCITS ETF (Dist),Europe Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BKX55S42,0
+VJPN.L,Vanguard FTSE Japan UCITS ETF (Dist),Japan Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B95PGT31,0
+VFEM.L,Vanguard FTSE Emerging Markets UCITS ETF (Dist),Emerging Markets Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B3VVMM84,0
+VFEG.L,Vanguard FTSE Emerging Markets UCITS ETF (Acc),Emerging Markets Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BK5BR733,0
+EMIM.L,iShares Core MSCI EM IMI UCITS ETF (Acc),Emerging Markets Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BKM4GZ66,0
+VGOV.L,Vanguard UK Gilt UCITS ETF (Dist),UK Government Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B42WWV65,0
+IGLT.L,iShares Core UK Gilts UCITS ETF (Dist),Benchmark,GBP,,ETF,Fixed Income,,Bond ETFs,IE00B1FZSB30,0
+VAGS.L,Vanguard Global Aggregate Bond UCITS ETF GBP Hedged (Acc),Global Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00BG47K971,0
+SGLN.L,iShares Physical Gold ETC,Benchmark,GBP,,ETC,Gold,,Commodity ETPs,IE00B4ND3602,0
+IGLN.L,iShares Physical Gold ETC,PRECIOUS_METALS,USD,,ETC,Gold,PHAU.L,Commodity ETPs,IE00B4ND3602,0
+SSLN.L,iShares Physical Silver ETC,PRECIOUS_METALS,GBP,,ETC,Silver,SGLN.L,Commodity ETPs,IE00B4NCWG09,0
+ISLN.L,iShares Physical Silver ETC,PRECIOUS_METALS,USD,,ETC,Silver,COMM.L,Commodity ETPs,IE00B4NCWG09,0
+PHAU.L,WisdomTree Physical Gold,PRECIOUS_METALS,USD,,ETC,Gold,IGLN.L,Commodity ETPs,JE00B1VS3770,0
+PHAG.L,WisdomTree Physical Silver,PRECIOUS_METALS,USD,,ETC,Silver,COMM.L,Commodity ETPs,JE00B1VS3333,0
+PHPT.L,WisdomTree Physical Platinum,PRECIOUS_METALS,USD,,ETC,Platinum,COMM.L,Commodity ETPs,JE00B1VS2W53,0
+PHPD.L,WisdomTree Physical Palladium,PRECIOUS_METALS,USD,,ETC,Palladium,COMM.L,Commodity ETPs,JE00B1VS3002,0
+COMM.L,iShares Diversified Commodity Swap UCITS ETF,Benchmark,GBP,,ETF,Broad Commodities,,Commodity ETPs,IE00BDFL4P12,0
+AIGC.L,WisdomTree Broad Commodities,COMMODITY_ETP,USD,,ETC,Broad Commodities,COMM.L,Commodity ETPs,GB00B15KY989,0
+CMOD.L,Invesco Bloomberg Commodity UCITS ETF,COMMODITY_ETP,USD,,ETF,Broad Commodities,COMM.L,Commodity ETPs,IE00BD6FTQ80,0
+COPA.L,WisdomTree Copper,COMMODITY_ETP,USD,,ETC,Industrial Metals,COMM.L,Commodity ETPs,GB00B15KXQ89,0
+GDX.L,VanEck Gold Miners UCITS ETF,MINING_ETF,USD,,ETF,Gold Miners,IGLN.L,Mining ETFs,IE00BQQP9F84,0
+GDXJ.L,VanEck Junior Gold Miners UCITS ETF,MINING_ETF,USD,,ETF,Junior Gold Miners,IGLN.L,Mining ETFs,IE00BQQP9G91,0
+GLDX.L,Global X Responsible Gold Miners UCITS ETF,MINING_ETF,USD,,ETF,Gold Miners,IGLN.L,Mining ETFs,IE000O8MVTJ6,0
+COPX.L,Global X Copper Miners UCITS ETF,MINING_ETF,USD,,ETF,Copper Miners,ISAC.L,Mining ETFs,IE0003Z9E2Y3,0
+URNU.L,Global X Uranium UCITS ETF,MINING_ETF,USD,,ETF,Uranium Miners,ISAC.L,Mining ETFs,IE000NDWFGA5,0
+URNM.L,Sprott Uranium Miners UCITS ETF,MINING_ETF,USD,,ETF,Uranium Miners,ISAC.L,Mining ETFs,IE0005YK6564,0
+URNG.L,Global X Uranium UCITS ETF (GBP line),MINING_ETF,GBP,,ETF,Uranium Miners,SSAC.L,Mining ETFs,IE000NDWFGA5,0
+URNP.L,Sprott Uranium Miners UCITS ETF (GBP line),MINING_ETF,GBP,,ETF,Uranium Miners,SSAC.L,Mining ETFs,IE0005YK6564,0
+SLXX.L,iShares Core £ Corp Bond UCITS ETF,UK Corporate Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B00FV011,0
+INXG.L,iShares £ Index-Linked Gilts UCITS ETF,UK Government Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B1FZSD53,0
+IGLS.L,iShares UK Gilts 0-5yr UCITS ETF,UK Government Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B4WXJK79,0
+IDTL.L,iShares USD Treasury Bond 20+ Year UCITS ETF (Dist),US Government Bonds,USD,,ETF,Fixed Income,CBU0.L,Bond ETFs,IE00BSKRJZ44,0
+AGGG.L,iShares Core Global Aggregate Bond UCITS ETF,Global Bonds,USD,,ETF,Fixed Income,CBU0.L,Bond ETFs,IE00B3F81409,0
+NDIA.L,iShares MSCI India UCITS ETF,India Equity,USD,,ETF,Diversified,ISAC.L,Equity ETFs,IE00BZCQB185,0
+HMCH.L,HSBC MSCI China UCITS ETF,China Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B44T3H88,0
+IUES.L,iShares S&P 500 Energy Sector UCITS ETF,US Sector Equity,USD,,ETF,Energy,VUSD.L,Sector and Thematic ETFs,IE00B42NKQ00,0
+IUHC.L,iShares S&P 500 Health Care Sector UCITS ETF,US Sector Equity,USD,,ETF,Health Care,VUSD.L,Sector and Thematic ETFs,IE00B43HR379,0
+IUIT.L,iShares S&P 500 Information Technology Sector UCITS ETF,US Sector Equity,USD,,ETF,Technology,VUSD.L,Sector and Thematic ETFs,IE00B3WJKG14,0
+INRG.L,iShares Global Clean Energy Transition UCITS ETF,Thematic Equity,GBP,,ETF,Clean Energy,SSAC.L,Sector and Thematic ETFs,IE00B1XNHC34,0
+WTAI.L,WisdomTree Artificial Intelligence UCITS ETF,Thematic Equity,USD,,ETF,Artificial Intelligence,ISAC.L,Sector and Thematic ETFs,IE00BDVPNG13,0
+ISPY.L,L&G Cyber Security UCITS ETF,Thematic Equity,GBP,,ETF,Cyber Security,SSAC.L,Sector and Thematic ETFs,IE00BYPLS672,0
+RBOT.L,iShares Automation & Robotics UCITS ETF,Thematic Equity,USD,,ETF,Robotics,ISAC.L,Sector and Thematic ETFs,IE00BYZK4552,0
+SPY,SPDR S&P 500 ETF Trust,Benchmark,USD,,ETF,Diversified,ISAC.L,Equity ETFs,,0
+XLK,Select Sector SPDR Technology ETF,Benchmark,USD,,ETF,Information Technology,SPY,Benchmark Sector ETFs,,0
+XLF,Select Sector SPDR Financial ETF,Benchmark,USD,,ETF,Financials,SPY,Benchmark Sector ETFs,,0
+XLE,Select Sector SPDR Energy ETF,Benchmark,USD,,ETF,Energy,SPY,Benchmark Sector ETFs,,0
+XLV,Select Sector SPDR Health Care ETF,Benchmark,USD,,ETF,Health Care,SPY,Benchmark Sector ETFs,,0
+XLY,Select Sector SPDR Consumer Discretionary ETF,Benchmark,USD,,ETF,Consumer Discretionary,SPY,Benchmark Sector ETFs,,0
+XLP,Select Sector SPDR Consumer Staples ETF,Benchmark,USD,,ETF,Consumer Staples,SPY,Benchmark Sector ETFs,,0
+XLI,Select Sector SPDR Industrial ETF,Benchmark,USD,,ETF,Industrials,SPY,Benchmark Sector ETFs,,0
+XLU,Select Sector SPDR Utilities ETF,Benchmark,USD,,ETF,Utilities,SPY,Benchmark Sector ETFs,,0
+XLB,Select Sector SPDR Materials ETF,Benchmark,USD,,ETF,Materials,SPY,Benchmark Sector ETFs,,0
+XLRE,Select Sector SPDR Real Estate ETF,Benchmark,USD,,ETF,Real Estate,SPY,Benchmark Sector ETFs,,0
+XLC,Select Sector SPDR Communication Services ETF,Benchmark,USD,,ETF,Communication Services,SPY,Benchmark Sector ETFs,,0
+CBU0.L,iShares $ Treasury Bond 7-10yr UCITS ETF (Acc),Benchmark,USD,,ETF,Fixed Income,,Bond ETFs,IE00B3VWN518,0
+SPX4.L,SPDR S&P 400 U.S. Mid Cap UCITS ETF (Acc),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00B4YBJ215,0
+SMGB.L,VanEck Semiconductor UCITS ETF,Thematic Equity,GBP,,ETF,Semiconductors,SSAC.L,Sector and Thematic ETFs,IE00BMC38736,0
+SEMI.L,iShares MSCI Global Semiconductors UCITS ETF,Thematic Equity,GBP,,ETF,Semiconductors,SSAC.L,Sector and Thematic ETFs,IE000I8KRLL9,0
+SEMG.L,Amundi MSCI Semiconductors UCITS ETF Acc,Thematic Equity,GBP,,ETF,Semiconductors,SSAC.L,Sector and Thematic ETFs,LU1900066033,0
+NATP.L,HANetf Future of Defence UCITS ETF (Acc),Thematic Equity,GBP,,ETF,Defence,SSAC.L,Sector and Thematic ETFs,IE000OJ5TQP4,0
+DFNG.L,VanEck Defense UCITS ETF,Thematic Equity,GBP,,ETF,Defence,SSAC.L,Sector and Thematic ETFs,IE000YYE6WK5,0
+NUCG.L,VanEck Uranium and Nuclear Technologies UCITS ETF,Thematic Equity,GBP,,ETF,Nuclear and Uranium,SSAC.L,Sector and Thematic ETFs,IE000M7V94E1,0
+FLRK.L,Franklin FTSE Korea UCITS ETF,Korea Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BHZRR030,0
+SILG.L,Global X Silver Miners UCITS ETF (GBP line),MINING_ETF,GBP,,ETF,Silver Miners,SSAC.L,Mining ETFs,IE000UL6CLP7,0
+DGIT.L,iShares Digitalisation UCITS ETF,Thematic Equity,GBP,,ETF,Digitalisation,SSAC.L,Sector and Thematic ETFs,IE00BYZK4883,0
+WAGB.L,WisdomTree AI Infrastructure UCITS ETF (GBP line),Thematic Equity,GBP,,ETF,AI Infrastructure,SSAC.L,Sector and Thematic ETFs,IE000XHZP7D3,0
+PAIG.L,"WisdomTree Physical AI, Humanoids and Drones UCITS ETF (GBP line)",Thematic Equity,GBP,,ETF,Physical AI,SSAC.L,Sector and Thematic ETFs,IE000LCKJ888,0
+QWTM.L,WisdomTree Quantum Computing UCITS ETF (GBP line),Thematic Equity,GBP,,ETF,Quantum Computing,SSAC.L,Sector and Thematic ETFs,IE000W8WMSL2,0
+INTL.L,WisdomTree Artificial Intelligence UCITS ETF (GBP line),Thematic Equity,GBP,,ETF,Artificial Intelligence,SSAC.L,Sector and Thematic ETFs,IE00BDVPNG13,0
+AIGA.L,WisdomTree Agriculture,COMMODITY_ETP,USD,,ETC,Agriculture,COMM.L,Commodity ETPs,GB00B15KYH63,1
+AIGE.L,WisdomTree Energy,COMMODITY_ETP,USD,,ETC,Energy,COMM.L,Commodity ETPs,GB00B15KYB02,1
+AIGP.L,WisdomTree Precious Metals,COMMODITY_ETP,USD,,ETC,Precious Metals,COMM.L,Commodity ETPs,GB00B15KYF40,1
+COGO.L,WisdomTree AT1 CoCo Bond UCITS ETF,Global Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00BFNNN459,0
+ACWI,,,,,,,,,,1
+AGBP.L,,,GBP,,,,,,IE00BF540Y54,1
+ENPH,,,,,,,,,,1
+IJH,,,,,,,,,,1
+IWM,,,,,,,,,,1
+SMH,,,,,,,,,,1
+SQZ.L,,,GBP,,,,,,GB00B0CY5V57,1
+XBI,,,,,,,,,,1

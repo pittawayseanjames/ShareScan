@@ -1,0 +1,1188 @@
+================================================================================
+
+SHARESCAN — SIMPLIFIED ARCHITECTURE, OPERATIONS & TUNING HANDOFF GUIDE
+
+================================================================================
+
+Purpose: A self-contained plain-text reference for a generic LLM or operator.
+
+Status : Living project handoff. Treat implementation and tests as authoritative.
+
+         The project includes data ingestion, validation, indicators, scanning,
+
+         and a separate tuning harness; do not assume code is frozen.
+
+Notes  : Validate exact CLI flags in each script with `--help` before running.
+
+         Database coverage is ticker-specific and changes after downloads.
+
+         Never treat an example date as a universal DB boundary; query the DB.
+
+         Historical tuning segments are year-based and end no later than 2018.
+
+         The standard tuning workflow has separate fixed date blocks.
+
+
+
+--------------------------------------------------------------------------------
+
+1. APPLICATION OVERVIEW
+
+--------------------------------------------------------------------------------
+
+ShareScan is a Python-based equity/ETF/index data pipeline, validator, scanner,
+
+and parameter-tuning suite backed by SQLite (`database/datalayer.sqlite`).
+
+
+
+Core design goals:
+
+- Maintain a clean, validated production database (`datalayer.sqlite`) with
+
+  strict row-level quality codes (`row_codes`) and protected/locked rows.
+
+- Support incremental SQL delta writes (`replace_bars_delta`) so only changed
+
+  bars are rewritten and indicator invalidation stays minimal.
+
+- Pull daily (`1d`) and intraday (`15m`) OHLCV bars from `yfinance` (with
+
+  optional EODHD support via `dl_eodhd.py`).
+
+- Generate and compare scan watchlists from validated data.
+
+- Support deep historical rough tuning (back to 1970-01-01 where available) on
+
+  an isolated sandbox/tuning copy of the database without risking production.
+
+
+
+--------------------------------------------------------------------------------
+
+2. DEPENDENCIES
+
+--------------------------------------------------------------------------------
+
+Core runtime:
+
+- Python 3.x (Windows / PowerShell environment; `sqlite3.exe` is NOT required
+
+  because Python's built-in `sqlite3` module is used)
+
+- `yfinance`            (market data downloads; 1d deep history, 15m ~60d cap)
+
+- `pandas`              (time-series and OHLCV manipulation)
+
+- Built-in stdlib       (`sqlite3`, `pathlib`, `datetime`, `msvcrt`/`fcntl`)
+
+
+
+Optional / Testing:
+
+- `exchange-calendars`  (optional market holiday/session calendar for
+
+                         `dl_calendar.py`; falls back to weekday +
+
+                         `non_trading_dates` if not installed)
+
+- `pytest` (+ `pytest-xdist` for `pytest -q -n 4`)
+
+
+
+Important note on `_requirements.txt`:
+
+- Ensure the `exchange-calendars` entry is a package specifier
+
+  (`exchange-calendars` or `# optional: exchange-calendars`), NOT a shell
+
+  command (`python -m pip install ...`), otherwise `pip install -r` will fail.
+
+
+
+--------------------------------------------------------------------------------
+
+3. MODULE LIST (FILE DESCRIPTIONS)
+
+--------------------------------------------------------------------------------
+
+Data Layer & Ingestion:
+
+- `download.py`             CLI entry point for downloading/updating bars,
+
+                            handling `--tickers`, `--interval`, `--backfill-days`,
+
+                            and `next_due_lines()` scheduling output.
+
+- `dl_db.py`                SQLite schema, `DEFAULT_SETTINGS`, connection
+
+                            management, `replace_bars`, `replace_bars_delta`
+
+                            (incremental SQL writes), and `mark_indicators_dirty`.
+
+- `dl_fetch.py`             Fetch/merge/backfill orchestration (`fetch_ticker`,
+
+                            `due_tickers`, protected-row preservation).
+
+- `dl_validate.py`          Row validation logic (`is_full_row()`), flagging
+
+                            `NO_DOWNLOAD`, `INVALID_OHLC`, `UNIT_ERROR`,
+
+                            `QUARANTINED`, etc.
+
+- `dl_eodhd.py`             Optional EODHD data provider integration.
+
+- `dl_calendar.py`          Optional `exchange-calendars` wrapper mapping ticker
+
+                            suffixes (`.L`, `.DE`, `.PA`, unsuffixed -> `XNYS`)
+
+                            for `calendar_name`, `always_open`, and `next_ready`.
+
+- `dl_ops.py`               Operational safety: OS-level run lock
+
+                            (`download.lock.guard` via `msvcrt`/`fcntl`), inode
+
+                            heartbeat/unlink checks, UTC `backup_db()` with
+
+                            `_0001`-`_9999` collision suffixes, housekeeping.
+
+
+
+Scanning & Watchlists:
+
+- `scan.py`                 CLI entry point for scanning tickers and generating
+
+                            watchlists (supports historical `--as-of YYYY-MM-DD`).
+
+- `scan_data.py`            Read helpers for scans, including `latest_rows()`
+
+                            which streams past flagged bars using `FullCache`
+
+                            until `Depth` usable rows are collected.
+
+
+
+Tuning Harness:
+
+- `ut_tune.py`              Main tuning harness for parameter sweeps and
+
+                            rolling/historical evaluation.
+
+- `ut_tune_segments.py`     Segmented/rolling historical fold support for tuning.
+
+
+
+Tests & Docs:
+
+- `test_backfill.py`        Offline tests for backfill targets, protected merges,
+
+                            dirty-indicator marking, and daily-only settings.
+
+- `test_bar_delta.py`       Parity/mutation tests for `replace_bars_delta` vs
+
+                            `replace_bars` (append, price, insert, delete, meta).
+
+- `test_operational_edges.py` Tests for cross-process lock exclusion, same-second
+
+                            UTC backups, streaming past `INVALID_OHLC`, and
+
+                            `dl_calendar.next_ready()`.
+
+- `_backfill.md`            Backfill & `--as-of` behavior documentation.
+
+- `_operational_notes.md`   Lock guard, UTC backup naming, history streaming,
+
+                            and optional `exchange-calendars` notes.
+
+- `_ut_tune.md`             Detailed tuning harness notes and baseline dates.
+
+- `_requirements.txt`       Python dependency list.
+
+
+
+--------------------------------------------------------------------------------
+
+4. PROCESS LIST & PROCESS FLOW
+
+--------------------------------------------------------------------------------
+
+High-level processes:
+
+1. Lock & Backup (`dl_ops.py`)      Acquire OS lock, optionally snapshot DB.
+
+2. Fetch (`download.py`/`dl_fetch.py`) Determine due tickers, pull OHLCV.
+
+3. Validate (`dl_validate.py`)      Score rows, assign `row_codes`.
+
+4. Delta Write (`dl_db.py`)         Diff new vs existing rows; apply
+
+                                    `replace_bars_delta`; mark indicators dirty
+
+                                    from earliest changed timestamp.
+
+5. Scan (`scan.py`/`scan_data.py`)  Stream usable bars, run signals, emit
+
+                                    watchlist (live or `--as-of`).
+
+6. Tune (`ut_tune*.py`)             Evaluate parameter sets across historical
+
+                                    folds on a tuning DB copy.
+
+7. Promote                          Apply chosen parameters back to live DB.
+
+
+
+End-to-end flow:
+
+  [download.py] -> [dl_ops.run_lock] -> [dl_fetch.due_tickers]
+
+       -> [yfinance / dl_eodhd] -> [dl_validate] -> [dl_db.replace_bars_delta]
+
+       -> [mark_indicators_dirty] -> [datalayer.sqlite]
+
+
+
+  [datalayer.sqlite] -> [scan_data.latest_rows (skips flagged bars)]
+
+       -> [scan.py (live or --as-of)] -> [Watchlist output]
+
+
+
+  [datalayer.sqlite] --(controlled copy/freeze)--> [datalayer_frozen.sqlite]
+
+       -> [ut_tune.py --segments / standard build-search workflow]
+
+       -> [Tuning Report] -> [Promote validated params to live DB]
+
+
+
+--------------------------------------------------------------------------------
+
+5. PULLING 1D AND 15MIN DATA
+
+--------------------------------------------------------------------------------
+
+How data pulling works:
+
+- `download.py` is the single CLI entry point for both daily (`1d`) and intraday
+
+  (`15m`) downloads.
+
+- On every run, it acquires the OS lock (`dl_ops.run_lock()`), checks which
+
+  tickers are due (`dl_fetch.due_tickers()`), fetches bars from `yfinance` (or
+
+  `dl_eodhd`), validates each row (`dl_validate`), and writes ONLY changed rows
+
+  via `dl_db.replace_bars_delta()` while preserving protected/locked rows.
+
+- Indicators are automatically marked dirty from the earliest changed timestamp.
+
+
+
+Key provider limits:
+
+- `1d` (daily): Deep raw history available (~38 yrs UK `.L`, ~40-65 yrs US
+
+  legacy equities, ~98 yrs indexes like `^GSPC`). Production DB baseline
+
+  defaults to `full_days_1d = 2922` (~8 years, e.g., back to ~2018-12-17).
+
+- `15m` (intraday): Strictly capped by Yahoo at ~60 days rolling window
+
+  (`full_days_15m = 60`). It cannot be backfilled for multiple years.
+
+
+
+Useful CLI parameters (verify exact names with `python download.py --help`):
+
+- `--tickers <SYM1,SYM2>`   Limit the run to a comma-separated list of tickers
+
+                            (e.g., `AAPL,WEIR.L,BP.L`). Omit to process all due
+
+                            tickers in the database.
+
+- `--interval <1d|15m|both>` Choose which bar interval to pull.
+
+- `--backfill-days [N]`     Daily (`1d`) only—even under `--interval both`.
+
+                            * With `N`: pulls `N` days of `1d` history. If `N`
+
+                              exceeds `full_days_1d`, `full_days_1d` is raised
+
+                              to `N`. If `N` exceeds `max_history_1d`,
+
+                              `max_history_1d` is bumped to `N + 100`.
+
+                            * Without `N`: uses the DB's current `full_days_1d`
+
+                              value.
+
+                            * Default (`0`): normal incremental update.
+
+
+
+A. Daily (`1d`) pull examples:
+
+  # 1. Normal incremental 1d update for all due tickers
+
+  python download.py --interval 1d
+
+
+
+  # 2. Normal incremental 1d update for specific tickers
+
+  python download.py --interval 1d --tickers AAPL,WEIR.L,BP.L
+
+
+
+  # 3. 10-year daily backfill (3650 days) for specific tickers (tuning copy!)
+
+  python download.py --interval 1d --tickers AAPL,WEIR.L --backfill-days 3650
+
+
+
+  # 4. Full daily backfill using the DB's current `full_days_1d` setting
+
+  python download.py --interval 1d --backfill-days
+
+
+
+  # 5. Deep 50-year daily backfill (18263 days) for long-term rough tuning
+
+  python download.py --interval 1d --backfill-days 18263
+
+
+
+B. Intraday (`15m`) pull examples:
+
+  # 1. Normal incremental 15m update for all due tickers
+
+  python download.py --interval 15m
+
+
+
+  # 2. Pull/refresh 15m bars for specific tickers (e.g., BP and BP.L)
+
+  python download.py --interval 15m --tickers BP,BP.L
+
+
+
+  # Note: Yahoo ignores requests deeper than ~60 rolling days for `15m`, and
+
+  # `--backfill-days` only applies to `1d` bars.
+
+
+
+C. Combined pull example:
+
+  # Run both intervals (normal incremental update)
+
+  python download.py --interval both
+
+
+
+  # Run both intervals with a daily backfill (backfill still applies to 1d only)
+
+  python download.py --interval both --backfill-days 3650
+
+
+
+D. Quick read-only SQLite depth checks (PowerShell-safe via here-string):
+
+  # Check 1d depth across all tickers
+
+  @'
+
+  import sqlite3
+
+  c = sqlite3.connect("file:database/datalayer.sqlite?mode=ro", uri=True)
+
+  q = """
+
+  SELECT ticker, COUNT(*), MIN(ts), MAX(ts)
+
+  FROM bars WHERE interval = '1d'
+
+  GROUP BY ticker ORDER BY MIN(ts) ASC
+
+  """
+
+  for r in c.execute(q):
+
+      print(r)
+
+  c.close()
+
+  '@ | python.exe -
+
+
+
+  # Check 15m depth and last timestamp for a specific pair (e.g., BP / BP.L)
+
+  @'
+
+  import sqlite3
+
+  c = sqlite3.connect("file:database/datalayer.sqlite?mode=ro", uri=True)
+
+  q = """
+
+  SELECT ticker, COUNT(*), MIN(ts), MAX(ts)
+
+  FROM bars WHERE interval = '15m' AND ticker IN ('BP', 'BP.L')
+
+  GROUP BY ticker ORDER BY ticker
+
+  """
+
+  for r in c.execute(q):
+
+      print(r)
+
+  c.close()
+
+  '@ | python.exe -
+
+--------------------------------------------------------------------------------
+
+6. CHANGING SETTINGS
+
+--------------------------------------------------------------------------------
+
+Settings live in the SQLite `settings` table (`name`, `value`).
+
+Default key values for new DBs:
+
+- `full_days_1d`    = `2922`  (~8 yrs; primary active 1d download window)
+
+- `full_days_15m`   = `60`    (~60 days; intraday rolling window)
+
+- `max_history_1d`  = `0`  (automatic purging disabled by default)
+
+- `max_history_15m` = `0`  (automatic purging disabled by default)
+
+
+
+Inspect active day/history/full settings (PowerShell-safe):
+
+  @'
+
+  import sqlite3
+
+  c = sqlite3.connect("database/datalayer.sqlite")
+
+  for name, val in c.execute("SELECT name, value FROM settings ORDER BY name"):
+
+      if any(k in name for k in ("day", "hist", "full", "backfill")):
+
+          print(f"{name}={val}")
+
+  c.close()
+
+  '@ | python.exe -
+
+
+
+Update `full_days_1d` (example presets: 10y=3653, 12y=4383, 15y=5479, 20y=7305,
+
+25y=9131, 50y=18263):
+
+  @'
+
+  import sqlite3
+
+  c = sqlite3.connect("database/datalayer.sqlite")
+
+  cur = c.execute("UPDATE settings SET value='5479' WHERE name='full_days_1d'")
+
+  print("Updated rows:", cur.rowcount)
+
+  c.commit()
+
+  c.close()
+
+  '@ | python.exe -
+
+
+
+Note: Always run deep `full_days_1d` experiments on a COPY of the DB
+
+(`database/datalayer_tune.sqlite`), not on production `datalayer.sqlite`.
+
+
+
+--------------------------------------------------------------------------------
+
+7. GENERATING & COMPARING WATCHLISTS
+
+--------------------------------------------------------------------------------
+
+Generate a live watchlist:
+
+  python scan.py --run
+
+
+
+Generate a historical point-in-time watchlist (`--as-of`):
+
+  python scan.py --run --as-of 2021-01-04
+
+
+
+Save outputs to dated text/CSV files so runs can be diffed cleanly:
+
+  python scan.py --run --as-of 2025-12-24 > watchlist_2025-12-24.txt
+
+  python scan.py --run --as-of 2026-12-24 > watchlist_2026-12-24.txt
+
+
+
+Compare two watchlists in PowerShell:
+
+  Compare-Object (Get-Content watchlist_2025-12-24.txt) `
+
+                 (Get-Content watchlist_2026-12-24.txt)
+
+
+
+Or in Python (shows added, removed, and kept lines):
+
+  @'
+
+  a = set(open("watchlist_2025-12-24.txt").read().splitlines())
+
+  b = set(open("watchlist_2026-12-24.txt").read().splitlines())
+
+  print("Added  :", sorted(b - a))
+
+  print("Removed:", sorted(a - b))
+
+  print("Kept   :", len(a & b))
+
+  '@ | python.exe -
+
+
+
+--------------------------------------------------------------------------------
+
+8. TEST & TUNING HARNESS (`ut_tune.py` / `ut_tune_segments.py`)
+
+--------------------------------------------------------------------------------
+
+Date windows:
+
+- Historical exploratory segments: year-based start/end arguments; start year
+  must be at least 1 and end year must be no later than 2018. Actual usable
+  coverage is ticker- and benchmark-specific.
+- Standard build/search/final-test workflow: separate fixed selection,
+  confirmation, purged-gap and holdout dates defined in `ut_tune.py`.
+- Do not treat raw pre-2019 history as equivalent to the validated standard
+  workflow data. Deep history is exploratory and may contain revised prices,
+  symbol survivorship and unit/metadata problems.
+
+Golden rule:
+
+  NEVER tune or deep-backfill directly against `database/datalayer.sqlite`.
+
+  Copy it first:
+
+    Copy-Item database\datalayer.sqlite database\datalayer_tune.sqlite
+
+
+
+A. Starting runs:
+
+  1. Confirm the CLI options for your current script version:
+
+       python ut_tune.py --help
+
+  2. Historical segments default to `database/datalayer_frozen.sqlite`; pass
+
+     `--db` explicitly if using another frozen historical copy. They accept
+
+     year ranges ending by 2018. Standard build/search uses its own fixed dates.
+
+     Write output to a new, dedicated report path so passes are reproducible.
+
+
+
+B. Changing the default step parameter:
+
+  - Coarse pass: Use a wider step size (typically 20%) for historical
+
+    segments ending by 2018; review candidate grids and coverage.
+
+  - Fine pass  : Narrow only around a reviewed candidate profile, and keep
+
+    standard confirmation/holdout periods separate from selection.
+
+  - Check `python ut_tune.py --help` or the parameter config dict in
+
+    `ut_tune.py` / `_ut_tune.md` for the exact step flag/constant name.
+
+
+
+C. Changing a specific parameter:
+
+  - Override a single parameter while holding all other parameters fixed at
+
+    their current baseline/winner from the prior pass (coordinate search).
+
+  - Record which parameter was varied and keep the fold boundaries identical
+
+    (`--segments` historical folds) so scores are apples-to-apples comparable.
+
+
+
+D. Viewing and interpreting tuning reports:
+
+  - Do not pick a single sharp spike (often overfit to one regime or ticker).
+
+  - Look for a broad, stable **plateau** where neighboring step values produce
+
+    similar strong scores across multiple rolling folds/segments.
+
+  - Check segment consistency: a parameter set that works only in one decade
+
+    or market regime will degrade in live trading.
+
+  - Cross-check worst-case drawdown, hit rate, trade/signal count (watch for
+
+    too few trades), and any tickers flagged with `UNIT_ERROR` or `BAD_TICK`.
+
+
+
+E. Saving results and feeding into the next pass:
+
+  - After each pass, save the JSON report with a descriptive name (e.g.,
+
+    `historical_1975_1979_coarse.json`, `historical_1980s_refine.json`).
+
+  - Pass 1 (Coarse): Wide bounds + large step -> identify promising region.
+
+  - Pass 2 (Refine): Narrow bounds around Pass 1 plateau + smaller step.
+
+  - Pass 3 (Holdout/Validate): Lock top 1-3 candidates and test unchanged on
+
+    the validated window (`X` -> Christmas) and/or out-of-sample segment.
+
+
+
+F. Moving winning results back to the live DB:
+
+  1. Take a UTC backup of the live DB via `dl_ops.backup_db()` (or manual copy):
+
+       Copy-Item database\datalayer.sqlite database\datalayer.sqlite.bak
+
+  2. Do NOT overwrite `database/datalayer.sqlite` with `datalayer_tune.sqlite`
+
+     (the tuning DB may contain unvalidated pre-2018 bars or experimental rows).
+
+  3. Transfer ONLY the approved parameter/setting values into the live DB
+
+     `settings` table (or live config file) using a targeted `UPDATE` or the
+
+     app's settings helper.
+
+  4. Verify the updated settings read back correctly.
+
+  5. Run `python scan.py --run` on the live DB and compare the new watchlist against
+
+     the pre-promotion baseline before relying on it in production.
+
+
+
+--------------------------------------------------------------------------------
+
+9. UTILITIES
+
+--------------------------------------------------------------------------------
+
+Operational & maintenance utilities built into the repo:
+
+- `dl_ops.py`
+
+  - `run_lock()`       : Cross-process OS lock (`download.lock.guard` using
+
+                         `msvcrt` on Windows / `fcntl` on Unix) with inode
+
+                         heartbeat/unlink checks so concurrent downloads cannot
+
+                         corrupt SQLite.
+
+  - `backup_db()`      : Creates UTC-timestamped DB backups with
+
+                         `_0001`-`_9999` collision suffixes for same-second
+
+                         snapshots.
+
+  - `housekeeping()`   : Log/artifact pruning using UTC timestamps.
+
+- `dl_calendar.py`
+
+  - `calendar_name()`  : Maps ticker suffix (`.L`, `.DE`, `.PA`, unsuffixed ->
+
+                         `XNYS`) to an exchange calendar name.
+
+  - `always_open()`    : Identifies continuous/non-standard calendars.
+
+  - `next_ready()`     : Computes next market-open/ready timestamp using
+
+                         `exchange-calendars` (or weekday + `non_trading_dates`
+
+                         fallback when the optional package is absent).
+
+
+
+One-off diagnostic / verification snippets (PowerShell-safe):
+
+- Read-only `15m` SQLite vs live `yfinance` check (e.g., `BP` / `BP.L`):
+
+    python.exe ytest3.py
+
+  (Tip: keep ad-hoc check scripts named `ytest*.py` so they stay clearly
+
+  separated from production code and `test_*.py` suites.)
+
+- Run the automated test suite:
+
+    pytest -q -n 4
+
+- Quick manual DB backup before any destructive or experimental change:
+
+    Copy-Item database\datalayer.sqlite database\datalayer.sqlite.bak
+
+- Create an isolated tuning DB copy:
+
+    Copy-Item database\datalayer.sqlite database\datalayer_tune.sqlite
+
+
+
+--------------------------------------------------------------------------------
+
+10. HELP / COMMON ISSUES & FIXES
+
+--------------------------------------------------------------------------------
+
+1. `sqlite3.exe is not recognized` (Windows PowerShell)
+
+   - Fix: You do not need `sqlite3.exe`. Use Python's built-in `sqlite3` module
+
+     via a `.py` file or a single-quoted PowerShell here-string piped to
+
+     `python.exe -`.
+
+
+
+2. `SyntaxError: invalid syntax` when running SQL in Python
+
+   - Fix: SQL queries (`SELECT ...`) must be passed inside quotes to
+
+     `conn.execute(...)` in a `.py` file, not executed directly by `python.exe`.
+
+
+
+3. PowerShell eats `\"` inside `python.exe -c "..."`
+
+   - Fix: Never rely on complex `\"` escaping in `-c`. Use:
+
+       @'
+
+       import sqlite3
+
+       ...
+
+       '@ | python.exe -
+
+
+
+4. `pip install -r _requirements.txt` fails on `exchange-calendars`
+
+   - Fix: Replace `python -m pip install exchange-calendars` with
+
+     `exchange-calendars` (or comment it out if you want the weekday fallback).
+
+
+
+5. `15m` data stops ~60 days back (or a ticker has no `15m` rows)
+
+   - Fix: Yahoo strictly caps `15m` history at ~60 days. Confirm `full_days_15m`
+
+     and check that the ticker (e.g., US `BP` vs UK `BP.L`) is enabled for `15m`
+
+     in the `tickers` table. Run a normal incremental pull if `last_ts` is stale.
+
+
+
+6. `max_history_1d` doesn't seem to prune old rows
+
+   - Fix: positive max-history limits enable automatic purging; see docs/_retention.md. Previously
+
+     these limits were informational. Zero disables purging.
+
+
+
+7. Deep backfill introduces `UNIT_ERROR` / GBP vs GBp issues on `.L` tickers
+
+   - Fix: Keep deep backfills isolated in `datalayer_tune.sqlite`. Inspect
+
+     flagged rows via `row_codes` and treat pre-validated bars as rough-tuning
+
+     data only.
+
+
+
+8. Lock file blocks a run (`download.lock.guard` / stale lock)
+
+   - Fix: Confirm no other `download.py` process is running. The OS-level lock
+
+     releases automatically when the holding process exits; retry once clear.
+
+
+
+9. `latest_rows()` returns fewer usable rows than expected
+
+   - Fix: `scan_data.latest_rows()` streams past flagged bars until `Depth`
+
+     usable rows are found or history ends. If a ticker still falls short,
+
+     inspect its `row_codes` distribution in `bars`—the ticker likely lacks
+
+     enough unflagged history in the DB.
+
+================================================================================
+
+--------------------------------------------------------------------------------
+11. DATABASE ROW STATES (`bars.row_codes`)
+--------------------------------------------------------------------------------
+
+`row_codes` is a semicolon-separated list, not a single mutually-exclusive state.
+A row may carry more than one code. The authoritative definitions are in
+`dl_validate.py`, `dl_crosscheck.py`, `dl_ticks.py` and `dl_gaps.py`.
+
+The key distinction is between a row being present, a row being full, and a row
+being usable by indicators/scans:
+
+- `dl_validate.is_full_row()` returns true only when every code is in
+  `ALLOWED_FLAGS` (or there are no codes).
+- `scan_data` and `dl_calc.series_of()` require a full row and a non-NULL close.
+- A flagged row can therefore remain usable. Do not assume every non-empty
+  `row_codes` value means the row is excluded.
+- `BASELINE_SKIP` is a separate, stricter set used when choosing the previous
+  valid close for neighbour checks.
+
+Codes and their practical meaning:
+
+Mechanical / missing-data codes:
+- `NO_DOWNLOAD`       Expected date/bar is missing; repairable.
+- `NO_TRADING`        Placeholder on a weekend/known non-trading date; not a
+                      price observation.
+- `INVALID_OHLC`      OHLC values are missing, non-finite, non-positive, or
+                      inconsistent; repairable.
+- `INVALID_VOLUME`    Volume is missing, non-finite or negative; repairable.
+- `ZERO_VOLUME`       Zero daily volume on a non-index ticker; allowed flag,
+                      so the row can remain usable.
+- `WEEKEND`           Daily row falls on a weekend for a non-24x7 ticker.
+
+Neighbour/statistical codes:
+- `BAD_TICK`          Suspected one-day bad tick that reverses; repairable.
+- `UNIT_ERROR`        Suspected price-unit jump (e.g. GBp/GBP); retained and
+                      excluded from the valid-close baseline; manually review.
+- `LARGE_MOVE`        Large daily move; flag only and remains usable.
+- `STALE_PRICE`       Repeated identical closes; flag only and remains usable.
+- `FLAT_ZERO_VOL`     Flat zero-volume bar far from the last valid close;
+                      repairable.
+- `VOLUME_SPIKE`      Unusually high volume; flag only and remains usable.
+- `FAULT_DATE`        Date-wide or configured known bad date; excluded from
+                      baseline and scan usability.
+
+Manual / terminal / accepted codes:
+- `REPAIR_FAILED`     Repair attempts exhausted; locked and not usable.
+- `GAP_ACCEPTED`      Missing gap deliberately accepted; terminal/kept state.
+- `QUARANTINED`       Manually quarantined; not usable.
+- `MANUAL`            Manually protected row; allowed flag and usable unless
+                      another code makes it invalid.
+- `MANUAL_EXCLUDED`   Manually excluded row; locked and not usable.
+
+15-minute cross-check / placeholder codes:
+- `DAILY_15M_RANGE`   Daily close lies outside that day's 15m range; flag only.
+- `ZERO_VOL_15M`      Daily volume is zero although enough 15m bars traded;
+                      flag only.
+- `NULL_15M`          Explicit 15m missing-bar placeholder; locked and not a
+                      normal price observation.
+
+Implementation groups (important for code changes):
+- `MECH_CODES`: `NO_DOWNLOAD`, `NO_TRADING`, `INVALID_OHLC`, `INVALID_VOLUME`,
+  `ZERO_VOLUME`, `WEEKEND`.
+- `STAT_CODES`: `BAD_TICK`, `LARGE_MOVE`, `STALE_PRICE`, `UNIT_ERROR`,
+  `FLAT_ZERO_VOL`, `VOLUME_SPIKE`, `FAULT_DATE`.
+- `REPAIRABLE`: `NO_DOWNLOAD`, `INVALID_OHLC`, `INVALID_VOLUME`, `BAD_TICK`,
+  `FLAT_ZERO_VOL`.
+- `LOCKED`: `REPAIR_FAILED`, `MANUAL`, `MANUAL_EXCLUDED`, `NULL_15M`.
+- `BASELINE_SKIP`: `MANUAL_EXCLUDED`, `QUARANTINED`, `REPAIR_FAILED`,
+  `FAULT_DATE`.
+- `ALLOWED_FLAGS`: `ZERO_VOLUME`, `GAP_ACCEPTED`, `LARGE_MOVE`, `STALE_PRICE`,
+  `MANUAL`, `DAILY_15M_RANGE`, `ZERO_VOL_15M`, `VOLUME_SPIKE`.
+
+A code's membership in these groups is operationally significant. Before
+changing a rule, inspect the constants and tests rather than inferring behavior
+from the code name. Validation thresholds are settings-table values; see
+`dl_validate.RULE_KEYS` and `DEFAULT_SETTINGS` in `dl_db.py`. Changing a rule
+setting changes `rules_hash` and causes the relevant validation state to be
+revisited.
+
+Useful read-only row-state audit (change ticker/date as needed):
+
+  @'
+  import sqlite3
+  db = sqlite3.connect("file:database/datalayer.sqlite?mode=ro", uri=True)
+  for code, n in db.execute("""
+      SELECT CASE WHEN row_codes='' THEN '(clean)' ELSE row_codes END, COUNT(*)
+      FROM bars WHERE interval='1d' GROUP BY row_codes ORDER BY COUNT(*) DESC
+  """):
+      print(f"{n:>10}  {code}")
+  db.close()
+  '@ | python.exe -
+
+
+--------------------------------------------------------------------------------
+12. PARAMETER MODEL: INDICATORS VS SCAN PROFILE
+--------------------------------------------------------------------------------
+
+There are two related but distinct parameter concerns. They share the versioned
+`parameter_sets` / `scan_parameters` storage but serve different purposes.
+
+A. Indicator-calculation parameters (`dl_calc.py` / `dl_params.py`):
+- The indicator default set controls the small set of calculation settings
+  consumed by `dl_calc.active_params()`.
+- Most indicator windows are currently LOCKED to the stored indicator-column
+  names and constants in `dl_calc.py`. A profile value that disagrees with the
+  fixed column name raises `ParameterMismatch`; do not change these values as
+  ordinary tuning knobs.
+- The currently free calculation settings are `beta_min_periods`,
+  `days_per_year`, `bench_tolerance_days`, and `benchmark_category`.
+- `dl_params.py` supports typed values: `int`, `float`, `text`, `bool`, `choice`;
+  categories include `window`, `threshold`, `weight`, `direction`, `penalty`,
+  and `setting`.
+- Saved sets are immutable. Changes require a new draft/version; only a saved
+  set may become default. Do not edit SQLite parameter rows directly.
+
+B. Scanner/tuning profile (`scan_rules.py`, default profile name
+`recovery_score`):
+- This is the profile evaluated by `scan.py` and searched by `ut_tune.py`.
+- It contains primary-rule thresholds, score weights, tier shares and optional
+  per-rule/per-test windows. Its starting values are guesses, not validated
+  predictive facts.
+- The primary score uses seven rules: drawdown, MACD histogram, 20-row
+  momentum, low-knife rebound, distance to SMA50, RSI band and 60-row momentum.
+- Ranked secondary/speculative tests are listed by `python scan.py --tests`.
+  That command is the source of truth for the installed test catalogue and
+  current weights; do not rely on older documentation counts.
+- `scan.py --clone` creates a new immutable version with changes. `--run` uses
+  the selected/default profile; `--set` and `--set-version` select a profile.
+- `python dl_params.py --list` lists stored sets and status/default flags;
+  `python dl_params.py --show` displays the default set;
+  `python dl_params.py --show --profile recovery_score --version 1` displays that named version.
+
+Parameter safety:
+- Read the exact current values and bounds from the database with `dl_params.py`
+  before recommending or changing anything.
+- Do not assume the default set called `default` and the scanner profile
+  `recovery_score` are interchangeable.
+- Keep indicator calculation parameters separate from scanner score parameters.
+- A changed scanner window may be calculated during a scan from stored bars;
+  it does not rename or rewrite the fixed stored indicator columns.
+- A change to an indicator formula/column or a locked indicator window is a
+  code/schema change requiring coordinated migration, recalculation and tests,
+  not a normal `ut_tune` sweep.
+
+Useful commands:
+
+  python dl_params.py --list
+  python dl_params.py --show
+  python dl_params.py --show --profile recovery_score --version 1
+  python scan.py --tests
+
+
+CLI convention (project-wide)
+
+All actions use named flags beginning with `--`; standalone positional inputs are not accepted.
+Values are supplied to their option, e.g. `--view 34` or `--profile recovery_score`.
+Every main CLI `--help` page includes examples of common activities. Invalid input prints an
+error, usage and help, then exits with status 2.
+
+--------------------------------------------------------------------------------
+13. TUNING HARNESS: ACTUAL COMMANDS AND GUARANTEES
+--------------------------------------------------------------------------------
+
+The current parser uses the double-dash subcommand aliases shown below. Run
+`python ut_tune.py --help` on the checked-out code before copying commands.
+For historical segments, the actual invocation is `--segments` (not the bare
+word `segments`):
+
+  python ut_tune.py --segments --help
+
+Historical segment behavior in the current code:
+- `--start-year` accepts 1 through `--end-year`.
+- `--end-year` must be no later than 2018. 2018 is intentionally reserved as
+  the last historical-segment year; 2019+ belongs to the standard workflow.
+- Both arguments are years, not arbitrary date strings.
+- `--train-years` and `--confirm-years` must be positive.
+- A complete fold must fit inside the requested years. If no complete fold
+  fits, the command errors.
+- The source DB defaults to `database/datalayer_frozen.sqlite`; pass `--db`
+  explicitly when using another read-only historical copy.
+- The command checks for at least one daily bar anywhere in the requested
+  year range. If none exists, it exits with an error before tuning. This is a
+  database-wide check, not proof that every ticker has data or sufficient
+  history. Review ticker/benchmark coverage and usable observations separately.
+- The report is written to a new JSON path; an existing output path is refused.
+- The sweep is an exploratory independent coordinate search: each parameter
+  is varied independently against the same original profile. It does not
+  evaluate every parameter combination and does not automatically save a
+  combined winning profile.
+- Selection needs at least 16 common usable weeks; otherwise the current
+  value is retained. Confirmation is evaluated separately and needs at least
+  16 weeks to produce a confirmation delta.
+- Historical segment outcomes use the tuning harness's 39-bar outcome rules.
+  Keep enough future bars beyond the signal date and do not use the end of a
+  data range as if every signal had a complete outcome.
+
+Examples (run from the project root; use a frozen/tuning DB copy):
+
+  # One parameter, broad 1975-1979 exploration; 3 selection + 2 confirmation
+  python ut_tune.py --segments --db database/datalayer_frozen.sqlite `
+    --start-year 1975 --end-year 1979 --train-years 3 --confirm-years 2 `
+    --param p_mom20_win_n --step-pct 20 --step-count 3 --threads 4 `
+    --output reports/early_history_1975_1979_coarse.json
+
+  # Multiple eligible parameters independently; wider first-pass sweep
+  python ut_tune.py --segments --db database/datalayer_frozen.sqlite `
+    --start-year 1975 --end-year 1989 --train-years 6 --confirm-years 4 `
+    --all-params --step-pct 20 --step-count 3 --threads 4 `
+    --output reports/early_history_all_coarse.json
+
+  # Standard search supports per-parameter percentage overrides
+  python ut_tune.py --search --help
+  python ut_tune.py --search --step-pct 10 --step-count 2 `
+    --step-pct-for p_rsi_low=5
+
+The last example is illustrative of the option syntax; use the `--search`
+workflow only after its required build/profile prerequisites are satisfied.
+The historical `--segments` parser has one shared `--step-pct`; it does not
+currently accept `--step-pct-for`.
+
+Step-percentage guidance for broad historical exploration:
+- 20%: sensible first sweep for broad sensitivity. It can be too coarse for
+  small thresholds or narrow parameter bounds; inspect the actual candidate
+  grid in the JSON report.
+- 10%: follow-up only for parameters with a stable, plausible response. It is
+  still centred on the profile supplied to that run, not automatically on the
+  previous report's winner.
+- 5%: fine follow-up around a deliberately selected and saved candidate
+  profile. Do not repeatedly mine the same confirmation years for a winner.
+- Below 5%: generally avoid in early-history exploratory runs; integer
+  rounding can create duplicate candidate values and false precision.
+
+For window parameters, integer candidate construction and min/max bounds may
+clip or collapse percentage-spaced values. Check the candidates actually
+written to the report. A single shared percentage is not equally meaningful
+for windows, thresholds and weights; use a smaller parameter subset for the
+historical run when scales differ substantially.
+
+Standard tuning workflow commands (build/search/report/freeze/final-test/sync)
+have their own prerequisites and fixed selection/confirmation/holdout dates.
+Do not infer that the historical segment date rules also apply to those
+commands. Read `_ut_tune.md` and inspect `ut_tune.py` / `ut_tune_research.py`
+before changing the standard workflow.
+
+
+--------------------------------------------------------------------------------
+14. SCANNER SCORE AND PROFILE INTERPRETATION
+--------------------------------------------------------------------------------
+
+- The current scanner score is on a 0-to-1 scale (not 0-to-100).
+- The primary tier begins with seven pass/fail rules and a 0.60 share. The
+  secondary and speculative tiers begin with 0.30 and 0.10 shares.
+- A zero test weight switches that ranked test off. Tier and direction also
+  affect ranked tests; inspect `scan_rules.py` and `python scan.py --tests`.
+- Hard flags such as `[Crash]`, `[Volatile]`, `[No Move]` and `[No Drawdown]`
+  are separate from the numeric score. `[Poor Data]` means required score
+  inputs are missing; it is not the same as a row-level `row_codes` state.
+- Missing indicator values do not award a primary point; the scan can still
+  score available components and flag poor data.
+- `scan.py --run` writes scan snapshot/result tables, not price bars.
+  `scan.py --view [ID]` reads a stored snapshot; `--full` and `--info` expand
+  its output. `scan.py --tests` is read-only.
+- `scan.py --clone` creates a new parameter-set version; it does not mutate a
+  saved version. Review the generated version and explicitly choose it when
+  running if it is not the default.
+
+
+--------------------------------------------------------------------------------
+15. LLM HANDOFF RULES / SOURCE OF TRUTH
+--------------------------------------------------------------------------------
+
+When another LLM receives this file without the rest of the repository, it
+should treat it as the project map and operating contract, but must not invent
+current database contents or claim to have run code/tests.
+
+When the repository is available:
+1. Read this guide first, then `_rules.txt`, `_reference.txt`, `_start.txt`,
+   `_ut_tune.md` and `__schema.sql`.
+2. Inspect the actual relevant implementation and tests before changing code.
+3. The implementation is authoritative when docs disagree. Correct the docs
+   after verifying the code; do not silently carry forward stale examples.
+4. Run the narrow relevant tests first, then the full suite when practical.
+5. Keep production `database/datalayer.sqlite` safe. Use an isolated copy for
+   backfills, historical experiments and destructive tests.
+6. Do not promote a tuning result based on selection performance alone. Keep
+   confirmation/holdout results separate and disclose data-quality/coverage
+   limitations.
+7. Before parameter changes, identify which profile/set is being changed,
+   inspect current values and bounds, preserve the old immutable version, and
+   record the new version/report path.
+8. Never treat `row_codes` as a boolean clean/dirty field. Apply the exact
+   usability rules above and preserve locked/manual states.
+
+Known doc/code caveats at the time this guide was checked:
+- The historical segment CLI is invoked with `--segments`, although some
+  earlier examples/docs used the bare subcommand `segments`.
+- Historical segment dates are year-based and capped at 2018; the standard
+  workflow has separate fixed date blocks.
+- The historical segment no-data check is database-wide (at least one 1d bar
+  in the requested years), not a per-ticker coverage guarantee.
+- The repository contains other older notes with different test counts,
+  runtime assumptions and file lists. Use `python scan.py --tests`, `--help`,
+  and current source for live details.
+
+================================================================================
+
+
+### Parameter sweep width: --step-pct and --step-count
+
+For `ut_tune.py --search` and `ut_tune.py --segments`, `--step-pct` controls the
+percentage distance between adjacent candidate values, while `--step-count` controls
+how many increments are evaluated on either side of the current profile value.
+`--step-count` defaults to 2 (five candidate positions) and accepts 1–12 (maximum
+25 candidate positions before bounds/rounding remove duplicates).
+
+For a current value of 100, `--step-pct 20 --step-count 3` produces candidates
+40, 60, 80, 100, 120, 140, 160. The maximum nominal movement is
+`step-pct × step-count` percent in either direction. Parameter bounds, integer
+rounding, validation and duplicate removal can reduce the actual grid.
+
+Use `--all-params` for an independent coordinate sweep of every eligible parameter.
+Each parameter is varied separately against the starting profile; this is not a
+full Cartesian combination search. Use `--param NAME` to isolate a parameter
+deliberately, such as `p_mom20_win_n` (the momentum-20 window). For broad sweeps,
+prefer `--all-params` rather than specifying one parameter.
+
+Suggested exploratory progression:
+- Broad: `--step-pct 20 --step-count 3`
+- Narrower: `--step-pct 10 --step-count 3`
+- Fine: `--step-pct 5 --step-count 2`
+
+`--step-count` changes parameter-grid width, not the historical date/fold window.
+See `docs/_ut_tune.md` for Step A/Step B examples and historical fold details.

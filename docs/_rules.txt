@@ -1,0 +1,103 @@
+WHAT THE SCORE IS MADE OF
+=========================
+Aim: find shares likely to recover over about 2, 4 or 8 weeks. Buying only. One list for all categories.
+
+Every weight, limit and direction here is a guessed starting value. The one test made so far found no useful prediction (see _ut_tune.md).
+Use the list as a group of candidates, not as a forecast.
+
+1. THE SCORE
+------------
+One score from 0 to 1. Three parts are averaged:
+
+   prim   60%   seven pass-or-fail rules: the share of them passed
+   sec    30%   secondary tests: how the share ranks against the others
+   spec   10%   speculative tests: the same, for the less trusted ideas
+
+The seven rules (letters as shown on screen):
+   D   more than 20% below its highest close of the last 252 rows
+   H   MACD histogram above 0
+   M   price higher than 20 rows ago
+   K   more than 3% above its lowest close of the last 20 rows
+   S   no more than 5% below its 50-row average
+   R   RSI(14) between 40 and 60
+   W   60-row change better than -23%
+
+The 99 ranked tests each give a share its place among the shares scored that day, from 0 to 1. Each has its own tier, weight, direction and look-back
+windows. List them all:  python scan.py --tests
+A weight of 0 switches a test off.
+
+Starting tiers and weights, by group:
+   secondary    1.0    Recovery, Turn, Trend, Risk
+   secondary    0.5    RecoveryQuality, Fall, BarPattern, Data
+   speculative  0.25   TakeOff, Market, Volume, Liquidity, Regime (and the two former penalty tests in Behaviour)
+   speculative  0.1    Behaviour, Overhead, Session
+The 17 tests marked "Penalty" in the list are ordinary ranked tests now. The word is only a leftover label.
+
+Other columns:
+   shadow   plain average of all ranked tests. For comparison only; never decides a rank.
+   netpot   expected size of move less the cost of buying and selling. Used only to break ties.
+
+2. THE ORDER
+------------
+Scores are rounded to 0.001 first. Shares level at that point are put in order of: no [Poor Data] flag first, then higher netpot, then exact
+score, then name. So a share with 0.8248 can sit above one with 0.8252. This is intended.
+
+3. FLAGS
+--------
+Flagged shares are scored but listed in their own block under the main list. They are kept out of the pool the others are ranked against.
+   [Crash]         more than 45% below the highest close of the last 252 rows
+   [Volatile]      average daily range (ATR14) above 5.5% of the price
+   [No Move]       closed exactly where it did the row before
+   [No Drawdown]   too little history to measure the fall
+[Poor Data] is different: it marks missing inputs (less than 70% of a part could be worked out) and does not move the share to the block.
+
+Skipped altogether, with the reason stored: excluded by you, excluded for this run, more than one session out of date, no daily prices, or
+indicators not up to date.
+
+4. COSTS USED
+-------------
+   Commission     0.10% for buying and selling together
+   Stamp duty     0.50% on every .L share except ETFs and ETCs
+   Currency fee   1.16% for both ways, when not priced in pounds
+Typical totals: London share or trust 0.60%, sterling ETF 0.10%, US share 1.26%.
+
+5. SIXTEEN MEASURES STORED BUT NOT SCORED
+-----------------------------------------
+Kept with every scan for later study. See them with:  python scan.py --view 34 --info
+   i_rel_mom60           60-row change less that of its benchmark
+   i_dist_sma200         distance from the 200-row average
+   i_mom20_less_mom120   short-term strength against the longer trend
+   i_vol_ratio           recent volatility against the last 60 rows
+   i_vol_norm_dd         size of the fall measured in its own volatility
+   i_range_pos           place in its 252-row range (0 low, 1 high)
+   i_newlow_count20      new lows in the last 20 rows
+   i_newlow_sev20        the deepest of them
+   i_rows_since_newlow   rows since the last new low
+   i_higher_low10        lowest close of the last 10 rows against the 10 before
+   i_rebound_giveback    share of the bounce already lost
+   i_sma50_falling10     how fast the 50-row average is falling
+   i_median_value60      typical daily value traded, in the share's own currency
+   i_zero_vol_share60    share of the last 60 rows with no volume
+   i_zero_ret_share60    share of the last 60 rows with no price change
+   i_max_ret_z60         the largest one-day move, in standard deviations
+
+6. KNOWN WEAK POINTS
+--------------------
+ * All weights and limits are guesses.
+ * Many of the ranked tests measure nearly the same thing, so one idea can dominate a part.
+ * When the top shares all pass the seven rules, only the two smaller parts separate them. Small gaps in score mean little.
+ * Rule D wants a deep fall and rule S wants the price near its average. They pull against each other on purpose, but this has not been tested.
+ * No filter for shares that trade too little. i_median_value60 is stored to study it.
+ * US and London shares can be scored on different dates in one list, up to one session apart.
+ * [No Move] can catch a short trading day as well as a stale price.
+ * A sterling share measured against a dollar benchmark includes the currency move.
+ * Shares that have left the market are missing, which makes any test on the past look better than it was.
+
+7. CHANGE A WEIGHT OR WINDOW
+----------------------------
+A saved set of rules never changes. This saves a new version, which --run then uses:
+       python scan.py --clone --window p_mom20=10
+       python scan.py --clone --weight Mom_20=0.5
+Go back to an earlier one:   python scan.py --run --set-version 1
+Limits inside some tests, such as the 8% bounce in M7_Bounce_Failure_Freq, are fixed in scan_tests.py and have to be made into settings before they can
+be tuned.

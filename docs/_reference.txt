@@ -1,0 +1,234 @@
+HOW THE SYSTEM WORKS
+====================
+For looking things up. Setup is in _start.txt, scoring in _rules.txt, tuning in _ut_tune.md, and the consolidated LLM handoff is __sharescan_llm_guide.txt.
+If this file and the code differ, the code is right: correct this file. tests/_test_docs.py checks that every code file is named in section 3
+and that the notes name only files that exist.
+
+1. WHAT IT IS
+-------------
+A personal Python and SQLite system (called FinScan in the code) that runs on an Android tablet in Termux, Python 3.13. It keeps daily prices, and some
+15-minute prices, for about 960 US and London shares and funds, checks and repairs them, works out 33 indicators for every day, and scores the
+newest day of each share for a short-term recovery.
+
+2. Python Pre-Reqs
+------------------
+This is the iitial setup:
+ python -m pip install pandas==3.1.2
+ python -m pip install numpy==2.4.4
+ python -m pip install yfinance==1.9.0
+ python -m pip install exchange-calendars
+ python -m pip install openpyxl
+ python -m pip install pytest==9.2.0
+ python -m pip install pytest-xdist
+
+3. PROCESS MAP
+--------------
+ A  UNIVERSE      ut_ticker.py export/import <-> tickers table (source of truth; excluded flag; benchmark; category; ISIN)
+                      |
+ B  DOWNLOAD      download.py -> dl_fetch.py -> dl_providers.py (Yahoo via yfinance): daily 1d, optional 15m, paced requests
+                      |                         one run at a time (download.lock); log in _log/; backup in backups/
+                      |  Yahoo empty or a row being repaired
+                      v
+ C  FALLBACKS     dl_fallback.py: order per market from settings fallback_order_US / _UK / _OTHER
+                  STOOQ, FT, ALPHAVANTAGE, AKSHARE, SPARCERO, TWELVEDATA, EODHD   (checked against stored Yahoo closes first)
+                      |
+ D  VALIDATE      dl_validate.py (row rules) + dl_sessions.py (missing sessions) + dl_crosscheck.py (daily vs 15m)
+                  codes written to bars.row_codes; thresholds from the settings table; rules_hash change = revalidate
+                      |
+ E  REPAIR LOOP   repairable codes re-requested (3 attempts, 1 day apart) -> fallbacks -> REPAIR_FAILED (kept, locked)
+                  15m gaps: dl_ticks.py / dl_gaps.py (non-destructive)
+                      |
+ F  INDICATORS    dl_calc.py: 33 indicators stored on each daily bar; runs in the request waits (idle hook) and as a final pass
+                  after the last request; dl_migrate.py / dl_indicators.py / dl_params.py define columns and parameter sets
+                      |
+ G  SCAN          scan.py (+ scan_data / scan_rules / scan_tests / scan_info / scan_store): newest usable bar per ticker ->
+                  scored 0-1 -> snapshot in scan_snapshots / scan_results / scan_skipped / scan_test_values / scan_info
+                      |
+ H  REVIEW        ut_scan.py: list, pin, compare two snapshots, prune, explore indicators (read only except housekeeping);
+                  scan.py --view shows the watchlist
+                      |
+ I TUNING  ut_tune.py (CLI), ut_tune_research.py (search, freeze, final test and sync), ut_tune_segments.py (historical folds);
+           ut_tune_segments.py (pre-2019 historical segment folds).
+           see docs/_ut_tune.md for the research plan.
+
+
+ SIDE TOOLS (never part of the nightly run): ut_tick.py (fix/accept/exclude/drop bars by csv), ut_download.py (what each source returns),
+ ut_setting.py (change one setting, with backup), dl_sparcero.py --verify (independent check of DAILY_15M_RANGE days), dl_datewide.py
+ (Rule 4 report), dl_crosscheck.py CLI (per-date flag table), dl_isinmap.py (fill ISINs), ut_pack.py and ut_unpack.py (save the project as a zip, put it back).
+
+Stage descriptions
+ A Universe. The tickers table decides what is downloaded and scanned. download.py never reads universe.csv. ut_ticker.py exports the
+   whole universe (excluded included) and imports it back: dry run by default, --apply backs up first; a ticker missing from the
+   file is marked excluded=1; bars are never touched.
+ B Download. Daily bars for every non-excluded ticker; --interval both adds 15m. Requests are paced (pace_from_reply). --max-minutes
+   stops pulling; the most out-of-date tickers go first. A backup is made when the newest is older than backup_every_hours. A stale
+   lock (lock_stale_hours 12) is treated as a crash; a live same-host PID is never replaced. --no-download validates what is stored.
+ C Fallbacks. Only used when Yahoo has nothing or for rows being repaired (section 6).
+ D Validation. Mechanical, structural, neighbour and 15m checks (section 7). Rows keep their codes; most flags leave a row usable.
+ E Repair. Repairable codes are asked for again (repair_max_attempts 3, repair_retry_days 1, repair_max_requests 3 per ticker per
+   run); then fallbacks; then REPAIR_FAILED. Manual fixes go through ut_tick.py.
+ F Indicators. Section 8. Prices are never touched by indicator work. A failing ticker stays dirty and never fails the download.
+ G Scan. Section 9. Writes only scan_* tables, never bars.
+ H Review. Two stored scans can be compared. A pinned scan can not be deleted.
+
+4. FILES (every root .py file; tests are in tests/)
+---------------------------------------------------
+Downloader
+  download.py       main CLI (python download.py --help); only downloads/validates; takes the run lock; calls dl_calc.after_download
+  dl_db.py          schema, settings defaults, connection, persistence (replace_bars, dirty marks, provider pauses)
+  dl_fetch.py       download orchestration, merging, repair, pacing, the idle hook (Idle / IdleCalc)
+  dl_providers.py   Yahoo provider and the common provider interface history(ticker, interval, start, end, days)
+    dl_fallback.py    fallback providers STOOQ, FT, ALPHAVANTAGE, AKSHARE, SPARCERO and build_fallbacks
+  dl_twelvedata.py  Twelve Data fallback (US daily bars)
+    dl_eodhd.py       EODHD fallback for US and London daily bars; account access depends on plan
+  dl_validate.py    row rules, row codes, ALLOWED_FLAGS, VOLUME_SPIKE, FAULT_DATE, rules_hash
+  dl_sessions.py    missing-session check against exchange peers
+  dl_crosscheck.py  Rule 1 DAILY_15M_RANGE and Rule 3 ZERO_VOL_15M (flag only), date-wide fault share; REQUIRED by dl_fetch.py, dl_sparcero.py
+  dl_datewide.py    Rule 4 London date-wide price check, report only
+  dl_ops.py         run lock (Windows-safe pid_alive), backups, housekeeping, log file, run summary
+  dl_calendar.py    optional exchange-calendar lookup and next-ready session calculation
+  dl_retention.py   database retention and safe purge operations
+  dl_ticks.py       standalone 15-minute missing-bar placeholder utility
+  dl_gaps.py        standalone 15-minute missing-session diagnostic/repair (--repair; --release is a safe alias; never deletes history)
+Indicators
+  dl_indicators.py  indicator catalogue: every column, formula, lookback, parameters, dirty rule
+  dl_migrate.py     additive migration: bars columns, indicator_state, parameter tables, schema_migrations (python dl_migrate.py --check, then run)
+  dl_calc.py        calculation, incremental recalculation, benchmark_map, after_download, default-set values
+  dl_params.py      named, versioned, typed parameter sets (saved sets are immutable; a change is a new version)
+Scanner
+  scan.py           the scanner (SCAN_VERSION 4.0): --init, --run, --view, --look, --list, --tests, --clone, --as-of; compare is in ut_scan.py
+  scan_data.py      read-only data reader shared by scan.py and ut_scan.py
+  scan_rules.py     rule catalogue, seed profile recovery_score v1, evaluation of one ticker
+  scan_tests.py     the 106 RecoveryScan tests ported to the daily table (definitions, each with its own windows)
+  scan_info.py      16 info-only measures stored with each snapshot (never scored)
+  scan_day.py       the second pass after the watchlist and --look: candle and course of the last day, daily plus 15m bars (read only, never stored or scored)
+  scan_guard.py     report-only pre-scan check of the last 5 sessions for unusable, suspect and excluded bars (printed by scan.py --run; changes nothing)
+  scan_store.py     scan tables, seed profile, writing and reading snapshots
+Utilities
+  ut_ticker.py      export/import the whole universe
+  ut_tick.py        price bars: export suspect rows, FIX/ACCEPT/EXCLUDE/DROP by csv, drop = hard delete (both intervals)
+  ut_scan.py        explore stored indicators; --list --pin --unpin --delete --keep-newest --prune --compare OLD NEW
+  ut_download.py    what Yahoo and every fallback return for a ticker and date range, next to the stored close (read only)
+  ut_setting.py     show or change one settings row (dry run, backup, read-back)
+  ut_cli.py         shared command-line parsing and input helpers
+  ut_purge.py       explicit cleanup/purge utility
+  ut_pack.py        save code, tests and docs as archive/backup_yymmdd_hhmmss.zip (--full adds the database folder: archive/full_...zip)
+  ut_unpack.py      put such a zip into the project folder; dry run unless --apply; never replaces a database
+  ytest.py          ad-hoc data/provider diagnostic; not a pytest test
+  ytest2.py         ad-hoc data/provider diagnostic; not a pytest test
+  ytest3.py         ad-hoc data/provider diagnostic; not a pytest test
+  dl_sparcero.py    read-only check of a date against Sparcero MiFID II data (needs SPARCERO_API_KEY and the ISIN column)
+  dl_isinmap.py     fills the ISIN column from LSE spreadsheets; optional OpenFIGI check (needs openpyxl)
+Other files: pytest.ini, tickers.csv, docs/ (the notes), archive/ (zips), _log/, backups/, database/datalayer.sqlite (+ -wal, -shm while open; keep the three together). Every script uses database/datalayer.sqlite in the project
+folder unless --db gives another file. download.lock and backups/ sit in the project folder, not in database/. ut_pack.py never packs keys, and packs the database folder only with --full.
+
+CLI CONVENTION
+--------------
+Every action is selected with a named option (for example --run, --show, --set or --segments).
+Values belong to their named option (for example --view 34, --profile recovery_score, --version 1).
+Standalone positional inputs are not accepted. Run any script with --help for common task examples.
+Invalid arguments print an error, usage and help, then exit with status 2.
+
+5. DATA MODEL
+-------------
+datalayer.sqlite: settings, tickers, bars, bars_archive, fetch_log, validation_state, audit_log, provider_state, runs, issues
+(dl_db.py); schema_migrations, indicator_state, parameter_sets, scan_parameters (dl_migrate.py); scan_snapshots, scan_results,
+scan_skipped, scan_info, scan_test_values (scan.py --init). About 1.1 GB, 3.06 million price rows (28 Dec 2026).
+The old tables calc and calc_state were removed on 28 Dec 2026, and so was the code that made them. If an old database still has them:
+python dl_migrate.py --drop-legacy-calc --yes-i-have-a-backup.
+No plain VACUUM on the live file; inspect dl_retention.py and the current operational notes before shrinking it.
+bars: primary key (ticker, interval, ts), WITHOUT ROWID: OHLCV (raw and unified), row_codes, source, price_unit, downloaded_utc,
+retry_after_utc, repair_attempts, plus one REAL column per indicator. London prices are unified to pounds (pence / 100). Indicators use
+unadjusted Close. Rewritten rows get NULL indicators and the ticker is marked dirty. Tests never open datalayer.sqlite.
+data scanner already has useful historical filtering anc checking, also data upto Dec 2026 was reviewed for consistancey.
+
+6. SETTINGS
+-----------
+All thresholds live in the settings table (defaults in dl_db.py). Read them with: python ut_setting.py --show [--name PREFIX]. Change one with
+python ut_setting.py --set --name NAME --value VALUE (dry run), then add --apply --backup (backup, change, read-back). Unknown names are refused. Do not copy values into
+other notes; this file quotes only the ones needed to understand a rule.
+
+7. FALLBACK PROVIDERS
+---------------------
+Used only when Yahoo has nothing or for rows being repaired. Every fallback row is checked against stored Yahoo closes first: overlap match
+(fallback_min_overlap_rows 5, fallback_overlap_days 45), decimal-unit rescale (fallback_rescale_factors 100,1000), quarantine.
+  STOOQ 100/run, needs STOOQ_API_KEY (not set: skipped) | FT 30/run, London only, last 49 days | ALPHAVANTAGE 20/run, AV_API_KEY, 25/day free |
+  AKSHARE 40/run, US, optional package | SPARCERO 200/run, London, SPARCERO_API_KEY, needs ISINs | TWELVEDATA 100/run, US, TWELVEDATA_API_KEY |
+  EODHD 15/run, US and London, EODHD_API_KEY.
+All together max fallback_max_calls_per_run 150; a provider failing fallback_max_failures 2 times in a row stops for the run; one that hits its
+  daily limit is paused provider_pause_hours 12. Order per market: settings fallback_order_US / _UK / _OTHER.
+  Listed providers are tried first. Unlisted TWELVEDATA and EODHD are appended and
+  apply their own market checks. Other unlisted providers are skipped. The
+  stored settings may differ from the built-in defaults. Keys come from environment variables.
+  These are local run caps. Provider account limits and available markets depend on the plan.
+  Older databases may retain earlier settings descriptions for EODHD.
+  ut_download.py uses separate diagnostic caps, including FT 100 and AKSHARE 20,
+  and does not use the download run's shared settings budget.
+
+8. BAD DATA CHECKING
+--------------------
+Row codes are joined with ";". Thresholds are settings; a change alters rules_hash and the tickers are revalidated.
+Mechanical (row-local, when pulled): NO_DOWNLOAD, NO_TRADING (placeholders), INVALID_OHLC, INVALID_VOLUME, ZERO_VOLUME, WEEKEND.
+Structural: NO_DOWNLOAD on the row before a hole of more than max_gap_days (5); GAP_ACCEPTED.
+Neighbour rules (daily only): BAD_TICK (spike above bad_tick_threshold 0.50 that reverts), LARGE_MOVE (above 0.40), UNIT_ERROR (ratio 50 or
+inverse), STALE_PRICE (5 identical closes), FLAT_ZERO_VOL (Rule 2: flat zero-volume bar more than 0.10 from the last valid close, at most 2
+zero-volume rows in the previous 20), VOLUME_SPIKE (Rule 3, flag only: above 12 x the median positive volume of the previous 250 rows, at least
+60 needed), FAULT_DATE (Rule 4: dates listed by hand in the setting fault_dates, e.g. L:2025-10-24; empty today).
+15m checks, flag only (dl_crosscheck.py): DAILY_15M_RANGE (Rule 1: close more than d15_tolerance 0.025 outside the lowest low..highest high of
+that day's traded 15m bars, at least d15_min_bars 8; d15_skip_tickers default IP) and ZERO_VOL_15M (daily volume 0 although at least 8 15m bars
+traded). Date-wide fault: a date is a fault when at least 8 tickers are flagged and their share is above the 95th percentile of the other dates.
+Rule 4 report (dl_datewide.py, London only, strong tier at least 10 movers, review tier at least 5): sets no code.
+Handling in three levels:
+ 1 Obviously wrong - row out of the indicators: any code outside ALLOWED_FLAGS, MANUAL_EXCLUDED, QUARANTINED, REPAIR_FAILED, FAULT_DATE, FLAT_ZERO_VOL,
+   BAD_TICK, UNIT_ERROR, INVALID_*, NO_DOWNLOAD, NO_TRADING, WEEKEND.
+ 2 Suspect - scored; any effect only through a rank test with weight starting at 0 (Rule 3 contradictions, Rule 4 review tier, recent DAILY_15M_RANGE).
+ 3 Informational - scored, no effect, reported only (LARGE_MOVE, STALE_PRICE, ZERO_VOLUME, VOLUME_SPIKE).
+ALLOWED_FLAGS (row stays usable): ZERO_VOLUME, GAP_ACCEPTED, LARGE_MOVE, STALE_PRICE, MANUAL, DAILY_15M_RANGE, ZERO_VOL_15M, VOLUME_SPIKE.
+REPAIRABLE: NO_DOWNLOAD, INVALID_OHLC, INVALID_VOLUME, BAD_TICK, FLAT_ZERO_VOL. LOCKED (rules never rewrite): REPAIR_FAILED, MANUAL,
+MANUAL_EXCLUDED, NULL_15M. Never used as "last valid close": MANUAL_EXCLUDED, QUARANTINED, REPAIR_FAILED, FAULT_DATE.
+Manual handling: ut_tick.py (FIX / ACCEPT / EXCLUDE / DROP), ut_download.py to see what each source says, dl_sparcero.py --verify for an independent check.
+
+9. INDICATORS
+-------------
+33 indicators stored per daily bar (catalogue: dl_indicators.py): returns Ret1, Mom20/60/120, volatility Vol20/Vol60, ATR14, HighRange/LowRange (252-row
+close high/low), Drawdown, RangePos, LowKnife20, SMA50/200, RSI14, MACDHist, Beta252, BenchClose and others. A "session" is one usable row
+(blocked rows are removed before any rolling window). NULL is never zero-filled. Incremental: indicator_state(ticker, interval, dirty_from,
+last_calculated_ts, calc_version) drives what is recalculated; a changed catalogue, formula version, parameter set label or benchmark makes a
+ticker outstanding. Commands: python dl_calc.py [--ticker X] [--dry-run] does only what is out of date; add --to-bars to redo every ticker;
+python dl_params.py --list | python dl_params.py --show [--profile NAME --version VERSION]. Windows are fixed by the column names; a parameter set with another window is refused.
+Three of the 33 are for tuning only; no score reads them:
+  BenchOpen  the benchmark's opening price on exactly that day; blank when it did not trade
+  Support    the lowest close of the last 20 rows, leaving out the newest 2
+  MarketAvg  the average move that day of the share's own category (at least 50 of them trading), else of all shares and investment trusts in
+             its market (London or US, again at least 50), else blank. Each move is limited to 25% either way; bad rows and excluded tickers
+             are not counted. Funds in small categories, benchmarks and blank categories therefore get the average of their market.
+MarketAvg needs every ticker of a day, so it is worked out after all the others and has one row of its own in indicator_state: (all), market.
+A corrected price, a changed category or a changed list of tickers makes it redo the days concerned. A run with --ticker leaves it waiting.
+
+10. SCANNER (engine 4.0, one set of rules: recovery_score v1)
+------------------------------------------------------------
+The scoring itself is described in _rules.txt.
+Reads the newest usable daily row of each share. Stores every scored share, not only the top ones, with its score, rank, flags, rule results and test
+values, and every skipped share with its reason. A stored scan can not be edited. The scanner writes only the scan_* tables, never prices.
+A run identical to the newest scan is not stored again; --force stores it anyway.
+Rule settings are saved in versions: --clone saves a new one, which --run then uses; --set-version N runs an older one.
+Scans stored by engine 3.0 were on a 0-100 scale. They are kept as they are and shown as 0-1; the ranks are the same.
+Commands: python scan.py --init (backup first; adds the tables and the rules) | --run [--top N] [--exclude A,B] [--exclude-file F] [--as-of DATE] [--note TEXT] [--force] |
+--view [ID] [--top N] [--full] [--info] | --look TICKER [--as-of DATE] | --list | --tests | --clone with --weight, --tier, --direction, --share or --window.
+Stored scans: python ut_scan.py --list | --pin ID | --unpin ID | --delete ID | --keep-newest N | --prune --older-than 90d | --compare OLD NEW [--top N].
+
+11. COMMON TASKS
+----------------
+Downloads are OFF (27 Dec 2026) until the owner says "go". When they are on: python download.py (daily; --interval both for 15m), then
+python download.py --history and _log/download_<time>.log to check.
+After a data change: python download.py --no-download (revalidate) -> python dl_calc.py -> python scan.py --run -> python ut_scan.py --compare OLD NEW.
+Before any write to the database: back it up (the tools do it; copies go to backups/), run the dry run, read the numbers, then give "go".
+Fix a bad bar: `python ut_tick.py --export --out bad_rows.csv` -> edit Fix_Action -> `python ut_tick.py --import --file bad_rows.csv` (dry run) -> add `--apply`.
+Change a setting: `python ut_setting.py --set --name NAME --value VALUE` (dry run) -> add `--apply --backup`.
+ISINs: `python ut_ticker.py --export universe.csv` -> `python dl_isinmap.py --build --in universe.csv --out tickers_isin.csv` -> `python dl_isinmap.py --set --file tickers_isin.csv --pairs TICKER=ISIN` -> `python ut_ticker.py --import tickers_isin.csv` (dry run) -> add `--apply`.
+download.py --freeze writes a requirements.txt snapshot in the project root.
+
+12. TESTS AND PACKAGING
+-----------------------
+Run python -m pytest -q -n 4 from the project root (all test files are in tests/). They are offline and never open the real
+database. python ut_pack.py runs the compile check (and with --tests the tests), then builds the zip (only code, tests and docs; --full adds the database folder). ut_unpack.py puts a zip back: a dry run unless --apply, and it never replaces a database. Setting up a new folder: _start.txt.

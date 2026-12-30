@@ -1,0 +1,1504 @@
+Ticker,Name,Category,Currency,Price_Unit,Instrument_Type,Sector,Benchmark,PeerGroup,ISIN,Excluded
+III.L,3i,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00B1YW4409,0
+ABDN.L,Aberdeen Group,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00BF8Q6K64,0
+ADM.L,Admiral Group,FTSE 100,GBP,,Stock,Non-life Insurance,ISF.L,FTSE 100 Stock,GB00B02J6398,0
+AAF.L,Airtel Africa,FTSE 100,GBP,,Stock,Telecommunications Service Providers,ISF.L,FTSE 100 Stock,GB00BKDRYJ47,0
+ALW.L,Alliance Witan,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00B11V7W98,0
+AAL.L,Anglo American plc,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,GB00BTK05J60,0
+ANTO.L,Antofagasta plc,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,GB0000456144,0
+ABF.L,Associated British Foods,FTSE 100,GBP,,Stock,Food Producers,ISF.L,FTSE 100 Stock,GB0006731235,0
+AZN.L,AstraZeneca,FTSE 100,GBP,,Stock,"Pharmaceuticals, Biotechnology and Marijuana Producers",ISF.L,FTSE 100 Stock,GB0009895292,0
+AUTO.L,Autotrader Group,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00BVYVFW23,0
+AV.L,Aviva,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB00BPQY8M80,0
+BAB.L,Babcock International,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB0009697037,0
+BA.L,BAE Systems,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB0002634946,0
+BBY.L,Balfour Beatty,FTSE 100,GBP,,Stock,Construction and Materials,ISF.L,FTSE 100 Stock,GB0000961622,0
+BARC.L,Barclays,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0031348658,0
+BTRW.L,Barratt Redrow,FTSE 100,GBP,,Stock,Household Goods and Home Construction,ISF.L,FTSE 100 Stock,GB0000811801,0
+BP.L,BP,FTSE 100,GBP,,Stock,Non-Renewable Energy,ISF.L,FTSE 100 Stock,GB0007980591,0
+BATS.L,British American Tobacco,FTSE 100,GBP,,Stock,Tobacco,ISF.L,FTSE 100 Stock,GB0002875804,0
+BLND.L,British Land,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB0001367019,0
+BT-A.L,BT Group,FTSE 100,GBP,,Stock,Telecommunications Service Providers,ISF.L,FTSE 100 Stock,GB0030913577,0
+BNZL.L,Bunzl,FTSE 100,GBP,,Stock,General Industrials,ISF.L,FTSE 100 Stock,GB00B0744B38,0
+BRBY.L,Burberry Group,FTSE 100,GBP,,Stock,Personal Goods,ISF.L,FTSE 100 Stock,GB0031743007,0
+CNA.L,Centrica,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00B033F229,0
+CCEP.L,Coca-Cola Europacific Partners,FTSE 100,GBP,,Stock,Beverages,ISF.L,FTSE 100 Stock,GB00BDCPN049,0
+CCH.L,Coca-Cola HBC,FTSE 100,GBP,,Stock,Beverages,ISF.L,FTSE 100 Stock,CH0198251305,0
+CPG.L,Compass Group,FTSE 100,USD,,Stock,Consumer Services,ISF.L,FTSE 100 Stock,GB00BD6K4575,0
+CCC.L,Computacenter,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00BV9FP302,0
+CTEC.L,Convatec,FTSE 100,GBP,,Stock,Medical Equipment and Services,ISF.L,FTSE 100 Stock,GB00BD3VFW73,0
+CRDA.L,Croda International,FTSE 100,GBP,,Stock,Chemicals,ISF.L,FTSE 100 Stock,GB00BJFFLV09,0
+DCC.L,DCC Energy,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,IE0002424939,0
+DGE.L,Diageo,FTSE 100,GBP,,Stock,Beverages,ISF.L,FTSE 100 Stock,GB0002374006,0
+DPLM.L,Diploma,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB0001826634,0
+EZJ.L,EasyJet,FTSE 100,GBP,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,GB00B7KR2P84,0
+EDV.L,Endeavour Mining,FTSE 100,GBP,,Stock,Precious Metals and Mining,ISF.L,FTSE 100 Stock,GB00BL6K5J42,0
+EXPN.L,Experian,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB00B19NLV48,0
+FCIT.L,F & C Investment Trust,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00BS88V647,0
+FRES.L,Fresnillo plc,FTSE 100,GBP,,Stock,Precious Metals and Mining,ISF.L,FTSE 100 Stock,GB00B2QPKJ12,0
+GAW.L,Games Workshop,FTSE 100,GBP,,Stock,Leisure Goods,ISF.L,FTSE 100 Stock,GB0003718474,0
+GLEN.L,Glencore,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,JE00B4T3BW64,0
+GSK.L,GSK plc,FTSE 100,GBP,,Stock,"Pharmaceuticals, Biotechnology and Marijuana Producers",ISF.L,FTSE 100 Stock,GB00BN7SWP63,0
+HLN.L,Haleon,FTSE 100,GBP,,Stock,"Pharmaceuticals, Biotechnology and Marijuana Producers",ISF.L,FTSE 100 Stock,GB00BMX86B70,0
+HLMA.L,Halma plc,FTSE 100,GBP,,Stock,Electronic and Electrical Equipment,ISF.L,FTSE 100 Stock,GB0004052071,0
+HSX.L,Hiscox,FTSE 100,GBP,,Stock,Non-life Insurance,ISF.L,FTSE 100 Stock,BMG4593F1389,0
+HWDN.L,Howdens Joinery,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB0005576813,0
+HSBA.L,HSBC,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0005405286,0
+ICG.L,ICG,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00BYT1DJ19,0
+IHG.L,IHG Hotels & Resorts,FTSE 100,USD,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,GB00BHJYC057,0
+IMI.L,IMI,FTSE 100,GBP,,Stock,Electronic and Electrical Equipment,ISF.L,FTSE 100 Stock,GB00BGLP8L22,0
+IMB.L,Imperial Brands,FTSE 100,GBP,,Stock,Tobacco,ISF.L,FTSE 100 Stock,GB0004544929,0
+INF.L,Informa,FTSE 100,GBP,,Stock,Media,ISF.L,FTSE 100 Stock,GB00BMJ6DW54,0
+IAG.L,International Airlines Group,FTSE 100,GBP,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,ES0177542018,0
+ITRK.L,Intertek,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB0031638363,0
+INVP.L,Investec,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB00B17BBQ50,0
+ITH.L,Ithaca Energy,FTSE 100,GBP,,Stock,Non-Renewable Energy,ISF.L,FTSE 100 Stock,GB00BPJHV584,0
+JD.L,JD Sports,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB00BM8Q5M07,0
+BGEO.L,Lion Finance Group,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB00BF4HYT85,0
+KGF.L,Kingfisher plc,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB0033195214,0
+LAND.L,Land Securities,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00BYW0PQ60,0
+LGEN.L,Legal & General,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB0005603997,0
+LLOY.L,Lloyds Banking Group,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0008706128,0
+LMP.L,LondonMetric Property,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00B4WFW713,0
+LSEG.L,London Stock Exchange Group,FTSE 100,GBP,,Stock,Finance and Credit Services,ISF.L,FTSE 100 Stock,GB00B0SWJX34,0
+MNG.L,M&G,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB00BKFB1C65,0
+MKS.L,Marks & Spencer,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB0031274896,0
+MRO.L,Melrose Industries,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB00BNGDN821,0
+MTLN.L,Metlen Energy & Metals,FTSE 100,EUR,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00BTQGS779,0
+NG.L,National Grid plc,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00BDR05C01,0
+NWG.L,NatWest Group,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB00BM8PJY71,0
+NXT.L,Next plc,FTSE 100,GBP,,Stock,Retailers,ISF.L,FTSE 100 Stock,GB0032089863,0
+PSON.L,Pearson plc,FTSE 100,GBP,,Stock,Media,ISF.L,FTSE 100 Stock,GB0006776081,0
+PSH.L,Pershing Square Holdings,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GG00BPFJTF46,0
+PCT.L,Polar Capital Technology Trust,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00BR3YV268,0
+PRU.L,Prudential plc,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB0007099541,0
+RKT.L,Reckitt,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00BSZBP530,0
+REL.L,RELX,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00B2B0DG97,0
+RTO.L,Rentokil Initial,FTSE 100,GBP,,Stock,Industrial Support Services,ISF.L,FTSE 100 Stock,GB00B082RF11,0
+RIO.L,Rio Tinto,FTSE 100,GBP,,Stock,Industrial Metals and Mining,ISF.L,FTSE 100 Stock,GB0007188757,0
+RR.L,Rolls-Royce Holdings,FTSE 100,GBP,,Stock,Aerospace and Defense,ISF.L,FTSE 100 Stock,GB00B63H8491,0
+SGE.L,Sage Group,FTSE 100,GBP,,Stock,Software and Computer Services,ISF.L,FTSE 100 Stock,GB00B8C3BL03,0
+SBRY.L,Sainsbury's,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00B019KW72,0
+SMT.L,Scottish Mortgage Investment Trust,FTSE 100,GBP,,Investment Trust,Closed End Investments,ISF.L,FTSE 100 Trust,GB00BLDYK618,0
+SGRO.L,Segro,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00B5ZN1N88,0
+SVT.L,Severn Trent,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00B1FH8J72,0
+SHEL.L,Shell plc,FTSE 100,GBP,,Stock,Non-Renewable Energy,ISF.L,FTSE 100 Stock,GB00BP6MXD84,0
+SMIN.L,Smiths Group,FTSE 100,GBP,,Stock,General Industrials,ISF.L,FTSE 100 Stock,GB00B1WY2338,0
+SN.L,Smith & Nephew,FTSE 100,GBP,,Stock,Medical Equipment and Services,ISF.L,FTSE 100 Stock,GB0009223206,0
+SPX.L,Spirax Group,FTSE 100,GBP,,Stock,Industrial Engineering,ISF.L,FTSE 100 Stock,GB00BWFGQN14,0
+SSE.L,SSE plc,FTSE 100,GBP,,Stock,Electricity,ISF.L,FTSE 100 Stock,GB0007908733,0
+STAN.L,Standard Chartered,FTSE 100,GBP,,Stock,Banks,ISF.L,FTSE 100 Stock,GB0004082847,0
+SDLF.L,Standard Life,FTSE 100,GBP,,Stock,Life Insurance,ISF.L,FTSE 100 Stock,GB00BGXQNP29,0
+STJ.L,St. James's Place,FTSE 100,GBP,,Stock,Investment Banking and Brokerage Services,ISF.L,FTSE 100 Stock,GB0007669376,0
+TSCO.L,Tesco,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00BLGZ9862,0
+BBOX.L,Tritax Big Box REIT,FTSE 100,GBP,,Stock,Real Estate Investment Trusts,ISF.L,FTSE 100 Stock,GB00BG49KP99,0
+ULVR.L,Unilever,FTSE 100,GBP,,Stock,"Personal Care, Drug and Grocery Stores",ISF.L,FTSE 100 Stock,GB00BVZK7T90,0
+UU.L,United Utilities,FTSE 100,GBP,,Stock,"Gas, Water and Multi-utilities",ISF.L,FTSE 100 Stock,GB00B39J2M42,0
+VOD.L,Vodafone Group,FTSE 100,GBP,,Stock,Telecommunications Service Providers,ISF.L,FTSE 100 Stock,GB00BH4HKS39,0
+WEIR.L,Weir,FTSE 100,GBP,,Stock,Industrial Engineering,ISF.L,FTSE 100 Stock,GB0009465807,0
+WTB.L,Whitbread,FTSE 100,GBP,,Stock,Travel and Leisure,ISF.L,FTSE 100 Stock,GB00B1KJJ408,0
+WPP.L,WPP,FTSE 100,GBP,,Stock,Media,ISF.L,FTSE 100 Stock,JE00B8KF9B49,0
+AMC.L,Airtel Mobile Commerce,FTSE 100,GBP,,Stock,Finance and Credit Services,ISF.L,FTSE 100 Stock,NL0015074C60,0
+IGG.L,IG Group,FTSE 250,GBP,,Stock,Investment Banking and Brokerage Services,VMID.L,FTSE 250 Stock,,0
+3IN.L,3i Infrastructure,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,JE00BF5FX167,0
+FOUR.L,4imprint,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB0006640972,0
+AAS.L,Aberdeen Asia Focus,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMF19B58,0
+ASL.L,Aberforth Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0000066554,0
+AEP.L,AEP Plantations,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00BWPD4D87,0
+ALFA.L,Alfa Financial Software,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00BDHXPG30,0
+ATT.L,Allianz Technology Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BNG2M159,0
+AMRQ.L,Amaroq,FTSE 250,GBP,,Stock,Industrial Metals and Mining,VMID.L,FTSE 250 Stock,CA02311U1030,0
+AO.L,AO World,FTSE 250,GBP,,Stock,Retail,VMID.L,FTSE 250 Stock,GB00BJTNFH41,0
+APN.L,Applied Nutrition,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00BPVDXX64,0
+ASHM.L,Ashmore Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B132NW22,0
+AIE.L,Ashoka India Equity Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BF50VS41,0
+ASC.L,ASOS,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB0030927254,0
+ATYM.L,Atalaya Mining,FTSE 250,GBP,,Stock,Industrial Metals and Mining,VMID.L,FTSE 250 Stock,CY0106002112,0
+ATG.L,Auction Technology Group,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00BMVQDZ64,0
+AGT.L,AVI Global Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BLH3CY60,0
+AVON.L,Avon Technologies,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,GB0000667013,0
+BME.L,B&M,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,JE00BVSYJW51,0
+BGFD.L,Baillie Gifford Japan Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0000485838,0
+USA.L,Baillie Gifford US Growth Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BDFGHW41,0
+BCG.L,Baltic Classifieds,FTSE 250,EUR,,Stock,Consumer Digital Services,VMID.L,FTSE 250 Stock,GB00BN44P254,0
+BNKR.L,Bankers Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BN4NDR39,0
+BAG.L,A.G. Barr,FTSE 250,GBP,,Stock,Beverages,VMID.L,FTSE 250 Stock,GB00B6XZKY75,0
+AJB.L,AJ Bell,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BFZNLB60,0
+BWY.L,Bellway,FTSE 250,GBP,,Stock,Home Construction,VMID.L,FTSE 250 Stock,GB0000904986,0
+BKG.L,Berkeley Group Holdings,FTSE 250,GBP,,Stock,Household goods & home construction,VMID.L,FTSE 250 Stock,GB00BP0RGD03,0
+BHMG.L,BH Macro,FTSE 250,GBP,,Investment Trust,Hedge Funds,VMID.L,FTSE 250 Trust,GG00BQBFY362,0
+BYG.L,Big Yellow Group,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB0002869419,0
+BPCR.L,Biopharma Credit,FTSE 250,USD,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BDGKMY29,0
+BRGE.L,BlackRock Greater Europe Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B01RDH75,0
+BRSC.L,BlackRock Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BWQGKH23,0
+BRWM.L,BlackRock World Mining Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0005774855,0
+BMY.L,Bloomsbury Publishing,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB0033147751,0
+BOY.L,Bodycote,FTSE 250,GBP,,Stock,Industrial Engineering,VMID.L,FTSE 250 Stock,GB00B3FLWH99,0
+BREE.L,Breedon Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB00BM8NFJ84,0
+BPT.L,Bridgepoint Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BND88V85,0
+BUT.L,Brunner Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0001490001,0
+BYIT.L,Bytes Technology Group,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00BMH18Q19,0
+CLDN.L,Caledonia Investments,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BTNQ8K38,0
+CGT.L,Capital Gearing Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BT66KP92,0
+CWR.L,Ceres Power,FTSE 250,GBP,,Stock,Alternative Energy,VMID.L,FTSE 250 Stock,GB00BG5KQW09,0
+CHG.L,Chemring Group,FTSE 250,GBP,,Stock,Aerospace & Defence,VMID.L,FTSE 250 Stock,GB00B45C9X44,0
+CSN.L,Chesnara,FTSE 250,GBP,,Stock,Life Insurance,VMID.L,FTSE 250 Stock,GB00B00FPT80,0
+CTY.L,City of London Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0001990497,0
+CKN.L,Clarkson,FTSE 250,GBP,,Stock,Industrial Transportation,VMID.L,FTSE 250 Stock,GB0002018363,0
+CBG.L,Close Brothers Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB0007668071,0
+CMCX.L,CMC Markets,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B14SKR37,0
+COA.L,Coats Group,FTSE 250,GBP,,Stock,Consumer Staples,VMID.L,FTSE 250 Stock,GB00B4YZN328,0
+CORD.L,Cordiant Digital Infrastructure,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BMC7TM77,0
+COST.L,Costain Group,FTSE 250,GBP,,Stock,Engineering and Construction,VMID.L,FTSE 250 Stock,GB00B64NSP76,0
+CWK.L,Cranswick,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB0002318888,0
+CURY.L,Currys,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B4Y7R145,0
+CVSG.L,CVS Group,FTSE 250,GBP,,Stock,Health Care,VMID.L,FTSE 250 Stock,GB00B2863827,0
+DLN.L,Derwent London,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB0002652740,0
+DSCV.L,discoverIE,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0000055888,0
+DOM.L,Domino's Pizza,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB00BYN59130,0
+DRX.L,Drax Group,FTSE 250,GBP,,Stock,Electricity,VMID.L,FTSE 250 Stock,GB00B1VNSX38,0
+DOCS.L,Dr. Martens,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BL6NGV24,0
+DNLM.L,Dunelm Group,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B1CKQ739,0
+EDIN.L,Edinburgh Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0003052338,0
+EWI.L,Edinburgh Worldwide Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BHSRZC82,0
+ELM.L,Elementis,FTSE 250,GBP,,Stock,Chemicals,VMID.L,FTSE 250 Stock,GB0002418548,0
+ENOG.L,Energean,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00BG12Y042,0
+ENQ.L,EnQuest,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00B635TG28,0
+ENT.L,Entain,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,IM00B5VQMV65,0
+ESCT.L,European Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMCF8689,0
+EWG.L,Eurowag,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BLGXWY71,0
+FCSS.L,Fidelity China Special Situations,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B62Z3C74,0
+FEML.L,Fidelity Emerging Markets,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00B4L0PD47,0
+FEV.L,Fidelity European Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BK1PKQ95,0
+FSV.L,Fidelity Special Values,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BWXC7Y93,0
+FGT.L,Finsbury Growth & Income Trust,FTSE 250,GBP,,Investment Trust,Equity Investments,VMID.L,FTSE 250 Trust,GB0007816068,0
+FGP.L,FirstGroup,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB0003452173,0
+FGEN.L,Foresight Environmental Infrastructure,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BJL5FH87,0
+FSG.L,Foresight Group,FTSE 250,GBP,,Stock,Investment Banking and Brokerage Services,VMID.L,FTSE 250 Stock,GG00BMD8MJ76,0
+FRAS.L,Frasers Group,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B1QH8P22,0
+FCH.L,Funding Circle,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BG0TPX62,0
+GFRD.L,Galliford Try,FTSE 250,GBP,,Stock,Construction,VMID.L,FTSE 250 Stock,GB00BKY40Q38,0
+GAMA.L,Gamma Communications,FTSE 250,GBP,,Stock,Telecommunications,VMID.L,FTSE 250 Stock,GB00BQS10J50,0
+GCP.L,GCP Infrastructure Investments,FTSE 250,GBP,,Investment Trust,General Financial,VMID.L,FTSE 250 Trust,JE00B6173J15,0
+GEN.L,Genuit Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB00BKRC5K31,0
+GNS.L,Genus,FTSE 250,GBP,,Stock,Pharmaceuticals & Biotechnology,VMID.L,FTSE 250 Stock,GB0002074580,0
+DATA.L,GlobalData,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,GB00BR3VDF43,0
+GSCT.L,Global Smaller Companies Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKLXD974,0
+GDWN.L,Goodwin,FTSE 250,GBP,,Stock,General Industrials,VMID.L,FTSE 250 Stock,GB0003781050,0
+GFTU.L,Grafton Group,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,IE00B00MZ448,0
+GRI.L,Grainger,FTSE 250,GBP,,Stock,Real Estate Investment & Services,VMID.L,FTSE 250 Stock,GB00B04V1276,0
+GPE.L,Great Portland Estates,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BF5H9P87,0
+UKW.L,Greencoat UK Wind,FTSE 250,GBP,,Stock,"Gas, Water & Multiutilities",VMID.L,FTSE 250 Stock,GB00B8SC6K54,0
+GNC.L,Greencore,FTSE 250,GBP,,Stock,"Food, Beverage and Tobacco",VMID.L,FTSE 250 Stock,IE0003864109,0
+GRG.L,Greggs,FTSE 250,GBP,,Stock,Food & Drug Retailers,VMID.L,FTSE 250 Stock,GB00B63QSB39,0
+HFD.L,Halfords,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B012TP20,0
+HMSO.L,Hammerson,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BRJQ8J25,0
+HANA.L,Hansa Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,BMG428941089,0
+HBR.L,Harbour Energy,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00BMBVGQ36,0
+HVPE.L,HarbourVest Global Private Equity,FTSE 250,GBP,,Investment Trust,Equity Investments,VMID.L,FTSE 250 Trust,GG00BR30MJ80,0
+HAS.L,Hays,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0004161021,0
+HTWS.L,Helios Towers,FTSE 250,GBP,,Stock,Telecomms,VMID.L,FTSE 250 Stock,GB00BJVQC708,0
+HFEL.L,Henderson Far East Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,JE00B1GXH751,0
+HSL.L,Henderson Smaller Companies Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0009065060,0
+HRI.L,Herald Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0004228648,0
+HGT.L,Hg Capital Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BJ0LT190,0
+HICL.L,HICL Infrastructure Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BJLP1Y77,0
+HIK.L,Hikma Pharmaceuticals,FTSE 250,GBP,,Stock,Pharmaceuticals and Biotechnology,VMID.L,FTSE 250 Stock,GB00B0LCW083,0
+HILS.L,Hill & Smith,FTSE 250,GBP,,Stock,Industrial Engineering,VMID.L,FTSE 250 Stock,GB0004270301,0
+HFG.L,Hilton Food Group,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00B1V9NW54,0
+HOC.L,Hochschild Mining,FTSE 250,GBP,,Stock,Basic Resources,VMID.L,FTSE 250 Stock,GB00B1FW5029,0
+BOWL.L,Hollywood Bowl Group,FTSE 250,GBP,,Stock,Travel and leisure,VMID.L,FTSE 250 Stock,GB00BD0NVK62,0
+HTG.L,Hunting,FTSE 250,GBP,,Stock,"Oil, Gas and Coal",VMID.L,FTSE 250 Stock,GB0004478896,0
+ICGT.L,ICG Enterprise Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0003292009,0
+INCH.L,Inchcape,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B61TVQ02,0
+IHP.L,IntegraFin Holdings,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BD45SH49,0
+INPP.L,International Public Partnerships,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GB00B188SR50,0
+IWG.L,International Workplace Group,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,JE00BYVQYS01,0
+IAD.L,Invesco Asia Dragon Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0004535307,0
+IGET.L,Invesco Global Equity Income Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B1DQ6472,0
+IPO.L,IP Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B128J450,0
+ITV.L,ITV,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB0033986497,0
+JMAT.L,Johnson Matthey,FTSE 250,GBP,,Stock,Chemicals,VMID.L,FTSE 250 Stock,GB00BTQHVY80,0
+JSG.L,Johnson Service Group,FTSE 250,GBP,,Stock,Industrial Support Services,VMID.L,FTSE 250 Stock,GB0004762810,0
+JAM.L,JPMorgan American Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKZGVH64,0
+JCH.L,JPMorgan Claverhouse Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0003422184,0
+JEMI.L,JPMorgan Emerging Markets Dividend Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B5ZZY915,0
+JMGI.L,JPMorgan Emerging Markets Growth & Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMXWN182,0
+JEDT.L,JPMorgan European Discovery,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BMTS0Z37,0
+JEGI.L,JPMorgan European Growth & Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BPR9Y246,0
+JGGI.L,JPMorgan Global Growth & Income,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BYMKY695,0
+JFJ.L,JPMorgan Japanese Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0001740025,0
+JUP.L,Jupiter Fund Management,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B53P2009,0
+KNOS.L,Kainos,FTSE 250,GBP,,Stock,Software & Computer Services,VMID.L,FTSE 250 Stock,GB00BZ0D6727,0
+KLR.L,Keller Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB0004866223,0
+KIE.L,Kier Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB0004915632,0
+LRE.L,Lancashire Holdings,FTSE 250,GBP,,Stock,Nonlife Insurance,VMID.L,FTSE 250 Stock,BMG5361W1047,0
+LWDB.L,Law Debenture,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0031429219,0
+EMG.L,Man Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,JE00BJ1DLW90,0
+MEGP.L,ME Group International,FTSE 250,GBP,,Stock,Leisure Goods,VMID.L,FTSE 250 Stock,GB0008481250,0
+MRC.L,Mercantile Investment Trust,FTSE 250,GBP,,Investment Trust,Collective Investments,VMID.L,FTSE 250 Trust,GB00BF4JDH58,0
+MRCH.L,Merchants Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0005800072,0
+MNO.L,Meridian Mining,FTSE 250,GBP,,Stock,Industrial Metals and Mining,VMID.L,FTSE 250 Stock,GB00BVPND783,0
+MTRO.L,Metro Bank,FTSE 250,GBP,,Stock,Banks,VMID.L,FTSE 250 Stock,GB00BMX3W479,0
+PAGE.L,Michael Page,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0030232317,0
+MAB.L,Mitchells & Butlers,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB00B1FP6H53,0
+MTO.L,Mitie,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0004657408,0
+GROW.L,Molten Ventures,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BY7QYJ50,0
+MNDI.L,Mondi,FTSE 250,GBP,,Stock,Containers & packaging,VMID.L,FTSE 250 Stock,GB00BMWC6P49,0
+MNKS.L,Monks Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0030517261,0
+MONY.L,MONY Group,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB00B1ZBKY84,0
+MOON.L,Moonpig,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BMT9K014,0
+MGAM.L,Morgan Advanced Materials,FTSE 250,GBP,,Stock,Electronic & Electrical Equipment,VMID.L,FTSE 250 Stock,GB0006027295,0
+MGNS.L,Morgan Sindall Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB0008085614,0
+MUT.L,Murray Income Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0006111123,0
+MYI.L,Murray International Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BQZCCB79,0
+NCC.L,NCC Group,FTSE 250,GBP,,Stock,Software and Computer Services,VMID.L,FTSE 250 Stock,GB00B01QGK86,0
+NBPE.L,Neuberger Private Equity Partners,FTSE 250,GBP,,Investment Trust,Collective Investments,VMID.L,FTSE 250 Trust,GG00B1ZBD492,0
+N91.L,Ninety One,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BJHPLV88,0
+NAIT.L,North American Income Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BJ00Z303,0
+NAS.L,North Atlantic Smaller Companies Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BRDXZ870,0
+OCI.L,Oakley Capital Investments,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,BMG670131058,0
+OCDO.L,Ocado Group,FTSE 250,GBP,,Stock,Food & drug retailers,VMID.L,FTSE 250 Stock,GB00B3MBS747,0
+OSB.L,OSB Group,FTSE 250,GBP,,Stock,Banks,VMID.L,FTSE 250 Stock,GB00BLDRH360,0
+OXB.L,Oxford Biomedica,FTSE 250,GBP,,Stock,Pharmaceuticals and Biotechnology,VMID.L,FTSE 250 Stock,GB00BDFBVT43,0
+OXIG.L,Oxford Instruments,FTSE 250,GBP,,Stock,Electronic & Electrical Equipment,VMID.L,FTSE 250 Stock,GB0006650450,0
+ONT.L,Oxford Nanopore Technologies,FTSE 250,GBP,,Stock,Health Care,VMID.L,FTSE 250 Stock,GB00BP6S8Z30,0
+PHI.L,Pacific Horizon Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0006667470,0
+PAF.L,Pan African Resources,FTSE 250,GBP,,Stock,Precious Metals and Mining,VMID.L,FTSE 250 Stock,GB0004300496,0
+PINT.L,Pantheon Infrastructure,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BLNNFL88,0
+PIN.L,Pantheon International,FTSE 250,GBP,,Investment Trust,Equity Investments,VMID.L,FTSE 250 Trust,GB00BP37WF17,0
+PAG.L,Paragon Banking Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00B2NGPM57,0
+PPET.L,Patria Private Equity Trust,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GB0030474687,0
+PNN.L,Pennon Group,FTSE 250,GBP,,Stock,"Gas, Water & Multiutilities",VMID.L,FTSE 250 Stock,GB00BNNTLN49,0
+PSN.L,Persimmon,FTSE 250,GBP,,Stock,Household goods & home construction,VMID.L,FTSE 250 Stock,GB0006825383,0
+PNL.L,Personal Assets Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BM8B5H06,0
+PETS.L,Pets at Home,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BJ62K685,0
+PTEC.L,Playtech,FTSE 250,GBP,,Stock,Software & Computer Services,VMID.L,FTSE 250 Stock,IM00B7S9G985,0
+PLUS.L,Plus500,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,IL0011284465,0
+PCGH.L,Polar Capital Global Healthcare Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B6832P16,0
+POLN.L,Pollen Street Group,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GG00BMHG0H12,0
+PPH.L,PPHE Hotel Group,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GG00B1Z5FH87,0
+PFD.L,Premier Foods,FTSE 250,GBP,,Stock,Food & Drug Retailers,VMID.L,FTSE 250 Stock,GB00B7N0K053,0
+PHP.L,Primary Health Properties,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BYRJ5J14,0
+PRN.L,Princes Group,FTSE 250,GBP,,Stock,Food and drink,VMID.L,FTSE 250 Stock,GB00BVZNY531,0
+QQ.L,Qinetiq,FTSE 250,GBP,,Stock,Aerospace & Defence,VMID.L,FTSE 250 Stock,GB00B0WMWD03,0
+QLT.L,Quilter,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BNHSJN34,0
+RNK.L,Rank Group,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GB00B1L5QH97,0
+RPI.L,Raspberry Pi Holdings,FTSE 250,GBP,,Stock,Technology,VMID.L,FTSE 250 Stock,GB00BS3DYQ52,0
+RAT.L,Rathbones,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB0002148343,0
+RSW.L,Renishaw,FTSE 250,GBP,,Stock,Electronic & Electrical Equipment,VMID.L,FTSE 250 Stock,GB0007323586,0
+RHIM.L,RHI Magnesita,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,NL0012650360,0
+RMV.L,Rightmove,FTSE 250,GBP,,Stock,Media,VMID.L,FTSE 250 Stock,GB00BGDT3G23,0
+RCP.L,RIT Capital Partners,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0007366395,0
+ROSE.L,Rosebank Industries,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,JE00BSBJ5M88,0
+ROR.L,Rotork,FTSE 250,GBP,,Stock,Industrial Engineering,VMID.L,FTSE 250 Stock,GB00BVFNZH21,0
+RS1.L,RS Group,FTSE 250,GBP,,Stock,Industrials,VMID.L,FTSE 250 Stock,GB0003096442,0
+RTW.L,RTW Biotech Opportunities,FTSE 250,USD,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,,0
+RICA.L,Ruffer Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00B018CS46,0
+SAFE.L,Safestore,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00B1N7Z094,0
+SAGA.L,Saga,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GB00BMX64W89,0
+SVS.L,Savills,FTSE 250,GBP,,Stock,Real Estate Investment & Services,VMID.L,FTSE 250 Stock,GB00B135BJ46,0
+MNTN.L,Schiehallion Fund,FTSE 250,USD,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BJ0CDD21,0
+ATR.L,Schroder Asian Total Return Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0008710799,0
+SDP.L,Schroder AsiaPacific Fund,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0007918872,0
+SOI.L,Schroder Oriental Income Fund,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GB00B0CRWN59,0
+SAIN.L,Scottish American Investment Company,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0007873697,0
+SEQI.L,Sequoia Economic Infrastructure Income Fund,FTSE 250,GBP,,Investment Trust,Financial Services,VMID.L,FTSE 250 Trust,GG00BV54HY67,0
+SSIT.L,Seraphim Space Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKPG0138,0
+SRP.L,Serco,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB0007973794,0
+SHC.L,Shaftesbury Capital,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00B62G9D36,0
+SHAW.L,Shawbrook Bank,FTSE 250,GBP,,Stock,Banking,VMID.L,FTSE 250 Stock,GB00BV9DPV21,0
+SRE.L,Sirius Real Estate,FTSE 250,GBP,,Stock,Real Estate,VMID.L,FTSE 250 Stock,GG00B1W3VF54,0
+SCT.L,Softcat,FTSE 250,GBP,,Stock,Software & Computer Services,VMID.L,FTSE 250 Stock,GB00BYZDVK82,0
+SSPG.L,SSP Group,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BGBN7C04,0
+SUPR.L,Supermarket Income REIT,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BF345X11,0
+SYNC.L,Syncona,FTSE 250,GBP,,Stock,Pharmaceuticals & Biotechnology,VMID.L,FTSE 250 Stock,GG00B8P59C08,0
+THRL.L,Target Healthcare REIT,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00BJGTLF51,0
+TATE.L,Tate & Lyle,FTSE 250,GBP,,Stock,Food Producers,VMID.L,FTSE 250 Stock,GB00BP92CJ43,0
+TW.L,Taylor Wimpey,FTSE 250,GBP,,Stock,Household goods & home construction,VMID.L,FTSE 250 Stock,GB0008782301,0
+TBCG.L,TBC Bank,FTSE 250,GBP,,Stock,Banks,VMID.L,FTSE 250 Stock,GB00BYT18307,0
+TEP.L,Telecom Plus,FTSE 250,GBP,,Stock,Telecomms,VMID.L,FTSE 250 Stock,GB0008794710,0
+TMPL.L,Temple Bar Investment Trust,FTSE 250,GBP,,Investment Trust,Collective Investments,VMID.L,FTSE 250 Trust,GB00BMV92D64,0
+TEM.L,Templeton Emerging Markets Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BKPG0S09,0
+TRIG.L,The Renewables Infrastructure Group,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00BBHX2H91,0
+THG.L,THG,FTSE 250,GBP,,Stock,Personal Products,VMID.L,FTSE 250 Stock,GB00BMTV7393,0
+TCAP.L,TP ICAP,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,JE00BMDZN391,0
+TRN.L,Trainline,FTSE 250,GBP,,Stock,Industrial Transportation,VMID.L,FTSE 250 Stock,GB00BKDTK925,0
+TPK.L,Travis Perkins,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB00BK9RKT01,0
+TRY.L,TR Property Investment Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB0009064097,0
+TRST.L,Trustpilot,FTSE 250,GBP,,Stock,Technology,VMID.L,FTSE 250 Stock,GB00BNK9TP58,0
+TFIF.L,Twentyfour Income Fund,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GG00B90J5Z95,0
+UTG.L,Unite Group,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB0006928617,0
+UEM.L,Utilico Emerging Markets,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BD45S967,0
+VSVS.L,Vesuvius,FTSE 250,GBP,,Stock,General Industrials,VMID.L,FTSE 250 Stock,GB00B82YXW83,0
+VCT.L,Victrex,FTSE 250,GBP,,Stock,Chemicals,VMID.L,FTSE 250 Stock,GB0009292243,0
+VEIL.L,Vietnam Enterprise Investments,FTSE 250,GBP,,Investment Trust,General Financial,VMID.L,FTSE 250 Trust,KYG9361H1092,0
+VOF.L,VinaCapital Vietnam Opportunity Fund,FTSE 250,GBP,,Investment Trust,General Financial,VMID.L,FTSE 250 Trust,GG00BYXVT888,0
+VLX.L,Volex,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,GB0009390070,0
+FAN.L,Volution Group,FTSE 250,GBP,,Stock,Construction & Materials,VMID.L,FTSE 250 Stock,GB00BN3ZZ526,0
+WOSG.L,Watches of Switzerland,FTSE 250,GBP,,Stock,Personal Goods,VMID.L,FTSE 250 Stock,GB00BJDQQ870,0
+JDW.L,Wetherspoons,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,GB0001638955,0
+SMWH.L,WHSmith,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00B2PDGW16,0
+WIX.L,Wickes,FTSE 250,GBP,,Stock,Retailers,VMID.L,FTSE 250 Stock,GB00BL6C2002,0
+WIZZ.L,Wizz Air,FTSE 250,GBP,,Stock,Travel & Leisure,VMID.L,FTSE 250 Stock,JE00BN574F90,0
+WKP.L,Workspace Group,FTSE 250,GBP,,Stock,Real Estate Investment Trusts,VMID.L,FTSE 250 Stock,GB00B67G5X01,0
+WWH.L,Worldwide Healthcare Trust,FTSE 250,GBP,,Investment Trust,Investment Trusts,VMID.L,FTSE 250 Trust,GB00BN455J50,0
+XPP.L,XP Power,FTSE 250,GBP,,Stock,Industrial Goods and Services,VMID.L,FTSE 250 Stock,SG9999003735,0
+XPS.L,XPS Pensions,FTSE 250,GBP,,Stock,Financial Services,VMID.L,FTSE 250 Stock,GB00BDDN1T20,0
+YNGA.L,Young's,FTSE 250,GBP,,Stock,Travel and Leisure,VMID.L,FTSE 250 Stock,GB00B2NDK765,0
+ZIG.L,Zigup,FTSE 250,GBP,,Stock,Support Services,VMID.L,FTSE 250 Stock,GB00B41H7391,0
+SER.L,Serica Energy,FTSE 250,GBP,,Stock,Oil & Gas Producers,VMID.L,FTSE 250 Stock,GB00B0CY5V57,0
+TBTG.L,The Beauty Tech Group,FTSE 250,GBP,,Stock,Personal Goods,VMID.L,FTSE 250 Stock,GB00BTWSXB68,0
+AAPL,Apple Inc.,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ABBV,AbbVie,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+ABT,Abbott Laboratories,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+ACN,Accenture,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ADBE,Adobe Inc.,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AMAT,Applied Materials,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AMD,Advanced Micro Devices,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AMGN,Amgen,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+AMT,American Tower,S&P 100,USD,,Stock,Real Estate,XLRE,S&P 100,,0
+AMZN,Amazon,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+ANET,Arista Networks,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AVGO,Broadcom,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+AXP,American Express,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BA,Boeing,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+BAC,Bank of America,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BKNG,Booking Holdings,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+BLK,BlackRock,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BMY,Bristol Myers Squibb,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+BNY,BNY Mellon,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+BRK-B,Berkshire Hathaway (Class B),S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+C,Citigroup,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+CAT,Caterpillar Inc.,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+CMCSA,Comcast,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+COF,Capital One,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+COP,ConocoPhillips,S&P 100,USD,,Stock,Energy,XLE,S&P 100,,0
+COST,Costco,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+CRM,Salesforce,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+CSCO,Cisco,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+CVS,CVS Health,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+CVX,Chevron Corporation,S&P 100,USD,,Stock,Energy,XLE,S&P 100,,0
+DE,Deere & Company,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+DELL,Dell Technologies,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+DHR,Danaher Corporation,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+DIS,Walt Disney Company (The),S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+DUK,Duke Energy,S&P 100,USD,,Stock,Utilities,XLU,S&P 100,,0
+EMR,Emerson Electric,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+FDX,FedEx,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GD,General Dynamics,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GE,GE Aerospace,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GEV,GE Vernova,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+GILD,Gilead Sciences,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+GM,General Motors,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+GOOG,Alphabet Inc. (Class C),S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+GOOGL,Alphabet Inc. (Class A),S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+GS,Goldman Sachs,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+HD,Home Depot,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+IBM,IBM,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+INTC,Intel,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+INTU,Intuit,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ISRG,Intuitive Surgical,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+JNJ,Johnson & Johnson,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+JPM,JPMorgan Chase,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+KO,Coca-Cola Company (The),S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+LIN,Linde plc,S&P 100,USD,,Stock,Materials,XLB,S&P 100,,0
+LLY,Eli Lilly and Company,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+LMT,Lockheed Martin,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+LOW,Lowe's,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+LRCX,Lam Research,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+MA,Mastercard,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+MCD,McDonald's,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+MDLZ,Mondelēz International,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+MDT,Medtronic,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+META,Meta Platforms,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+MMM,3M,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+MO,Altria,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+MRK,Merck & Co.,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+MS,Morgan Stanley,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+MSFT,Microsoft,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+MU,Micron Technology,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+NEE,NextEra Energy,S&P 100,USD,,Stock,Utilities,XLU,S&P 100,,0
+NFLX,"Netflix, Inc.",S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+NOW,ServiceNow,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+NVDA,Nvidia,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+ORCL,Oracle Corporation,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+PANW,Palo Alto Networks,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+PEP,PepsiCo,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+PFE,Pfizer,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+PG,Procter & Gamble,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+PLTR,Palantir Technologies,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+PM,Philip Morris International,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+QCOM,Qualcomm,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+RTX,RTX Corporation,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+SBUX,Starbucks,S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+SCHW,Charles Schwab Corporation,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+SNDK,Sandisk,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+SO,Southern Company,S&P 100,USD,,Stock,Utilities,XLU,S&P 100,,0
+T,AT&T,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+TMO,Thermo Fisher Scientific,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+TMUS,T-Mobile US,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+TSLA,"Tesla, Inc.",S&P 100,USD,,Stock,Consumer Discretionary,XLY,S&P 100,,0
+TXN,Texas Instruments,S&P 100,USD,,Stock,Information Technology,XLK,S&P 100,,0
+UBER,Uber,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+UNH,UnitedHealth Group,S&P 100,USD,,Stock,Health Care,XLV,S&P 100,,0
+UNP,Union Pacific Corporation,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+UPS,United Parcel Service,S&P 100,USD,,Stock,Industrials,XLI,S&P 100,,0
+USB,U.S. Bancorp,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+V,Visa Inc.,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+VZ,Verizon,S&P 100,USD,,Stock,Communication Services,XLC,S&P 100,,0
+WFC,Wells Fargo,S&P 100,USD,,Stock,Financials,XLF,S&P 100,,0
+WMT,Walmart,S&P 100,USD,,Stock,Consumer Staples,XLP,S&P 100,,0
+XOM,ExxonMobil,S&P 100,USD,,Stock,Energy,XLE,S&P 100,,0
+CRWD,"CrowdStrike Holdings, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+APH,Amphenol Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+KLAC,KLA Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+WELL,Welltower Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ADI,"Analog Devices, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+MRVL,"Marvell Technology, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TJX,"The TJX Companies, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+STX,Seagate Technology Holdings plc,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SPGI,S&P Global Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+WDC,Western Digital Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+VRTX,Vertex Pharmaceuticals Incorporated,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+APP,AppLovin Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ETN,Eaton Corporation plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PGR,The Progressive Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MCK,McKesson Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CB,Chubb Limited,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PLD,"Prologis, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ADP,"Automatic Data Processing, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+FTNT,"Fortinet, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+PH,Parker-Hannifin Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CME,CME Group Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NEM,Newmont Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+EQIX,"Equinix, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+REGN,"Regeneron Pharmaceuticals, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VLO,Valero Energy Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+SYK,Stryker Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+MPC,Marathon Petroleum Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+ICE,"Intercontinental Exchange, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MRSH,"Marsh & McLennan Companies, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PWR,"Quanta Services, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+HWM,Howmet Aerospace Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PSX,Phillips 66,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+MSI,"Motorola Solutions, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SNPS,"Synopsys, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CEG,Constellation Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WMB,"The Williams Companies, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+MRNA,"Moderna, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CDNS,"Cadence Design Systems, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CSX,CSX Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+WM,"Waste Management, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+GLW,Corning Incorporated,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+BX,Blackstone Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+TT,Trane Technologies plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+MAR,"Marriott International, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+JCI,Johnson Controls International plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ELV,"Elevance Health, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+RCL,Royal Caribbean Cruises Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+PNC,"The PNC Financial Services Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ABNB,"Airbnb, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+HLT,Hilton Worldwide Holdings Inc.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TRV,"The Travelers Companies, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SHW,The Sherwin-Williams Company,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CTAS,Cintas Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ECL,Ecolab Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+NOC,Northrop Grumman Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+VRT,Vertiv Holdings Co,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CL,Colgate-Palmolive Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+EOG,"EOG Resources, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+FCX,Freeport-McMoRan Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+MPWR,"Monolithic Power Systems, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TGT,Target Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+HON,Honeywell International Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+AJG,Arthur J. Gallagher & Co.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NSC,Norfolk Southern Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+SPG,"Simon Property Group, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+MCO,Moody's Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ITW,Illinois Tool Works Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+TDG,TransDigm Group Incorporated,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ORLY,"O'Reilly Automotive, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+DDOG,"Datadog, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+HCA,"HCA Healthcare, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+URI,"United Rentals, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CI,The Cigna Group,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+AON,Aon plc,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SLB,SLB N.V.,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+NXPI,NXP Semiconductors N.V.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+AEP,"American Electric Power Company, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+COR,"Cencora, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+DASH,"DoorDash, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TRGP,Targa Resources Corp.,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+BSX,Boston Scientific Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+KMI,"Kinder Morgan, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+APD,"Air Products and Chemicals, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KKR,KKR & Co. Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+HPE,Hewlett Packard Enterprise Company,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ALL,The Allstate Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LNG,"Cheniere Energy, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+KMB,Kimberly-Clark Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+ROST,"Ross Stores, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+MNST,Monster Beverage Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+CAH,"Cardinal Health, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+TEL,TE Connectivity plc,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+DLR,"Digital Realty Trust, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+LITE,Lumentum Holdings Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+BE,Bloom Energy Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+GWW,"W.W. Grainger, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+EW,Edwards Lifesciences Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CMI,Cummins Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+HOOD,"Robinhood Markets, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NUE,Nucor Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CVNA,Carvana Co.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+FAST,Fastenal Company,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CRH,CRH plc,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+D,"Dominion Energy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+OKE,"ONEOK, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+BDX,"Becton, Dickinson and Company",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+IDXX,"IDEXX Laboratories, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+COHR,Coherent Corp.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+KEYS,"Keysight Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+AME,"AMETEK, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+O,Realty Income Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+APO,"Apollo Global Management, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PCAR,PACCAR Inc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PSA,Public Storage,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+HONA,Honeywell Aerospace Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+A,"Agilent Technologies, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HUM,Humana Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+SRE,Sempra,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+LHX,"L3Harris Technologies, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+TFC,Truist Financial Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AFL,Aflac Incorporated,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+XEL,Xcel Energy Inc.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+ETR,Entergy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+NDAQ,"Nasdaq, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+DAL,"Delta Air Lines, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+F,Ford Motor Company,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+WAT,Waters Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VTR,"Ventas, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+BKR,Baker Hughes Company,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+DVN,Devon Energy Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+VST,Vistra Corp.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WAB,Westinghouse Air Brake Technologies Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+MET,"MetLife, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VMRK,Vivmark Residential,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+RSG,"Republic Services, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ADSK,"Autodesk, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+AZO,"AutoZone, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+KDP,Keurig Dr Pepper Inc.,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+GRMN,Garmin Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+CMG,"Chipotle Mexican Grill, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+FERG,Ferguson Enterprises Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PYPL,"PayPal Holdings, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MSCI,MSCI Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VYLR,Vylor Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+ROP,"Roper Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+IQV,IQVIA Holdings Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+P,"Everpure, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+EXC,Exelon Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+YUM,"Yum! Brands, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+BIIB,Biogen Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+ROK,"Rockwell Automation, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+FIX,"Comfort Systems USA, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ED,"Consolidated Edison, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+FITB,Fifth Third Bancorp,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+STT,State Street Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AMP,"Ameriprise Financial, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CIEN,Ciena Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+XYZ,"Block, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VEEV,Veeva Systems Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CARR,Carrier Global Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CCL,Carnival Corporation Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+EBAY,eBay Inc.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+AIG,"American International Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+NTAP,"NetApp, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+NKE,"NIKE, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+CBRE,"CBRE Group, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+CBOE,"Cboe Global Markets, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CCI,Crown Castle Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+TTWO,"Take-Two Interactive Software, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+IBKR,"Interactive Brokers Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+WEC,"WEC Energy Group, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+PRU,"Prudential Financial, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+KR,The Kroger Co.,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+TER,"Teradyne, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+OKTA,"Okta, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+OXY,Occidental Petroleum Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+SYY,Sysco Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+PEG,Public Service Enterprise Group Incorporated,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+AXON,"Axon Enterprise, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ILMN,"Illumina, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VMC,Vulcan Materials Company,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+FANG,"Diamondback Energy, Inc.",S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+GEHC,GE HealthCare Technologies Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+UAL,"United Airlines Holdings, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+MCHP,Microchip Technology Incorporated,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+PAYX,"Paychex, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+RMD,ResMed Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+MTD,Mettler-Toledo International Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HIG,"The Hartford Insurance Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+IRM,Iron Mountain Incorporated,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ZTS,Zoetis Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+MLM,"Martin Marietta Materials, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+WDAY,"Workday, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ACGL,Arch Capital Group Ltd.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EXR,Extra Space Storage Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+PCG,PG&E Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WTW,Willis Towers Watson Public Limited Company,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+FLEX,Flex Ltd.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+JBL,Jabil Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+DHI,"D.R. Horton, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+ODFL,"Old Dominion Freight Line, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+TDY,Teledyne Technologies Incorporated,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CNC,Centene Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+DG,Dollar General Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+LH,Labcorp Holdings Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+AWK,"American Water Works Company, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+LYV,"Live Nation Entertainment, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+EME,"EMCOR Group, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+DXCM,"DexCom, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+AEE,Ameren Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+DGX,Quest Diagnostics Incorporated,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+EQT,EQT Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+ARES,Ares Management Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CPAY,"Corpay, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ADM,Archer-Daniels-Midland Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+IR,Ingersoll Rand Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+STLD,"Steel Dynamics, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CASY,"Casey's General Stores, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+VLTO,Veralto Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+NTRS,Northern Trust Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CPRT,"Copart, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+DTE,DTE Energy Company,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+ATO,Atmos Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+DRI,"Darden Restaurants, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+DLTR,"Dollar Tree, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+HPQ,HP Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ON,ON Semiconductor Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TWLO,Twilio Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CINF,Cincinnati Financial Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MTB,M&T Bank Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EXPE,"Expedia Group, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+HBAN,Huntington Bancshares Incorporated,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CTSH,Cognizant Technology Solutions Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+VRSN,"VeriSign, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+OTIS,Otis Worldwide Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+WST,"West Pharmaceutical Services, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CNP,"CenterPoint Energy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+RJF,"Raymond James Financial, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+VRSK,"Verisk Analytics, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+DOV,Dover Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ULTA,"Ulta Beauty, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+CHD,"Church & Dwight Co., Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+ES,Eversource Energy,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+FISV,"Fiserv, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EL,The Estée Lauder Companies Inc.,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+VICI,VICI Properties Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+EXPD,"Expeditors International of Washington, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PPG,"PPG Industries, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+FFIV,"F5, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+HAL,Halliburton Company,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+FOXA,Fox Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+PPL,PPL Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+EIX,Edison International,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+HSY,The Hershey Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+TPR,"Tapestry, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+OMC,Omnicom Group Inc.,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+STE,STERIS plc,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+Q,"Qnity Electronics, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+FE,FirstEnergy Corp.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+HUBB,Hubbell Incorporated,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CFG,"Citizens Financial Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CDW,CDW Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+NRG,"NRG Energy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+ROIV,Roivant Sciences Ltd.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+VTRS,Viatris Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+COIN,"Coinbase Global, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+XYL,Xylem Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+BR,"Broadridge Financial Solutions, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CMS,CMS Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+WSM,"Williams-Sonoma, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+PTC,PTC Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SN,"SharkNinja, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+BRO,"Brown & Brown, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LUV,Southwest Airlines Co.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+PHM,"PulteGroup, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+RF,Regions Financial Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+CHTR,"Charter Communications, Inc.",S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+NI,NiSource Inc.,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+PKG,Packaging Corporation of America,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+DD,"DuPont de Nemours, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KHC,The Kraft Heinz Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+SW,Smurfit Westrock Plc,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+IFF,International Flavors & Fragrances Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+INCY,Incyte Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+TROW,"T. Rowe Price Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+EFX,Equifax Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+STZ,"Constellation Brands, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+GPN,Global Payments Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SBAC,SBA Communications Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+SYF,Synchrony Financial,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ZBH,"Zimmer Biomet Holdings, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+FTV,Fortive Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+EVRG,"Evergy, Inc.",S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+EXE,Expand Energy Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+PFG,"Principal Financial Group, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AMCR,Amcor plc,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+DOW,Dow Inc.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+BBY,"Best Buy Co., Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+SWKS,"Skyworks Solutions, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TSCO,Tractor Supply Company,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TSN,"Tyson Foods, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+LNT,Alliant Energy Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+RVTY,"Revvity, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+SNA,Snap-on Incorporated,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ESS,"Essex Property Trust, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+GEN,Gen Digital Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+NDSN,Nordson Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+L,Loews Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+AKAM,"Akamai Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+IEX,IDEX Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+LDOS,"Leidos Holdings, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+J,Jacobs Solutions Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CRL,"Charles River Laboratories International, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+CHRW,"C.H. Robinson Worldwide, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+HST,"Host Hotels & Resorts, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+BALL,Ball Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KIM,Kimco Realty Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+RDDT,"Reddit, Inc.",S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+WRB,W. R. Berkley Corporation,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+FSLR,"First Solar, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+JBHT,"J.B. Hunt Transport Services, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CF,"CF Industries Holdings, Inc.",S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+KEY,KeyCorp,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+TPL,Texas Pacific Land Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+GIS,"General Mills, Inc.",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+GPC,Genuine Parts Company,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+RKT,"Rocket Companies, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+ZBRA,Zebra Technologies Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SMCI,"Super Micro Computer, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ALLE,Allegion plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+IP,International Paper Company,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+TYL,"Tyler Technologies, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+HAS,"Hasbro, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+MAS,Masco Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+SWK,"Stanley Black & Decker, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+AIZ,"Assurant, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+FDXF,"FedEx Freight Holding Company, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+RL,Ralph Lauren Corporation,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+INVH,Invitation Homes Inc.,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+DOC,"Healthpeak Properties, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ECHO,EchoStar Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+APA,APA Corporation,S&P 500 Other,USD,,Stock,Energy,XLE,US Large Cap Other,,0
+BG,Bunge Global SA,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+MAA,"Mid-America Apartment Communities, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+TXT,Textron Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+EG,"Everest Group, Ltd.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+WY,Weyerhaeuser Company,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+BAX,Baxter International Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+GNRC,Generac Holdings Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+FICO,Fair Isaac Corporation,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+SJM,The J. M. Smucker Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+AVY,Avery Dennison Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+TKO,"TKO Group Holdings, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+TRMB,Trimble Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+CLX,The Clorox Company,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+FIS,"Fidelity National Information Services, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+SOLV,Solventum Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HII,"Huntington Ingalls Industries, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+CSGP,"CoStar Group, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+GDDY,GoDaddy Inc.,S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+IVZ,Invesco Ltd.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LYB,LyondellBasell Industries N.V.,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+DPZ,"Domino's Pizza, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+PNW,Pinnacle West Capital Corporation,S&P 500 Other,USD,,Stock,Utilities,XLU,US Large Cap Other,,0
+REG,Regency Centers Corporation,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+NVR,"NVR, Inc.",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+LEN,Lennar Corporation,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+MKC,"McCormick & Company, Incorporated",S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+ROL,"Rollins, Inc.",S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+COO,"The Cooper Companies, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+FDS,FactSet Research Systems Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LII,Lennox International Inc.,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+UDR,"UDR, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+GL,Globe Life Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+IT,"Gartner, Inc.",S&P 500 Other,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+JKHY,"Jack Henry & Associates, Inc.",S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+PNR,Pentair plc,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+DECK,Deckers Outdoor Corporation,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+BXP,"BXP, Inc.",S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+ALB,Albemarle Corporation,S&P 500 Other,USD,,Stock,Materials,XLB,US Large Cap Other,,0
+CPT,Camden Property Trust,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+PODD,Insulet Corporation,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+ALGN,"Align Technology, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+UHS,"Universal Health Services, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+NWSA,News Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+BEN,Franklin Templeton Inc.,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+LULU,lululemon athletica inc.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+NCLH,Norwegian Cruise Line Holdings Ltd.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+LVS,Las Vegas Sands Corp.,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+FRT,Federal Realty Investment Trust,S&P 500 Other,USD,,Stock,Real Estate,XLRE,US Large Cap Other,,0
+HSIC,"Henry Schein, Inc.",S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+APTV,Aptiv PLC,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+AOS,A. O. Smith Corporation,S&P 500 Other,USD,,Stock,Industrials,XLI,US Large Cap Other,,0
+ERIE,Erie Indemnity Company,S&P 500 Other,USD,,Stock,Financials,XLF,US Large Cap Other,,0
+MGM,MGM Resorts International,S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+WYNN,"Wynn Resorts, Limited",S&P 500 Other,USD,,Stock,Consumer Discretionary,XLY,US Large Cap Other,,0
+DVA,DaVita Inc.,S&P 500 Other,USD,,Stock,Health Care,XLV,US Large Cap Other,,0
+HRL,Hormel Foods Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+BF-B,Brown-Forman Corporation,S&P 500 Other,USD,,Stock,Consumer Staples,XLP,US Large Cap Other,,0
+SKYD,Skydance Corporation,S&P 500 Other,USD,,Stock,Communication Services,XLC,US Large Cap Other,,0
+ASML,ASML Holding (ADR),US ADR,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+ARM,Arm Holdings (ADR),US ADR,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+TSM,Taiwan Semiconductor (ADR),US ADR,USD,,Stock,Information Technology,XLK,US Large Cap Other,,0
+VWRP.L,Vanguard FTSE All-World UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BK5BQT80,0
+VWRL.L,Vanguard FTSE All-World UCITS ETF (Dist),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B3RBWM25,0
+VHVG.L,Vanguard FTSE Developed World UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BK5BQV03,0
+VEVE.L,Vanguard FTSE Developed World UCITS ETF (Dist),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BKX55T58,0
+VALL.L,Vanguard FTSE Global All Cap UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE000VAHT5T0,0
+SWDA.L,iShares Core MSCI World UCITS ETF (Acc),Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B4L5Y983,0
+IWDA.L,iShares Core MSCI World UCITS ETF (Acc),Global Equity,USD,,ETF,Diversified,ISAC.L,Equity ETFs,IE00B4L5Y983,0
+ISAC.L,iShares MSCI ACWI UCITS ETF (Acc),Benchmark,USD,,ETF,Diversified,,Equity ETFs,IE00B6R52259,0
+SSAC.L,iShares MSCI ACWI UCITS ETF (Acc) GBP line,Benchmark,GBP,,ETF,Diversified,,Equity ETFs,IE00B6R52259,0
+VUSD.L,Vanguard S&P 500 UCITS ETF (USD) Distributing,Benchmark,USD,,ETF,Diversified,ISAC.L,Equity ETFs,IE00B3XXRP09,0
+HMWO.L,HSBC MSCI World UCITS ETF,Global Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B4X9L533,0
+WSML.L,iShares MSCI World Small Cap UCITS ETF (Acc),Global Small Cap Equity,USD,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BF4RFH31,0
+VHYL.L,Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist),Global Equity Income,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B8GKDB10,0
+VUSA.L,Vanguard S&P 500 UCITS ETF (Dist),Benchmark,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B3XXRP09,0
+VUAG.L,Vanguard S&P 500 UCITS ETF (Acc),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00BFMXXD54,0
+CSP1.L,iShares Core S&P 500 UCITS ETF (Dist),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00B5BMR087,0
+CSPX.L,iShares Core S&P 500 UCITS ETF (Acc),US Equity,USD,,ETF,Diversified,VUSD.L,Equity ETFs,IE00B5BMR087,0
+VNRT.L,Vanguard FTSE North America UCITS ETF (Acc),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00BKX55R35,0
+EQQQ.L,Invesco EQQQ Nasdaq-100 UCITS ETF (Dist),US Equity,GBP,,ETF,Technology,VUSA.L,Equity ETFs,IE0032077012,0
+CNDX.L,iShares NASDAQ 100 UCITS ETF (Acc),US Equity,USD,,ETF,Technology,VUSD.L,Equity ETFs,IE00B53SZB19,0
+ISF.L,iShares Core FTSE 100 UCITS ETF (Dist),Benchmark,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE0005042456,0
+CUKX.L,iShares Core FTSE 100 UCITS ETF (Acc),UK Equity,GBP,,ETF,Diversified,ISF.L,Equity ETFs,IE00B53HP851,0
+VUKE.L,Vanguard FTSE 100 UCITS ETF (Dist),UK Equity,GBP,,ETF,Diversified,ISF.L,Equity ETFs,IE00B810Q511,0
+VMID.L,Vanguard FTSE 250 UCITS ETF (Dist),Benchmark,GBP,,ETF,Diversified,ISF.L,Equity ETFs,IE00BKX55Q28,0
+MIDD.L,iShares FTSE 250 UCITS ETF (Dist),UK Mid Cap Equity,GBP,,ETF,Diversified,VMID.L,Equity ETFs,IE00B00FV128,0
+VERX.L,Vanguard FTSE Developed Europe ex UK UCITS ETF (Dist),Europe Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BKX55S42,0
+VJPN.L,Vanguard FTSE Japan UCITS ETF (Dist),Japan Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B95PGT31,0
+VFEM.L,Vanguard FTSE Emerging Markets UCITS ETF (Dist),Emerging Markets Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B3VVMM84,0
+VFEG.L,Vanguard FTSE Emerging Markets UCITS ETF (Acc),Emerging Markets Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BK5BR733,0
+EMIM.L,iShares Core MSCI EM IMI UCITS ETF (Acc),Emerging Markets Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BKM4GZ66,0
+VGOV.L,Vanguard UK Gilt UCITS ETF (Dist),UK Government Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B42WWV65,0
+IGLT.L,iShares Core UK Gilts UCITS ETF (Dist),Benchmark,GBP,,ETF,Fixed Income,,Bond ETFs,IE00B1FZSB30,0
+VAGS.L,Vanguard Global Aggregate Bond UCITS ETF GBP Hedged (Acc),Global Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00BG47K971,0
+SGLN.L,iShares Physical Gold ETC,Benchmark,GBP,,ETC,Gold,,Commodity ETPs,IE00B4ND3602,0
+IGLN.L,iShares Physical Gold ETC,PRECIOUS_METALS,USD,,ETC,Gold,PHAU.L,Commodity ETPs,IE00B4ND3602,0
+SSLN.L,iShares Physical Silver ETC,PRECIOUS_METALS,GBP,,ETC,Silver,SGLN.L,Commodity ETPs,IE00B4NCWG09,0
+ISLN.L,iShares Physical Silver ETC,PRECIOUS_METALS,USD,,ETC,Silver,COMM.L,Commodity ETPs,IE00B4NCWG09,0
+PHAU.L,WisdomTree Physical Gold,PRECIOUS_METALS,USD,,ETC,Gold,IGLN.L,Commodity ETPs,JE00B1VS3770,0
+PHAG.L,WisdomTree Physical Silver,PRECIOUS_METALS,USD,,ETC,Silver,COMM.L,Commodity ETPs,JE00B1VS3333,0
+PHPT.L,WisdomTree Physical Platinum,PRECIOUS_METALS,USD,,ETC,Platinum,COMM.L,Commodity ETPs,JE00B1VS2W53,0
+PHPD.L,WisdomTree Physical Palladium,PRECIOUS_METALS,USD,,ETC,Palladium,COMM.L,Commodity ETPs,JE00B1VS3002,0
+COMM.L,iShares Diversified Commodity Swap UCITS ETF,Benchmark,GBP,,ETF,Broad Commodities,,Commodity ETPs,IE00BDFL4P12,0
+AIGC.L,WisdomTree Broad Commodities,COMMODITY_ETP,USD,,ETC,Broad Commodities,COMM.L,Commodity ETPs,GB00B15KY989,0
+CMOD.L,Invesco Bloomberg Commodity UCITS ETF,COMMODITY_ETP,USD,,ETF,Broad Commodities,COMM.L,Commodity ETPs,IE00BD6FTQ80,0
+COPA.L,WisdomTree Copper,COMMODITY_ETP,USD,,ETC,Industrial Metals,COMM.L,Commodity ETPs,GB00B15KXQ89,0
+GDX.L,VanEck Gold Miners UCITS ETF,MINING_ETF,USD,,ETF,Gold Miners,IGLN.L,Mining ETFs,IE00BQQP9F84,0
+GDXJ.L,VanEck Junior Gold Miners UCITS ETF,MINING_ETF,USD,,ETF,Junior Gold Miners,IGLN.L,Mining ETFs,IE00BQQP9G91,0
+GLDX.L,Global X Responsible Gold Miners UCITS ETF,MINING_ETF,USD,,ETF,Gold Miners,IGLN.L,Mining ETFs,IE000O8MVTJ6,0
+COPX.L,Global X Copper Miners UCITS ETF,MINING_ETF,USD,,ETF,Copper Miners,ISAC.L,Mining ETFs,IE0003Z9E2Y3,0
+URNU.L,Global X Uranium UCITS ETF,MINING_ETF,USD,,ETF,Uranium Miners,ISAC.L,Mining ETFs,IE000NDWFGA5,0
+URNM.L,Sprott Uranium Miners UCITS ETF,MINING_ETF,USD,,ETF,Uranium Miners,ISAC.L,Mining ETFs,IE0005YK6564,0
+URNG.L,Global X Uranium UCITS ETF (GBP line),MINING_ETF,GBP,,ETF,Uranium Miners,SSAC.L,Mining ETFs,IE000NDWFGA5,0
+URNP.L,Sprott Uranium Miners UCITS ETF (GBP line),MINING_ETF,GBP,,ETF,Uranium Miners,SSAC.L,Mining ETFs,IE0005YK6564,0
+SLXX.L,iShares Core £ Corp Bond UCITS ETF,UK Corporate Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B00FV011,0
+INXG.L,iShares £ Index-Linked Gilts UCITS ETF,UK Government Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B1FZSD53,0
+IGLS.L,iShares UK Gilts 0-5yr UCITS ETF,UK Government Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00B4WXJK79,0
+IDTL.L,iShares USD Treasury Bond 20+ Year UCITS ETF (Dist),US Government Bonds,USD,,ETF,Fixed Income,CBU0.L,Bond ETFs,IE00BSKRJZ44,0
+AGGG.L,iShares Core Global Aggregate Bond UCITS ETF,Global Bonds,USD,,ETF,Fixed Income,CBU0.L,Bond ETFs,IE00B3F81409,0
+NDIA.L,iShares MSCI India UCITS ETF,India Equity,USD,,ETF,Diversified,ISAC.L,Equity ETFs,IE00BZCQB185,0
+HMCH.L,HSBC MSCI China UCITS ETF,China Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00B44T3H88,0
+IUES.L,iShares S&P 500 Energy Sector UCITS ETF,US Sector Equity,USD,,ETF,Energy,VUSD.L,Sector and Thematic ETFs,IE00B42NKQ00,0
+IUHC.L,iShares S&P 500 Health Care Sector UCITS ETF,US Sector Equity,USD,,ETF,Health Care,VUSD.L,Sector and Thematic ETFs,IE00B43HR379,0
+IUIT.L,iShares S&P 500 Information Technology Sector UCITS ETF,US Sector Equity,USD,,ETF,Technology,VUSD.L,Sector and Thematic ETFs,IE00B3WJKG14,0
+INRG.L,iShares Global Clean Energy Transition UCITS ETF,Thematic Equity,GBP,,ETF,Clean Energy,SSAC.L,Sector and Thematic ETFs,IE00B1XNHC34,0
+WTAI.L,WisdomTree Artificial Intelligence UCITS ETF,Thematic Equity,USD,,ETF,Artificial Intelligence,ISAC.L,Sector and Thematic ETFs,IE00BDVPNG13,0
+ISPY.L,L&G Cyber Security UCITS ETF,Thematic Equity,GBP,,ETF,Cyber Security,SSAC.L,Sector and Thematic ETFs,IE00BYPLS672,0
+RBOT.L,iShares Automation & Robotics UCITS ETF,Thematic Equity,USD,,ETF,Robotics,ISAC.L,Sector and Thematic ETFs,IE00BYZK4552,0
+SPY,SPDR S&P 500 ETF Trust,Benchmark,USD,,ETF,Diversified,ISAC.L,Equity ETFs,,0
+XLK,Select Sector SPDR Technology ETF,Benchmark,USD,,ETF,Information Technology,SPY,Benchmark Sector ETFs,,0
+XLF,Select Sector SPDR Financial ETF,Benchmark,USD,,ETF,Financials,SPY,Benchmark Sector ETFs,,0
+XLE,Select Sector SPDR Energy ETF,Benchmark,USD,,ETF,Energy,SPY,Benchmark Sector ETFs,,0
+XLV,Select Sector SPDR Health Care ETF,Benchmark,USD,,ETF,Health Care,SPY,Benchmark Sector ETFs,,0
+XLY,Select Sector SPDR Consumer Discretionary ETF,Benchmark,USD,,ETF,Consumer Discretionary,SPY,Benchmark Sector ETFs,,0
+XLP,Select Sector SPDR Consumer Staples ETF,Benchmark,USD,,ETF,Consumer Staples,SPY,Benchmark Sector ETFs,,0
+XLI,Select Sector SPDR Industrial ETF,Benchmark,USD,,ETF,Industrials,SPY,Benchmark Sector ETFs,,0
+XLU,Select Sector SPDR Utilities ETF,Benchmark,USD,,ETF,Utilities,SPY,Benchmark Sector ETFs,,0
+XLB,Select Sector SPDR Materials ETF,Benchmark,USD,,ETF,Materials,SPY,Benchmark Sector ETFs,,0
+XLRE,Select Sector SPDR Real Estate ETF,Benchmark,USD,,ETF,Real Estate,SPY,Benchmark Sector ETFs,,0
+XLC,Select Sector SPDR Communication Services ETF,Benchmark,USD,,ETF,Communication Services,SPY,Benchmark Sector ETFs,,0
+CBU0.L,iShares $ Treasury Bond 7-10yr UCITS ETF (Acc),Benchmark,USD,,ETF,Fixed Income,,Bond ETFs,IE00B3VWN518,0
+SPX4.L,SPDR S&P 400 U.S. Mid Cap UCITS ETF (Acc),US Equity,GBP,,ETF,Diversified,VUSA.L,Equity ETFs,IE00B4YBJ215,0
+SMGB.L,VanEck Semiconductor UCITS ETF,Thematic Equity,GBP,,ETF,Semiconductors,SSAC.L,Sector and Thematic ETFs,IE00BMC38736,0
+SEMI.L,iShares MSCI Global Semiconductors UCITS ETF,Thematic Equity,GBP,,ETF,Semiconductors,SSAC.L,Sector and Thematic ETFs,IE000I8KRLL9,0
+SEMG.L,Amundi MSCI Semiconductors UCITS ETF Acc,Thematic Equity,GBP,,ETF,Semiconductors,SSAC.L,Sector and Thematic ETFs,LU1900066033,0
+NATP.L,HANetf Future of Defence UCITS ETF (Acc),Thematic Equity,GBP,,ETF,Defence,SSAC.L,Sector and Thematic ETFs,IE000OJ5TQP4,0
+DFNG.L,VanEck Defense UCITS ETF,Thematic Equity,GBP,,ETF,Defence,SSAC.L,Sector and Thematic ETFs,IE000YYE6WK5,0
+NUCG.L,VanEck Uranium and Nuclear Technologies UCITS ETF,Thematic Equity,GBP,,ETF,Nuclear and Uranium,SSAC.L,Sector and Thematic ETFs,IE000M7V94E1,0
+FLRK.L,Franklin FTSE Korea UCITS ETF,Korea Equity,GBP,,ETF,Diversified,SSAC.L,Equity ETFs,IE00BHZRR030,0
+SILG.L,Global X Silver Miners UCITS ETF (GBP line),MINING_ETF,GBP,,ETF,Silver Miners,SSAC.L,Mining ETFs,IE000UL6CLP7,0
+DGIT.L,iShares Digitalisation UCITS ETF,Thematic Equity,GBP,,ETF,Digitalisation,SSAC.L,Sector and Thematic ETFs,IE00BYZK4883,0
+WAGB.L,WisdomTree AI Infrastructure UCITS ETF (GBP line),Thematic Equity,GBP,,ETF,AI Infrastructure,SSAC.L,Sector and Thematic ETFs,IE000XHZP7D3,0
+PAIG.L,"WisdomTree Physical AI, Humanoids and Drones UCITS ETF (GBP line)",Thematic Equity,GBP,,ETF,Physical AI,SSAC.L,Sector and Thematic ETFs,IE000LCKJ888,0
+QWTM.L,WisdomTree Quantum Computing UCITS ETF (GBP line),Thematic Equity,GBP,,ETF,Quantum Computing,SSAC.L,Sector and Thematic ETFs,IE000W8WMSL2,0
+INTL.L,WisdomTree Artificial Intelligence UCITS ETF (GBP line),Thematic Equity,GBP,,ETF,Artificial Intelligence,SSAC.L,Sector and Thematic ETFs,IE00BDVPNG13,0
+AIGA.L,WisdomTree Agriculture,COMMODITY_ETP,USD,,ETC,Agriculture,COMM.L,Commodity ETPs,GB00B15KYH63,1
+AIGE.L,WisdomTree Energy,COMMODITY_ETP,USD,,ETC,Energy,COMM.L,Commodity ETPs,GB00B15KYB02,1
+AIGP.L,WisdomTree Precious Metals,COMMODITY_ETP,USD,,ETC,Precious Metals,COMM.L,Commodity ETPs,GB00B15KYF40,1
+COGO.L,WisdomTree AT1 CoCo Bond UCITS ETF,Global Bonds,GBP,,ETF,Fixed Income,IGLT.L,Bond ETFs,IE00BFNNN459,0
+ACWI,,,,,,,,,,1
+AGBP.L,,,GBP,,,,,,IE00BF540Y54,1
+ENPH,,,,,,,,,,1
+IJH,,,,,,,,,,1
+IWM,,,,,,,,,,1
+SMH,,,,,,,,,,1
+SQZ.L,,,GBP,,,,,,GB00B0CY5V57,1
+XBI,,,,,,,,,,1
+Airlines &amp; Hotels Acc,"Airlines, Hotels and Cruise Lines UCITS ETF (Accumulating)",Travel ETF,gbp,true,IE00BMFNW783,XLON,TRIP,Non-UK-domiciled ETF (exempt),,
+Equal Commodity Acc,Amundi Bloomberg Equal-weight Commodity ex-Agriculture UCITS ETF (Accumulating),Commodities,gbp,true,LU1829218749,XLON,COMG,Non-UK-domiciled ETF (exempt),,
+Amundi Core Euro Government Bond Acc,Amundi Core Euro Government Bond UCITS ETF Acc,Euro government bonds,gbp,true,LU1437018598,XLON,MTXX,Non-UK-domiciled ETF (exempt),,
+Amundi Core EURO STOXX 50 EUR Acc,Amundi Core EURO STOXX 50 UCITS ETF EUR Acc,Top 50 Eurozone stocks,gbp,true,LU1681047236,XLON,MSED,Non-UK-domiciled ETF (exempt),,
+Amundi Core Global Aggregate Bond Acc,Amundi Core Global Aggregate Bond UCITS ETF Acc,Fixed income bonds,gbp,true,LU1437024729,XLON,GAGG,Non-UK-domiciled ETF (exempt),,
+Amundi Core Global Government Bond Acc,Amundi Core Global Government Bond UCITS ETF Acc,Global government bonds,gbp,true,LU1437016204,XLON,GGOV,Non-UK-domiciled ETF (exempt),,
+Amundi Core MSCI Europe Acc,Amundi Core MSCI Europe UCITS ETF Acc,European equities,gbp,true,LU1437015735,XLON,CEG2,Non-UK-domiciled ETF (exempt),,
+Amundi Core MSCI Japan Acc,Amundi Core MSCI Japan UCITS Acc ETF,Japanese stocks,gbp,true,LU1781541252,XLON,LCJP,Non-UK-domiciled ETF (exempt),,
+Amundi Core Nasdaq-100 Swap Acc,Amundi Core Nasdaq-100 Swap UCITS ETF Acc,NASDAQ-100 index,gbp,true,LU1829221024,XLON,NASL,Non-UK-domiciled ETF (exempt),,
+Amundi Core S&amp;P 500 Swap Acc,Amundi Core S&amp;P 500 Swap UCITS ETF Acc,US large-cap stocks,gbp,true,LU1135865084,XLON,SP5L,Non-UK-domiciled ETF (exempt),,
+Amundi DAX II Acc,Amundi DAX II UCITS ETF Acc,Large German companies,gbp,true,LU0252633754,XLON,DAXX,Non-UK-domiciled ETF (exempt),,
+S&amp;P Luxury Acc,Amundi ETF S&amp;P Global Luxury UCITS ETF USD (Accumulating),Luxury sector,gbp,true,LU1681048713,XLON,LUXG,Non-UK-domiciled ETF (exempt),,
+EU Green Bond Acc,Amundi Euro Government Green Bond UCITS ETF (Accumulating),EU government bonds,gbp,true,LU2356220926,XLON,EART,Non-UK-domiciled ETF (exempt),,
+Amundi Euro Stoxx Banks UCITS ETF Acc,Amundi Euro Stoxx Banks UCITS ETF (Accumulating),Eurozone banks tracker,gbp,true,LU1829219390,XLON,BNKE,Non-UK-domiciled ETF (exempt),,
+FTSE 100 Acc,Amundi FTSE 100 UCITS ETF (Accumulating),UK large-cap stocks,gbp,true,LU1650492173,XLON,L100,Non-UK-domiciled ETF (exempt),,
+Amundi FTSE EPRA NAREIT Global Acc,Amundi FTSE EPRA NAREIT Global UCITS ETF Acc,Global REITs,gbp,true,LU1437018838,XLON,EPRA,Non-UK-domiciled ETF (exempt),,
+Amundi Global Equity Quality Income Acc,Amundi Global Equity Quality Income UCITS ETF Acc,Global dividend stocks,gbp,true,LU0855692520,XLON,SGQL,Non-UK-domiciled ETF (exempt),,
+Amundi IBEX 35 ETF Acc,Amundi IBEX 35 UCITS ETF (Accumulating),Spanish equities,gbp,true,FR0010655746,XLON,CS1,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI AC Asia Pacific Ex Japan ETF Acc,Amundi MSCI AC Asia Pacific Ex Japan UCITS ETF (Accumulating),APAC ex Japan equities,gbp,true,LU1900068328,XLON,AEJL,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Brazil ETF Acc,Amundi MSCI Brazil UCITS ETF (Accumulating),Brazilian equities,gbp,true,LU1900066207,XLON,RIOL,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI EM Asia ESG Broad Transition Acc,Amundi MSCI EM Asia ESG Broad Transition UCITS Acc ETF,Emerging Asian stocks,gbp,true,LU1781541849,XLON,LCAL,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Emerging Ex China ETF Acc,Amundi MSCI Emerging Ex China UCITS ETF (Accumulating),Emerging market equities,gbp,true,LU2009202107,XLON,EMXN,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Emerging Markets Asia ETF USD Acc,Amundi MSCI Emerging Markets Asia UCITS ETF USD (Accumulating),Emerging Asia equities,gbp,true,LU1681044563,XLON,AASG,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Emerging Markets Latin America ETF USD Acc,Amundi MSCI Emerging Markets Latin America UCITS ETF USD (Accumulating),Latin America equities,gbp,true,LU1681045297,XLON,ALAG,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI EMU ESG Selection EUR Acc,Amundi MSCI EMU ESG Selection UCITS ETF EUR Acc,Eurozone ESG equities,gbp,true,LU1602144575,XLON,CMU,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Europe ESG Broad Transition EUR Acc,Amundi MSCI Europe ESG Broad Transition UCITS ETF EUR Acc,Eurozone ESG equities,gbp,true,LU1681042609,XLON,CEUR,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Europe ESG Selection Acc,Amundi MSCI Europe ESG Selection UCITS ETF Acc,European ESG equities,gbp,true,LU1940199711,XLON,ESGL,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Europe Minimum Volatility Factor EUR C,Amundi MSCI Europe Minimum Volatility Factor UCITS ETF EUR (C) Acc,European stocks,gbp,true,LU1681041627,XLON,MIVO,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Europe SRI Climate Paris Aligned Acc,Amundi MSCI Europe SRI Climate Paris Aligned UCITS ETF Acc,European ESG equities,gbp,true,LU1861137484,XLON,ESRG,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI India Swap EUR Acc,Amundi MSCI India Swap UCITS ETF EUR Acc,Leading Indian stocks,gbp,true,FR0010375766,XLON,INRL,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Korea ETF Acc,Amundi MSCI Korea UCITS ETF (Accumulating),Korean equities,gbp,true,LU1900066975,XLON,KRWL,Non-UK-domiciled ETF (exempt),,
+MSCI ESG Screened Acc,Amundi MSCI Semiconductors ESG Screened UCITS ETF (Accumulating),Semiconductors,gbp,true,LU1900066033,XLON,SEMG,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI Switzerland ETF CHF Acc,Amundi MSCI Switzerland UCITS ETF CHF (Accumulating),Swiss equities,gbp,true,LU1681044993,XLON,CSWG,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI UK IMI SRI Climate Paris Aligned GBP Acc,Amundi MSCI UK IMI SRI Climate Paris Aligned UCITS ETF GBP Acc,UK high-ESG companies,gbp,true,LU1437025296,XLON,FT1K,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI USA Ex Mega Cap Acc,Amundi MSCI USA Ex Mega Cap UCITS ETF Acc,US mid cap stocks,gbp,true,IE000XL4IXU1,XLON,XMGA,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI World ex USA Acc,Amundi MSCI World ex USA UCITS ETF Acc,Ex-US developed equities,gbp,true,IE00085PWS28,XLON,WEXU,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI World Information Tech USD Acc,Amundi MSCI World Information Tech UCITS ETF USD Acc,Global tech companies,gbp,true,LU0533033741,XLON,TNOW,Non-UK-domiciled ETF (exempt),,
+Amundi MSCI World Acc,Amundi MSCI World UCITS ETF (Accumulating),Global stocks,gbp,true,IE000BI8OT95,XLON,MWRL,Non-UK-domiciled ETF (exempt),,
+Amundi Nasdaq-100 Swap USD Acc,Amundi Nasdaq-100 Swap UCITS ETF USD Acc,Non-financial companies,gbp,true,LU1681038326,XLON,ANXG,Non-UK-domiciled ETF (exempt),,
+Amundi Prime Emerging Markets Acc,Amundi Prime Emerging Markets UCITS ETF DR A (Accumulating),Emerging markets,gbp,true,LU2300295123,XLON,PRAN,Non-UK-domiciled ETF (exempt),,
+Amundi Russell 1000 Growth Acc,Amundi Russell 1000 Growth UCITS ETF Acc,US large cap growth,gbp,true,IE0005E8B9S4,XLON,MWOT,Non-UK-domiciled ETF (exempt),,
+Amundi Russell 2000 USD Acc,Amundi Russell 2000 UCITS ETF USD Acc,US small-cap stocks,gbp,true,LU1681038839,XLON,RS2G,Non-UK-domiciled ETF (exempt),,
+Amundi S&amp;P 500 Climate Paris Aligned Acc,Amundi S&amp;P 500 Climate Paris Aligned UCITS ETF Acc,S&amp;P 500 ESG equities,gbp,true,IE000O5FBC47,XLON,CLMT,Non-UK-domiciled ETF (exempt),,
+Amundi S&amp;P 500 Equal Weight Acc,Amundi S&amp;P 500 Equal Weight UCITS ETF Acc,Equal weight US stocks,gbp,true,LU2991918421,XLON,EQSU,Non-UK-domiciled ETF (exempt),,
+Amundi S&amp;P 500 Swap USD Acc,Amundi S&amp;P 500 Swap UCITS ETF USD Acc,Top 500 US companies,gbp,true,LU1681049018,XLON,500G,Non-UK-domiciled ETF (exempt),,
+Amundi S&amp;P Eurozone Climate Paris Aligned Acc,Amundi S&amp;P Eurozone Climate Paris Aligned UCITS ETF Acc,Eurozone ESG equities,gbp,true,LU2195226068,XLON,PABG,Non-UK-domiciled ETF (exempt),,
+Amundi STOXX Europe 600 Banks Acc,Amundi STOXX Europe 600 Banks UCITS ETF Acc,European bank stocks,gbp,true,LU1834983477,XLON,CB5,Non-UK-domiciled ETF (exempt),,
+Stoxx Europe 600 Acc,Amundi Stoxx Europe 600 UCITS ETF (Accumulating),600 largest EU companies,gbp,true,LU0908500753,XLON,MEUD,Non-UK-domiciled ETF (exempt),,
+Amundi Stoxx Europe Defense Acc,Amundi Stoxx Europe Defense UCITS ETF Acc,European defense stocks,gbp,true,LU3038520774,XLON,DEFE,Non-UK-domiciled ETF (exempt),,
+Amundi US Inflation Expectations 10Y Acc,Amundi US Inflation Expectations 10Y UCITS ETF Acc,US inflation bonds,gbp,true,LU1390062831,XLON,INFG,Non-UK-domiciled ETF (exempt),,
+$ Fed Rate Tracker Acc,Amundi USD Fed Funds Rate UCITS ETF (Accumulating),Cash Investment,gbp,true,LU1233598447,XLON,FEDG,Non-UK-domiciled ETF (exempt),,
+ARK AI &amp; Robotic Acc,ARK Artificial Intelligence &amp; Robotics UCITS ETF (Accumulating),AI &amp; Robotics,gbp,true,IE0003A512E4,XLON,ARCI,Non-UK-domiciled ETF (exempt),,
+ARK Genomic Acc,ARK Genomic Revolution UCITS ETF USD (Accumulating),Genomic healthcare,gbp,true,IE000O5M6XO1,XLON,ARCG,Non-UK-domiciled ETF (exempt),,
+ARK Innovation Acc,ARK Innovation UCITS ETF (Accumulating),Tech innovations,gbp,true,IE000GA3D489,XLON,ARCK,Non-UK-domiciled ETF (exempt),,
+Cyber Sec Acc,ARK Invest UCITS ICAV Cyber Sec &amp; Data Privacy ETF (Accumulating),Cybersecurity products,gbp,true,IE00BJXRZJ40,XLON,CYBP,Non-UK-domiciled ETF (exempt),,
+Env Impact Acc,ARK Invest UCITS ICAV Environmental Impact 100 UCITS ETF (Accumulating),Impact ETF,gbp,true,IE00BLRPRR04,XLON,LVNG,Non-UK-domiciled ETF (exempt),,
+Sust Food Acc,ARK Invest UCITS ICAV Sustainable Future Of Food UCITS ETF (Accumulating),Sustainable food,gbp,true,IE00BLRPQH31,XLON,FOGB,Non-UK-domiciled ETF (exempt),,
+ESG Gold Mining Acc,AuAg ESG Gold Mining UCITS ETF (Accumulating),Sustainable gold,gbp,true,IE00BNTVVR89,XLON,ESGP,Non-UK-domiciled ETF (exempt),,
+ESG Conservative Acc,BlackRock ESG Multi-Asset Conservative Portfolio UCITS ETF (Accumulating),Multi-asset,gbp,true,IE00BLP53N06,XLON,MACG,Non-UK-domiciled ETF (exempt),,
+ESG Growth Acc,BlackRock ESG Multi-Asset Growth Portfolio UCITS ETF (Accumulating),Multi-asset,gbp,true,IE00BLLZQ912,XLON,MAGG,Non-UK-domiciled ETF (exempt),,
+ESG Moderate Acc,BlackRock ESG Multi-Asset Moderate Portfolio UCITS ETF (Accumulating),Multi-asset,gbp,true,IE00BLLZQ797,XLON,MAMG,Non-UK-domiciled ETF (exempt),,
+BNP Paribas Easy Bloomberg Europe Defense Acc EUR,BNP Paribas Easy Bloomberg Europe Defense UCITS ETF Acc (EUR),European defence stocks,gbp,true,LU3047998896,XLON,GUGB,Non-UK-domiciled ETF (exempt),,
+BNP Paribas Easy MSCI Japan Min TE GBP Capitalisation,BNP Paribas Easy MSCI Japan Min TE UCITS ETF GBP Capitalisation,Japanese equities,gbp,true,LU3125583602,XLON,EJAG,Non-UK-domiciled ETF (exempt),,
+STOXX Europe 600 Acc,db Xtrackers Euro STOXX 600 UCITS ETF (Accumulating),European stocks,gbp,true,LU0328475792,XLON,XSX6,Non-UK-domiciled ETF (exempt),,
+Russell 2000 Acc,db Xtrackers Russell 2000 UCITS ETF (Accumulating),US small companies,gbp,true,IE00BJZ2DD79,XLON,XRSG,Non-UK-domiciled ETF (exempt),,
+Defiance AI &amp; Power Infrastructure USD Acc,Defiance AI &amp; Power Infrastructure USD Acc,AI power infrastructure,gbp,true,IE000WUTBLT5,XLON,AIPG,Non-UK-domiciled ETF (exempt),,
+DR4M DEFIANCE MEMORY GBX,Defiance Memory UCITS ETF Acc,Memory chip stocks,gbp,true,IE000CEUZ052,XLON,DR4M,Non-UK-domiciled ETF (exempt),,
+Defiance Photonics Acc GBP,Defiance Photonics UCITS ETF Acc (GBP),Photonic technologies,gbp,true,IE000W1S2PT6,XLON,LYT3,Non-UK-domiciled ETF (exempt),,
+EM Internet &amp; Ecommerce,EMQQ Emerging Markets Internet &amp; Ecommerce UCITS ETF (GBP) (Accumulating),EM internet companies,gbp,true,IE00BFYN8Y92,XLON,EMQP,Non-UK-domiciled ETF (exempt),,
+Fidelity Emerging Markets Equity Research Enhanced Acc USD,Fidelity Emerging Markets Equity Research Enhanced UCITS ETF Acc USD,Emerging market equities,gbp,true,IE00BLRPN388,XLON,FEMS,Non-UK-domiciled ETF (exempt),,
+Fidelity Emerging Markets Quality Income Acc USD,Fidelity Emerging Markets Quality Income UCITS Acc USD ETF,Quality income stocks,gbp,true,IE00BYSX4846,XLON,FEMQ,Non-UK-domiciled ETF (exempt),,
+Fidelity Europe Equity Research Enhanced Acc Euro,Fidelity Europe Equity Research Enhanced Acc Euro,European stocks,gbp,true,IE00BKSBGT50,XLON,FEUR,Non-UK-domiciled ETF (exempt),,
+Fidelity Europe Quality Income Acc Euro,Fidelity Europe Quality Income Acc Euro,European quality stocks,gbp,true,IE00BYSX4283,XLON,FEQD,Non-UK-domiciled ETF (exempt),,
+Fidelity Global Equity Research Enhanced PAB Acc,Fidelity Global Equity Research Enhanced PAB UCITS ETF Acc,Global equity,gbp,true,IE000TYGG0N6,XLON,FRP2,Non-UK-domiciled ETF (exempt),,
+Fidelity Global Equity Research Enhanced Acc USD,Fidelity Global Equity Research Enhanced UCITS ETF Acc (USD),Global equity stocks,gbp,true,IE00BKSBGV72,XLON,FGLS,Non-UK-domiciled ETF (exempt),,
+Fidelity Japan Equity Research Enhanced Acc JPY,Fidelity Japan Equity Research Enhanced UCITS ETF Acc (JPY),Japanese equities,gbp,true,IE00BNGFMX61,XLON,FJPS,Non-UK-domiciled ETF (exempt),,
+Fidelity Sustainable Research Enhanced US Equity USD Acc GBP,Fidelity Sustainable Research Enhanced US Equity UCITS ETF USD Acc GBP,US stocks,gbp,true,IE00BKSBGS44,XLON,FUSS,Non-UK-domiciled ETF (exempt),,
+Fidelity US Fundamental Large Cap Core Acc,Fidelity US Fundamental Large Cap Core UCITS ETF Acc,US large cap equities,gbp,true,IE000IY9QFN9,XLON,FFLP,Non-UK-domiciled ETF (exempt),,
+Fidelity US Fundamental Small-Mid Cap Acc,Fidelity US Fundamental Small-Mid Cap UCITS ETF Acc,US small-mid cap,gbp,true,IE000PNL0242,XLON,FFS1,Non-UK-domiciled ETF (exempt),,
+US Quality Income Acc,Fidelity US Quality Income UCITS ETF (Accumulating),US dividends,gbp,true,IE00BYXVGY31,XLON,FUQA,Non-UK-domiciled ETF (exempt),,
+Fidelity US Quality Value USD Acc,Fidelity US Quality Value UCITS ETF USD Acc,US value stocks,gbp,true,IE000MKIH0W7,XLON,FUS1,Non-UK-domiciled ETF (exempt),,
+First Trust Bloomberg Global Semiconductor Supply Chain USD Acc,First Trust Bloomberg Global Semiconductor Supply Chain UCITS ETF Class A USD Acc,Semiconductors,gbp,true,IE000KXTLDE2,XLON,FCHP,Non-UK-domiciled ETF (exempt),,
+First Trust Bloomberg Nuclear Power Acc,First Trust Bloomberg Nuclear Power UCITS ETF Acc,Nuclear power equities,gbp,true,IE000J5PESP7,XLON,RCTR,Non-UK-domiciled ETF (exempt),,
+First Trust Capital Strength Acc,First Trust Capital Strength UCITS ETF Acc,Strong US companies,gbp,true,IE00BL0L0D23,XLON,CAPS,Non-UK-domiciled ETF (exempt),,
+Cloud Computing Acc,First Trust Cloud Computing UCITS ETF Class A USD (GBP) (Accumulating),Cloud computing ETF,gbp,true,IE00BFD2H405,XLON,FSKY,Non-UK-domiciled ETF (exempt),,
+First Trust Dow Jones International Internet Acc,First Trust Dow Jones International Internet UCITS ETF Acc,Global internet stocks,gbp,true,IE00BT9PVG14,XLON,FDNI,Non-UK-domiciled ETF (exempt),,
+Dow Internet ETF Acc,First Trust Dow Jones Internet UCITS ETF (Accumulating),US internet companies,gbp,true,IE00BG0SSC32,XLON,FDN,Non-UK-domiciled ETF (exempt),,
+First Trust Emerging Markets AlphaDEX Acc,First Trust Emerging Markets AlphaDEX UCITS ETF Acc,Emerging market equities,gbp,true,IE00B8X9NX34,XLON,FEM,Non-UK-domiciled ETF (exempt),,
+First Trust Indxx Global Aerospace &amp; Defence Class A Acc,First Trust Indxx Global Aerospace &amp; Defence UCITS ETF Class A Acc,Aerospace and defence,gbp,true,IE000NVDQXE1,XLON,ICBM,Non-UK-domiciled ETF (exempt),,
+Indxx Innovative Acc,First Trust Indxx Innovative Transaction &amp; Process UCITS ETF (Accumulating),Blockchain,gbp,true,IE00BF5DXP42,XLON,BLOK,Non-UK-domiciled ETF (exempt),,
+Nasdaq Green Energy Acc,First Trust Nasdaq Clean Edge Green Energy UCITS ETF (Accumulating),Clean energy,gbp,true,IE00BDBRT036,XLON,QCLN,Non-UK-domiciled ETF (exempt),,
+First Trust Nasdaq Clean Edge Smart Grid Infrastructure Acc,First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF Acc,Smart grid companies,gbp,true,IE000J80JTL1,XLON,FGRD,Non-UK-domiciled ETF (exempt),,
+First Trust NYSE Arca Biotech A USD Acc,First Trust NYSE Arca Biotechnology UCITS ETF Acc,Biotechnology,gbp,true,IE00BL0L0H60,XLON,FBT,Non-UK-domiciled ETF (exempt),,
+First Trust Rising Dividend Achievers Class A USD Acc,First Trust Rising Dividend Achievers UCITS ETF Class A USD Acc,US dividend stocks,gbp,true,IE000K5F6EL4,XLON,RDVY,Non-UK-domiciled ETF (exempt),,
+First Trust SMID Rising Dividend Achievers Class A USD Acc,First Trust SMID Rising Dividend Achievers UCITS ETF Class A USD Acc,US small mid cap stocks,gbp,true,IE0001R850E1,XLON,SMID,Non-UK-domiciled ETF (exempt),,
+First Trust Vest US Equity Buffer - April Class A Acc,First Trust Vest U.S. Equity Buffer UCITS ETF - April Class A Acc,S&amp;P 500 options,gbp,true,IE000WX2HZQ7,XLON,APRF,Non-UK-domiciled ETF (exempt),,
+FlexShares Listed Private Equity USD Acc,FlexShares Listed Private Equity UCITS ETF USD Acc,Listed private equity,gbp,true,IE0008ZGI5C1,XLON,FLPE,Non-UK-domiciled ETF (exempt),,
+Franklin AI Metaverse and Blockchain Acc,"Franklin AI, Metaverse and Blockchain UCITS ETF Acc",Metaverse &amp; blockchain,gbp,true,IE000IM4K4K2,XLON,METU,Non-UK-domiciled ETF (exempt),,
+Franklin FTSE Asia ex China ex Japan ETF Acc,Franklin FTSE Asia ex China ex Japan UCITS ETF (Accumulating),Asia ex China equities,gbp,true,IE00BFWXDV39,XLON,FRQX,Non-UK-domiciled ETF (exempt),,
+Franklin FTSE China Acc,Franklin FTSE China UCITS ETF (Accumulating),Chinese companies,gbp,true,IE00BHZRR147,XLON,FRCH,Non-UK-domiciled ETF (exempt),,
+Franklin FTSE Developed World USD Capitalisation,Franklin FTSE Developed World UCITS ETF USD Capitalisation,Developed market stocks,gbp,true,IE000CVOSY02,XLON,WORL,Non-UK-domiciled ETF (exempt),,
+Franklin FTSE Japan Acc,Franklin FTSE Japan UCITS ETF Acc,Index securities,gbp,true,IE000D0T0BO1,XLON,JAPN,Non-UK-domiciled ETF (exempt),,
+Franklin FTSE Korea ETF Acc,Franklin FTSE Korea UCITS ETF (Accumulating),Korean equities,gbp,true,IE00BHZRR030,XLON,FLRK,Non-UK-domiciled ETF (exempt),,
+Franklin Future Of Food Acc,Franklin Future Of Food UCITS ETF Acc,Sustainable food stocks,gbp,true,IE000ZOKLHY7,XLON,FRFD,Non-UK-domiciled ETF (exempt),,
+Franklin Future of Health and Wellness Acc,Franklin Future of Health and Wellness UCITS ETF Acc,Global health,gbp,true,IE0003WEWAX4,XLON,FRHW,Non-UK-domiciled ETF (exempt),,
+Franklin MSCI China Paris Aligned Climate Acc,Franklin MSCI China Paris Aligned Climate UCITS ETF Acc,Chinese green equities,gbp,true,IE000EBPC0Z7,XLON,CHPA,Non-UK-domiciled ETF (exempt),,
+Franklin STOXX Europe 600 Paris Aligned Climate Acc,Franklin STOXX Europe 600 Paris Aligned Climate UCITS ETF Acc,Low carbon Europe,gbp,true,IE00BMDPBY65,XLON,EUPA,Non-UK-domiciled ETF (exempt),,
+Fundstrat Granny Shots US Large Cap Acc,Fundstrat Granny Shots US Large Cap UCITS ETF Acc,US large cap equities,gbp,true,IE000OQGOX00,XLON,GRNP,Non-UK-domiciled ETF (exempt),,
+Future of Defence Indo-Pacific ex-China Acc,Future of Defence Indo-Pacific ex-China Acc,APAC defence companies,gbp,true,IE000C7EUDG1,XLON,ADEF,Non-UK-domiciled ETF (exempt),,
+Future of Defence Screened USD Acc,Future of Defence Screened USD Acc,Global defence stocks,gbp,true,IE00041H4WT9,XLON,NAT8,Non-UK-domiciled ETF (exempt),,
+Future of US Defence Acc,Future of US Defence UCITS ETF (Accumulating) ,US defence ETF,gbp,true,IE000KDY10O3,XLON,SEAL,Non-UK-domiciled ETF (exempt),,
+Global Balance Acc,Global Balance Fund UCITS ETF (Accumulating),Global equity &amp; bonds,gbp,true,IE00BL643144,XLON,ROES,Non-UK-domiciled ETF (exempt),,
+Global X AgTech &amp; Food Innovation USD Acc,Global X AgTech &amp; Food Innovation UCITS ETF USD Acc,Agtech and food stocks,gbp,true,IE000EBFYWX3,XLON,KROG,Non-UK-domiciled ETF (exempt),,
+Global X AI Semiconductor &amp; Quantum USD Acc,Global X AI Semiconductor &amp; Quantum UCITS ETF USD Acc,AI semiconductors,gbp,true,IE0000ZL1RD2,XLON,CHPG,Non-UK-domiciled ETF (exempt),,
+Global X Artificial Intelligence USD Acc,Global X Artificial Intelligence UCITS ETF USD Acc,AI and big data,gbp,true,IE0000XTDDA8,XLON,AIQG,Non-UK-domiciled ETF (exempt),,
+Global X Cleantech USD Acc,Global X Cleantech UCITS ETF USD Acc,Global CleanTech,gbp,true,IE00BMH5YL08,XLON,CTEG,Non-UK-domiciled ETF (exempt),,
+Global X Cloud Computing USD Acc,Global X Cloud Computing UCITS ETF USD Acc,Cloud computing,gbp,true,IE00BMH5YF48,XLON,CLO6,Non-UK-domiciled ETF (exempt),,
+Copper Miners Acc,Global X Copper Miners UCITS ETF (Accumulating),Global copper,gbp,true,IE0003Z9E2Y3,XLON,COPG,Non-UK-domiciled ETF (exempt),,
+Cybersecurity ETF Acc,Global X Cybersecurity UCITS ETF (Accumulating),Cybersecurity companies,gbp,true,IE00BMH5Y871,XLON,BUGG,Non-UK-domiciled ETF (exempt),,
+Global X Data Center REITs Acc,Global X Data Center REITs &amp; Digital Infrastructure UCITS ETF USD (Accumulating),Data centre REIT,gbp,true,IE00BMH5Y327,XLON,VPNG,Non-UK-domiciled ETF (exempt),,
+Global X Defence Tech USD Acc,Global X Defence Tech UCITS ETF USD Acc,Defence technology,gbp,true,IE000JCW3DZ3,XLON,ARMG,Non-UK-domiciled ETF (exempt),,
+Global X E-commerce USD Acc,Global X E-commerce UCITS ETF USD Acc,Ecommerce stocks,gbp,true,IE00BMH5XY61,XLON,EBIG,Non-UK-domiciled ETF (exempt),,
+Global X Genomics &amp; Biotechnology USD Acc,Global X Genomics &amp; Biotechnology UCITS ETF USD Acc,Genomics and biotech,gbp,true,IE00BM8R0N95,XLON,GNOG,Non-UK-domiciled ETF (exempt),,
+Lithium &amp; Battery Acc,Global X Lithium &amp; Battery Tech UCITS ETF (Accumulating),Global lithium,gbp,true,IE00BLCHJN13,XLON,LITG,Non-UK-domiciled ETF (exempt),,
+Global X S&amp;P 500 Annual Buffer USD Acc,Global X S&amp;P 500 Annual Buffer UCITS ETF USD Acc,US large cap equities,gbp,true,IE0009BM62P2,XLON,SABP,Non-UK-domiciled ETF (exempt),,
+Global X Silver Miners USD Acc,Global X Silver Miners UCITS ETF USD Acc,Global silver miners,gbp,true,IE000UL6CLP7,XLON,SILG,Non-UK-domiciled ETF (exempt),,
+Healthcare Mega Acc,HAN-GINS Indxx Healthcare Megatrend Equal Weight UCITS ETF (Accumulating),Medical tech,gbp,true,IE00BJQTJ848,XLON,WELP,Non-UK-domiciled ETF (exempt),,
+Tech Megatrend Acc,HAN-GINS Tech Megatrend Equal Weight UCITS ETF (Accumulating),Future tech,gbp,true,IE00BDDRF700,XLON,ITEP,Non-UK-domiciled ETF (exempt),,
+HANetf Drone Acc,HANetf Drone UCITS ETF Acc,Drone and UAV tech,gbp,true,IE0003XW12I8,XLON,DRN,Non-UK-domiciled ETF (exempt),,
+HANetf Finamex Mexico S&amp;P/BMV International UMS Sovereign Bond 5-10yr Acc,HANetf Finamex Mexico S&amp;P/BMV International UMS Sovereign Bond 5-10yr UCITS ETF Acc,Mexican government bonds,gbp,true,IE000RI14ZD9,XLON,MEXP,Non-UK-domiciled ETF (exempt),,
+Defence Future Acc,HANetf Future of Defence UCITS ETF (Accumulating),Military and defence,gbp,true,IE000OJ5TQP4,XLON,NATP,Non-UK-domiciled ETF (exempt),,
+Future of Eur Defence Acc,HANetf Future of European Defence UCITS ETF (Accumulating),Defence companies,gbp,true,IE000I7E6HL0,XLON,NAVY,Non-UK-domiciled ETF (exempt),,
+INQQ India Internet Acc,HANetf INQQ India Internet UCITS ETF (Accumulating),Indian e-commerce,gbp,true,IE000WYTQSF9,XLON,INQP,Non-UK-domiciled ETF (exempt),,
+Uranium Miners Acc,HANetf Sprott Uranium Miners UCITS ETF (Accumulating),Uranium,gbp,true,IE0005YK6564,XLON,URNP,Non-UK-domiciled ETF (exempt),,
+HSBC Asia Pacific ex Japan Screened Equity ETF Acc,HSBC Asia Pacific ex Japan Screened Equity UCITS ETF (Accumulating),APAC ex Japan equities,gbp,true,IE00BKY58G26,XLON,HSXJ,Non-UK-domiciled ETF (exempt),,
+HSBC Developed World Screened Equity USD Acc,HSBC Developed World Screened Equity UCITS ETF USD Acc,Developed ESG Low Carbon,gbp,true,IE00BKY59K37,XLON,HSWO,Non-UK-domiciled ETF (exempt),,
+HSBC Euro Stoxx 50 EUR Acc,HSBC Euro Stoxx 50 UCITS ETF EUR Acc,EURO STOXX 50 stocks,gbp,true,IE000MWUQBJ0,XLON,H50A,Non-UK-domiciled ETF (exempt),,
+HSBC FTSE EPRA NAREIT Developed Islamic USD Acc,HSBC FTSE EPRA NAREIT Developed Islamic UCITS ETF USD Acc,Shariah real estate,gbp,true,IE000U679IT9,XLON,HINS,Non-UK-domiciled ETF (exempt),,
+HSBC FTSE EPRA Nareit Developed USD Acc,HSBC FTSE EPRA Nareit Developed UCITS ETF USD Acc,Developed real estate,gbp,true,IE000G6GSP88,XLON,HPRS,Non-UK-domiciled ETF (exempt),,
+HSBC Global Funds ICAV - Japan Government Bond Acc,HSBC Global Funds ICAV - Japan Government Bond UCITS ETF Acc,Japan government bonds,gbp,true,IE000DKL1700,XLON,HJGB,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI EM Small Cap Screened USD Acc,HSBC MSCI EM Small Cap Screened UCITS ETF USD Acc,EM small-cap stocks,gbp,true,IE000W080FK3,XLON,HESS,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI Emerging Markets Islamic Screened Capped USD Acc,HSBC MSCI Emerging Markets Islamic Screened Capped UCITS ETF USD Acc,Islamic emerging markets,gbp,true,IE0009BC6K22,XLON,HIES,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI Emerging Markets USD Acc,HSBC MSCI Emerging Markets UCITS ETF USD Acc,Emerging market stocks,gbp,true,IE000KCS7J59,XLON,HEMC,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI Emerging Markets Value Screened USD Acc,HSBC MSCI Emerging Markets Value Screened UCITS USD Acc ETF,Emerging market stocks,gbp,true,IE000NVVIF88,XLON,HEVS,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI Europe Islamic Screened EUR Acc,HSBC MSCI Europe Islamic Screened UCITS ETF EUR Acc,European Islamic stocks,gbp,true,IE000AGFZM58,XLON,HIPS,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI Europe EUR Acc,HSBC MSCI Europe UCITS ETF EUR Acc,Developed Europe,gbp,true,IE000ZQOIPB1,XLON,HMES,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI Japan Islamic Screened USD Acc,HSBC MSCI Japan Islamic Screened UCITS ETF USD Acc,Japanese Shariah stocks,gbp,true,IE0001XCFC82,XLON,HIJS,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI USA Islamic Screened USD Acc,HSBC MSCI USA Islamic Screened UCITS ETF USD Acc,US Shariah ESG equities,gbp,true,IE000I5NV504,XLON,HIUS,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI World Cl Paris Aligned USD Acc,HSBC MSCI World Cl Paris Aligned UCITS ETF USD Acc,Climate-aligned equities,gbp,true,IE00BP2C1V62,XLON,HPAO,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI World Islamic Screened USD Acc,HSBC MSCI World Islamic Screened UCITS ETF USD Acc,Global Shariah ESG firms,gbp,true,IE000X9FTI22,XLON,HIWS,Non-UK-domiciled ETF (exempt),,
+HSBC MSCI World USD Acc,HSBC MSCI World UCITS ETF USD Acc,Developed markets,gbp,true,IE000UQND7H4,XLON,HMWS,Non-UK-domiciled ETF (exempt),,
+HSBC Multi Factor Worldwide Eq USD Acc,HSBC Multi Factor Worldwide Eq UCITS ETF USD Acc,Global equity shares,gbp,true,IE0000378O66,XLON,HWWS,Non-UK-domiciled ETF (exempt),,
+HSBC Nasdaq Global Semiconductor USD Acc,HSBC Nasdaq Global Semiconductor UCITS ETF USD Acc,Global semiconductors,gbp,true,IE000YDZG487,XLON,HNSS,Non-UK-domiciled ETF (exempt),,
+HSBC Sterling Liquidity Fund ETF Acc,HSBC Sterling Liquidity Fund UCITS ETF (Accumulating),Sterling money markets,gbp,true,IE000J4HXHK1,XLON,HGBP,Non-UK-domiciled ETF (exempt),,
+HSBC US Treasury Bond Acc,HSBC US Treasury Bond UCITS ETF Acc,US government bonds,gbp,true,IE000D2UDLG6,XLON,HUST,Non-UK-domiciled ETF (exempt),,
+HSBC USA Screened Equity USD Acc,HSBC USA Screened Equity UCITS ETF USD Acc,US equities,gbp,true,IE00BKY40J65,XLON,HSUS,Non-UK-domiciled ETF (exempt),,
+Global Decarb Acc,iClima Global Decarbonisation Enablers UCITS ETF (Accumulating),Decarbonisation ETF,gbp,true,IE00BNC1F287,XLON,CLMP,Non-UK-domiciled ETF (exempt),,
+iMGP DBi Managed Futures R USD Acc,iMGP DBi Managed Futures R USD ETF Acc,Futures,gbp,true,LU2951555585,XLON,DBMG,Non-UK-domiciled ETF (exempt),,
+Invesco AI Enablers Acc,Invesco Artificial Intelligence Enablers UCITS ETF (Accumulating),AI companies,gbp,true,IE000LGWDNE5,XLON,IAIX,Non-UK-domiciled ETF (exempt),,
+Invesco AT1 Capital Bond Acc,Invesco AT1 Capital Bond UCITS ETF Acc,Convertible bonds,gbp,true,IE00BFZPF322,XLON,AT1P,Non-UK-domiciled ETF (exempt),,
+Invesco ChiNext 50 Acc,Invesco ChiNext 50 UCITS Acc ETF,China ChiNext 50 stocks,gbp,true,IE000AWRDWI7,XLON,CHNX,Non-UK-domiciled ETF (exempt),,
+Invesco Cons St S&amp;P US Select Sector Acc,Invesco Cons St S&amp;P US Select Sector UCITS ETF Acc,Consumer staples,gbp,true,IE00B435BG20,XLON,XLPP,Non-UK-domiciled ETF (exempt),,
+Invesco Cybersecurity Acc,Invesco Cybersecurity UCITS ETF Acc,Global cyber security,gbp,true,IE00072RHT03,XLON,CBRX,Non-UK-domiciled ETF (exempt),,
+Global Blockchain Acc,Invesco Elwood Global Blockchain UCITS ETF (Accumulating),Blockchain,gbp,true,IE00BGBN6P67,XLON,BCHS,Non-UK-domiciled ETF (exempt),,
+Invesco EURO STOXX 50 Equal Weight Acc,Invesco EURO STOXX 50 Equal Weight UCITS ETF Acc,Large Eurozone equities,gbp,true,IE00067X7JX0,XLON,SXEW,Non-UK-domiciled ETF (exempt),,
+Invesco EURO STOXX 50 Acc,Invesco EURO STOXX 50 UCITS Acc ETF,Eurozone 50 stocks,gbp,true,IE00B60SWX25,XLON,SX5S,Non-UK-domiciled ETF (exempt),,
+Invesco EURO STOXX Optimised Banks Acc,Invesco EURO STOXX Optimised Banks UCITS Acc ETF,Eurozone bank stocks,gbp,true,IE00B3Q19T94,XLON,S7XP,Non-UK-domiciled ETF (exempt),,
+Invesco Europe Enhanced Equity Acc,Invesco Europe Enhanced Equity UCITS ETF Acc,European equities,gbp,true,IE000YNVI4W4,XLON,IQEX,Non-UK-domiciled ETF (exempt),,
+Invesco FTSE 250 Acc,Invesco FTSE 250 UCITS ETF Acc,UK mid-cap companies,gbp,true,IE00B60SWV01,XLON,S250,Non-UK-domiciled ETF (exempt),,
+Invesco FTSE All-World Acc,Invesco FTSE All-World UCITS ETF (Accumulating),All-World (Acc.),gbp,true,IE000716YHJ7,XLON,FWRG,Non-UK-domiciled ETF (exempt),,
+Invesco Global Clean Energy ETF Acc,Invesco Global Clean Energy UCITS ETF (Accumulating),Clean energy firms,gbp,true,IE00BLRB0242,XLON,GCLX,Non-UK-domiciled ETF (exempt),,
+Invesco Global Enhanced Equity Acc,Invesco Global Enhanced Equity UCITS ETF Acc,Global equities,gbp,true,IE000TZ4SIN6,XLON,IQGX,Non-UK-domiciled ETF (exempt),,
+Invesco JPX-Nikkei 400 Acc,Invesco JPX-Nikkei 400 UCITS ETF Acc,Top 400 Japanese stocks,gbp,true,IE00BPRCH686,XLON,S400,Non-UK-domiciled ETF (exempt),,
+Invesco KBW NASDAQ Fintech Acc,Invesco KBW NASDAQ Fintech UCITS ETF Acc,Financial technology,gbp,true,IE00BYMS5W68,XLON,FTEK,Non-UK-domiciled ETF (exempt),,
+Invesco MDAX Acc,Invesco MDAX UCITS ETF Acc,German mid-cap stocks,gbp,true,IE00BHJYDV33,XLON,PEAM,Non-UK-domiciled ETF (exempt),,
+Invesco Morningstar US Energy Infrastructure MLP Acc,Invesco Morningstar US Energy Infrastructure MLP UCITS ETF Acc,Energy MLPs,gbp,true,IE00B94ZB998,XLON,MLPQ,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI ACWI Islamic M-Series Acc,Invesco MSCI ACWI Islamic M-Series UCITS ETF Acc,Shariah global,gbp,true,IE000LFC57H7,XLON,MWIX,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI China All Shares Stock Connect Acc,Invesco MSCI China All Shares Stock Connect UCITS ETF Acc,Large Chinese companies,gbp,true,IE00BK80XL30,XLON,MCHS,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI China Technology All Shares Stock Connect Acc,Invesco MSCI China Technology All Shares Stock Connect UCITS ETF Acc,Chinese tech stocks,gbp,true,IE00BM8QS095,XLON,MCTS,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI Emerging Markets Acc,Invesco MSCI Emerging Markets UCITS ETF Acc,Emerging market stocks,gbp,true,IE00B3DWVS88,XLON,MXFP,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI Europe Equal Weight Acc,Invesco MSCI Europe Equal Weight UCITS Acc ETF,Equal-weighted EU stocks,gbp,true,IE000LUZJNI7,XLON,MEEQ,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI Europe Ex UK ESG Universal Screened Acc,Invesco MSCI Europe Ex UK ESG Universal Screened UCITS ETF Acc,European equities,gbp,true,IE00BMDBMW94,XLON,ESEU,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI Europe Universal Screened Acc,Invesco MSCI Europe Universal Screened UCITS ETF Acc,Large European companies,gbp,true,IE00BJQRDL90,XLON,ESGE,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI Japan Universal Screened Acc,Invesco MSCI Japan Universal Screened UCITS ETF Acc,Japanese equities,gbp,true,IE00BMDBMV87,XLON,ESJS,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI Saudi Arabia ETF Acc,Invesco MSCI Saudi Arabia UCITS ETF (Accumulating),Saudi equities,gbp,true,IE00BFWMQ331,XLON,MSAP,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI USA Acc,Invesco MSCI USA UCITS Acc ETF,US large/mid cap stocks,gbp,true,IE00B60SX170,XLON,MXUS,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI USA Universal Screened Acc,Invesco MSCI USA Universal Screened UCITS ETF Acc,US large/mid cap ESG,gbp,true,IE00BJQRDM08,XLON,ESGS,Non-UK-domiciled ETF (exempt),,
+MSCI World Eq Weight Acc,Invesco MSCI World Equal Weight UCITS ETF Accumulating,Developed countries,gbp,true,IE000OEF25S1,XLON,MWEP,Non-UK-domiciled ETF (exempt),,
+MSCI World Acc,Invesco MSCI World UCITS ETF (Accumulating),MSCI tracker,gbp,true,IE00B60SX394,XLON,MXWS,Non-UK-domiciled ETF (exempt),,
+Invesco MSCI World Universal Screened Acc,Invesco MSCI World Universal Screened UCITS ETF Acc,Global ESG stocks,gbp,true,IE00BJQRDK83,XLON,ESGG,Non-UK-domiciled ETF (exempt),,
+Invesco Nasdaq 100 Equal Weight Acc,Invesco Nasdaq 100 Equal Weight UCITS ETF Acc,Non-financial stocks,gbp,true,IE000L2SA8K5,XLON,EWQX,Non-UK-domiciled ETF (exempt),,
+Invesco NASDAQ-100 ESG Acc,Invesco NASDAQ-100 ESG UCITS ETF Acc,NASDAQ-100 ESG stocks,gbp,true,IE000COQKPO9,XLON,NESP,Non-UK-domiciled ETF (exempt),,
+Nasdaq-100 Swap Acc,Invesco Nasdaq-100 Swap UCITS ETF (Accumulating),Non-financial stocks,gbp,true,IE00BNRQM384,XLON,EQSG,Non-UK-domiciled ETF (exempt),,
+Invesco NASDAQ Biotech Acc,Invesco NASDAQ Biotech UCITS ETF Acc,Biotech and pharma,gbp,true,IE00BQ70R696,XLON,SBIX,Non-UK-domiciled ETF (exempt),,
+Nasdaq Next Gen 100 Acc,Invesco Nasdaq Next Gen 100 UCITS ETF (Accumulating),Mid-size US companies,gbp,true,IE00BMD8KP97,XLON,EQJS,Non-UK-domiciled ETF (exempt),,
+Invesco Russell 2000 Acc,Invesco Russell 2000 UCITS Acc ETF,US small cap stocks,gbp,true,IE00B60SX402,XLON,RTYS,Non-UK-domiciled ETF (exempt),,
+Invesco S&amp;P 500 Equal Weight Swap Acc,Invesco S&amp;P 500 Equal Weight Swap UCITS ETF Acc,S&amp;P 500 equal weight,gbp,true,IE0000TZZ2B2,XLON,RSPB,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Equal Weight Acc,Invesco S&amp;P 500 Equal Weight UCITS ETF (Accumulating),Large-cap US stocks,gbp,true,IE00BNGJJT35,XLON,SPEX,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 ESG Acc,Invesco S&amp;P 500 ESG UCITS ETF (Accumulating),Largest US ESG companies,gbp,true,IE00BKS7L097,XLON,SPEP,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Acc,Invesco S&amp;P 500 UCITS ETF (Accumulating),S&amp;P 500,gbp,true,IE00B3YCGJ38,XLON,SPXP,Non-UK-domiciled ETF (exempt),,
+Invesco S&amp;P World Energy Targeted &amp; Screened Acc,Invesco S&amp;P World Energy Targeted &amp; Screened UCITS ETF Acc,World energy stocks,gbp,true,IE000AIFGRB9,XLON,WEEG,Non-UK-domiciled ETF (exempt),,
+Invesco Solar Energy USD Acc,Invesco Solar Energy UCITS ETF Acc,Global solar energy,gbp,true,IE00BM8QRZ79,XLON,RAYS,Non-UK-domiciled ETF (exempt),,
+UK Gilts Acc,Invesco UK Gilts UCITS ETF GBP (Accumulating),UK govt debt ETF,gbp,true,IE00BG0TQD32,XLON,GLTA,Non-UK-domiciled ETF (exempt),,
+Invesco US Enhanced Equity Acc,Invesco US Enhanced Equity UCITS ETF Acc,US equities,gbp,true,IE0009EGAHL0,XLON,IQUX,Non-UK-domiciled ETF (exempt),,
+Invesco US Materials Sector Acc,Invesco US Materials Sector UCITS ETF Acc,S&amp;P 500 materials,gbp,true,IE00B3XM3R14,XLON,XLBP,Non-UK-domiciled ETF (exempt),,
+Invesco Utilities S&amp;P US Select Sector Acc,Invesco Utilities S&amp;P US Select Sector UCITS ETF Acc,S&amp;P 500 utilities,gbp,true,IE00B3VPKB53,XLON,XLUP,Non-UK-domiciled ETF (exempt),,
+Invesco Wind Energy Acc,Invesco Wind Energy UCITS Acc ETF,Wind energy companies,gbp,true,IE0008RX29L5,XLON,WNDI,Non-UK-domiciled ETF (exempt),,
+Ageing Population Acc,iShares Ageing Population UCITS ETF (Accumulating),Developed &amp; emerging markets,gbp,true,IE00BYZK4669,XLON,AGES,Non-UK-domiciled ETF (exempt),,
+Agribusiness USD Acc,iShares Agribusiness UCITS ETF USD (Accumulating),Farmers,gbp,true,IE00B6R52143,XLON,SPAG,Non-UK-domiciled ETF (exempt),,
+iShares AI Adopters &amp; Applications USD Acc,iShares AI Adopters &amp; Applications UCITS ETF USD Acc,Global AI stocks,gbp,true,IE000Q9W2IR3,XLON,AIAA,Non-UK-domiciled ETF (exempt),,
+iShares AI Infrastructure Acc,iShares AI Infrastructure UCITS ETF USD (Accumulating),AI infrastructure,gbp,true,IE000X59ZHE2,XLON,AINF,Non-UK-domiciled ETF (exempt),,
+iShares AI Innovation Active USD Acc,iShares AI Innovation Active UCITS ETF USD Acc,Global AI equities,gbp,true,IE000G0E83X3,XLON,IART,Non-UK-domiciled ETF (exempt),,
+Asia ex Japan Active Acc,iShares Asia ex Japan Equity Enhanced Active UCITS ETF USD Accumulating,Asian equities,gbp,true,IE000D5R9C23,XLON,AXEE,Non-UK-domiciled ETF (exempt),,
+Robotics Acc,iShares Automation &amp; Robotics UCITS ETF (Accumulating),Robotics,gbp,true,IE00BYZK4552,XLON,RBTX,Non-UK-domiciled ETF (exempt),,
+FTSE 100 Acc,iShares Core FTSE 100 UCITS ETF GBP (Accumulating),UK large cap stocks,gbp,true,IE00B53HP851,XLON,CUKX,Non-UK-domiciled ETF (exempt),,
+MSCI EM Acc,iShares Core MSCI Emerging Markets IMI UCITS ETF (Accumulating),Emerging markets,gbp,true,IE00BKM4GZ66,XLON,EMIM,Non-UK-domiciled ETF (exempt),,
+MSCI EMU Acc,iShares Core MSCI EMU UCITS ETF EUR (Accumulating),European companies,gbp,true,IE00B53QG562,XLON,CEU1,Non-UK-domiciled ETF (exempt),,
+MSCI Europe Acc,iShares Core MSCI Europe UCITS ETF EUR (Accumulating),Large European Companies,gbp,true,IE00B4K48X80,XLON,SMEA,Non-UK-domiciled ETF (exempt),,
+Japan Core Acc,iShares Core MSCI Japan IMI UCITS ETF USD (Accumulating),Large Japanese stocks,gbp,true,IE00B4L5YX21,XLON,SJPA,Non-UK-domiciled ETF (exempt),,
+Core Global Stocks Acc,iShares Core MSCI World UCITS ETF USD (Accumulating),Global stock market,gbp,true,IE00B4L5Y983,XLON,SWDA,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Acc,iShares Core S&amp;P 500 UCITS ETF USD (Accumulating),500 large US stocks,gbp,true,IE00B5BMR087,XLON,CSP1,Non-UK-domiciled ETF (exempt),,
+iShares Digital Entertainment and Education USD Acc,iShares Digital Entertainment and Education UCITS ETF USD (Acc),Digital media stocks,gbp,true,IE00023EZQ82,XLON,PLAY,Non-UK-domiciled ETF (exempt),,
+Digitalisation Acc,iShares Digitalisation UCITS ETF USD (GBP) (Accumulating),Digital companies,gbp,true,IE00BYZK4883,XLON,DGIT,Non-UK-domiciled ETF (exempt),,
+Dow Jones GlobalSust,iShares Dow Jones GlobalSustScr UCITS ETF USD (Accumulating),Global ESG stocks,gbp,true,IE00B57X3V84,XLON,IGSG,Non-UK-domiciled ETF (exempt),,
+iShares Edge MSCI EM Minimum Volatility USD Acc,iShares Edge MSCI EM Minimum Volatility UCITS ETF USD Acc,Emerging market stocks,gbp,true,IE00B8KGV557,XLON,EMV,Non-UK-domiciled ETF (exempt),,
+Edge MSCI Europe Acc,iShares Edge MSCI Europe Momentum Factor UCITS ETF EUR (Accumulating),European companies,gbp,true,IE00BQN1K786,XLON,IEFM,Non-UK-domiciled ETF (exempt),,
+MSCI Europe Quality Acc,iShares Edge MSCI Europe Quality Factor UCITS ETF (Accumulating),European quality,gbp,true,IE00BQN1K562,XLON,IEFQ,Non-UK-domiciled ETF (exempt),,
+MSCI Europe Value Acc,iShares Edge MSCI Europe Value Factor UCITS ETF (Accumulating),Undervalued Euro stocks,gbp,true,IE00BQN1K901,XLON,IEFV,Non-UK-domiciled ETF (exempt),,
+Edge MSCI USA Acc,iShares Edge MSCI USA Minimum Volatility ESG UCITS ETF (Accumulating),Low volatility US stocks,gbp,true,IE00BKVL7331,XLON,MVEA,Non-UK-domiciled ETF (exempt),,
+USA Momentum Acc,iShares Edge MSCI USA Momentum Factor UCITS ETF USD (Accumulating),US momentum stocks,gbp,true,IE00BD1F4N50,XLON,IUMF,Non-UK-domiciled ETF (exempt),,
+MSCI USA Quality Acc,iShares Edge MSCI USA Quality Factor UCITS ETF (Accumulating),MSCI USA quality stocks,gbp,true,IE00BD1F4L37,XLON,IUQF,Non-UK-domiciled ETF (exempt),,
+US Value Acc,iShares Edge MSCI USA Val Factor UCITS ETF USD (Accumulating),US Value stocks,gbp,true,IE00BD1F4M44,XLON,IUVF,Non-UK-domiciled ETF (exempt),,
+Min Volatility Acc,iShares Edge MSCI World Minimum Volatility ESG UCITS ETF (Accumulating),Low volatility,gbp,true,IE00BKVL7778,XLON,MVEW,Non-UK-domiciled ETF (exempt),,
+World Minimum Vol Acc,iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Accumulating),Strong and steady stocks,gbp,true,IE00B8FHGS14,XLON,MINV,Non-UK-domiciled ETF (exempt),,
+Momentum factor Acc,iShares Edge MSCI World Momentum Factor UCITS ETF (Accumulating),MSCI world stocks,gbp,true,IE00BP3QZ825,XLON,IWFM,Non-UK-domiciled ETF (exempt),,
+MSCI Multifactor Acc,iShares Edge MSCI World Multifactor UCITS ETF (Accumulating),Global companies,gbp,true,IE00BZ0PKT83,XLON,FSWD,Non-UK-domiciled ETF (exempt),,
+Edge MSCI World Acc,iShares Edge MSCI World Size Factor UCITS ETF USD (Accumulating),Finance,gbp,true,IE00BP3QZD73,XLON,IWFS,Non-UK-domiciled ETF (exempt),,
+World Value Acc,iShares Edge MSCI World Value Factor UCITS ETF USD (Accumulating),Undervalued stocks,gbp,true,IE00BP3QZB59,XLON,IWFV,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Min. Vol. Acc,iShares Edge S&amp;P 500 Min Vol UCITS ETF USD (Accumulating),Strong and steady stocks,gbp,true,IE00B6SPMN59,XLON,MVUS,Non-UK-domiciled ETF (exempt),,
+EM Enhanced Acc,iShares Emerging Markets Equity Enhanced Active UCITS ETF (Accumulating),Emerging market equities,gbp,true,IE000OVF8Q66,XLON,EMEE,Non-UK-domiciled ETF (exempt),,
+iShares Essential Metals Producers USD Acc,iShares Essential Metals Producers UCITS ETF USD Acc,Essential metal equities,gbp,true,IE000ROSD5J6,XLON,METG,Non-UK-domiciled ETF (exempt),,
+iShares Euro Government Bond 1-3yr Acc,iShares Euro Government Bond 1-3yr UCITS ETF Acc,Euro government bonds,gbp,true,IE00B3VTMJ91,XLON,CE31,Non-UK-domiciled ETF (exempt),,
+EURO STOXX 50 Acc,iShares EURO STOXX 50 UCITS ETF (Accumulating),Biggest Euro companies,gbp,true,IE00B53L3W79,XLON,CS51,Non-UK-domiciled ETF (exempt),,
+iShares Europe Defence EUR Acc,iShares Europe Defence UCITS ETF EUR Acc,European defence stocks,gbp,true,IE000IAXNM41,XLON,DFEU,Non-UK-domiciled ETF (exempt),,
+iShares FTSE All World USD Acc,iShares FTSE All World UCITS ETF USD Acc,Global equities,gbp,true,IE00097WZHZ9,XLON,FTAW,Non-UK-domiciled ETF (exempt),,
+FTSE MIB Acc,iShares FTSE MIB UCITS ETF (Accumulating),Large Italian companies,gbp,true,IE00B53L4X51,XLON,CMB1,Non-UK-domiciled ETF (exempt),,
+Infl-Lnk Govt Bds Acc,iShares Gl Infl Lnk Govt Bd UCITS ETF USD (Accumulating),Inflation-linked bonds,gbp,true,IE00B3B8PX14,XLON,SGIL,Non-UK-domiciled ETF (exempt),,
+iShares Global Aerospace &amp; Defence USD Acc,iShares Global Aerospace &amp; Defence UCITS ETF USD Acc,Aerospace and defence,gbp,true,IE000U9ODG19,XLON,DFND,Non-UK-domiciled ETF (exempt),,
+iShares Global Clean Energy Transition Acc,iShares Global Clean Energy Transition UCITS ETF Acc,Global clean energy,gbp,true,IE000U58J0M1,XLON,INRA,Non-UK-domiciled ETF (exempt),,
+Gold Producers Acc,iShares Gold Producers UCITS ETF USD (Accumulating),Gold ETF,gbp,true,IE00B6R52036,XLON,SPGP,Non-UK-domiciled ETF (exempt),,
+iShares € Govt Bond 7-10yr EUR Acc,iShares € Govt Bond 7-10yr EUR Acc,Euro government bonds,gbp,true,IE00B3VTN290,XLON,CE01,Non-UK-domiciled ETF (exempt),,
+Healthcare Innovation,iShares Healthcare Innovation UCITS ETF USD (GBP) (Accumulating),Biotech ETF,gbp,true,IE00BYZK4776,XLON,DRDR,Non-UK-domiciled ETF (exempt),,
+€ Inflation Linked Acc,iShares € Inflation Linked Govt Bond UCITS ETF (Accumulating),Euro govt bonds,gbp,true,IE00B0M62X26,XLON,IBCI,Non-UK-domiciled ETF (exempt),,
+$ MSCI ACWI Acc,iShares MSCI ACWI UCITS ETF USD (Accumulating),Global companies ,gbp,true,IE00B6R52259,XLON,SSAC,Non-UK-domiciled ETF (exempt),,
+MSCI Australia Acc,iShares MSCI Australia UCITS ETF (Accumulating),Australian companies,gbp,true,IE00B5377D42,XLON,SAUS,Non-UK-domiciled ETF (exempt),,
+iShares MSCI Canada USD Acc,iShares MSCI Canada UCITS ETF USD Acc,Canadian large/mid cap,gbp,true,IE00B52SF786,XLON,CSCA,Non-UK-domiciled ETF (exempt),,
+MSCI China Acc,iShares MSCI China A UCITS ETF USD (Accumulating),Chinese companies,gbp,true,IE00BQT3WG13,XLON,IASH,Non-UK-domiciled ETF (exempt),,
+iShares MSCI China Tech USD Acc,iShares MSCI China Tech UCITS ETF USD Acc,Chinese tech,gbp,true,IE000NFR7C63,XLON,CTCE,Non-UK-domiciled ETF (exempt),,
+iShares MSCI EM Asia ETF USD Acc,iShares MSCI EM Asia UCITS ETF USD (Accumulating),Emerging Asia equities,gbp,true,IE00B5L8K969,XLON,CEA1,Non-UK-domiciled ETF (exempt),,
+MSCI EM ESG Acc,iShares MSCI EM ESG Enhanced UCITS ETF (Accumulating),Enhanced ESG stocks,gbp,true,IE00BHZPJ239,XLON,EDG2,Non-UK-domiciled ETF (exempt),,
+MSCI EM ex-China Acc,iShares MSCI EM ex-China UCITS ETF USD (Accumulating),EM stocks ex-China,gbp,true,IE00BMG6Z448,XLON,EXCS,Non-UK-domiciled ETF (exempt),,
+Emerging mrkts ESG Acc,iShares MSCI EM SRI UCITS ETF USD (Accumulating),ESG companies,gbp,true,IE00BYVJRP78,XLON,SUES,Non-UK-domiciled ETF (exempt),,
+iShares MSCI EM Swap USD Acc,iShares MSCI EM Swap UCITS ETF USD Acc,Emerging market equities,gbp,true,IE000S3N6R34,XLON,ESWP,Non-UK-domiciled ETF (exempt),,
+MSCI Emerging Mkts Acc,iShares MSCI EM UCITS ETF USD (Accumulating),Emerging markets,gbp,true,IE00B4L5YC18,XLON,SEMA,Non-UK-domiciled ETF (exempt),,
+MSCI EMU ESG  Acc,iShares MSCI EMU ESG Screened UCITS ETF (Accumulating),European ESG,gbp,true,IE00BFNM3B99,XLON,SAUM,Non-UK-domiciled ETF (exempt),,
+Consumer Staples Acc,iShares MSCI Europe Consumer Staples Sector UCITS ETF EUR (Accumulating),Large and mid-cap Eur,gbp,true,IE00BMW42074,XLON,ESIS,Non-UK-domiciled ETF (exempt),,
+MSCI Europe Energy Acc,iShares MSCI Europe Energy Sector UCITS ETF (Accumulating),European energy stocks,gbp,true,IE00BMW42637,XLON,ESIE,Non-UK-domiciled ETF (exempt),,
+MSCI Europe ESG Acc,iShares MSCI Europe ESG Screened UCITS ETF EUR (Accumulating),European companies,gbp,true,IE00BFNM3D14,XLON,SAEU,Non-UK-domiciled ETF (exempt),,
+Europe Financials Acc,iShares MSCI Europe Financials Sector UCITS ETF EUR (Accumulating),Large and mid-cap FS,gbp,true,IE00BMW42306,XLON,ESIF,Non-UK-domiciled ETF (exempt),,
+MSCI Europe Health Acc,iShares MSCI Europe Health Care Sector UCITS ETF EUR (Accumulating),Health Care companies,gbp,true,IE00BMW42181,XLON,ESIH,Non-UK-domiciled ETF (exempt),,
+Europe Industrials Acc,iShares MSCI Europe Industrials Sector UCITS ETF EUR (Accumulating),Industrials 20/30 Capped,gbp,true,IE00BMW42520,XLON,ESIN,Non-UK-domiciled ETF (exempt),,
+MSCI Europe IT Acc,iShares MSCI Europe Information Technology Sector UCITS ETF EUR (Accumulating),Large and mid-cap Eur,gbp,true,IE00BMW42413,XLON,ESIT,Non-UK-domiciled ETF (exempt),,
+MSCI Europe SRI Acc,iShares MSCI Europe SRI UCITS ETF EUR (Accumulating),European ESG ETF,gbp,true,IE00B52VJ196,XLON,IESG,Non-UK-domiciled ETF (exempt),,
+MSCI France Acc,iShares MSCI France UCITS ETF (Accumulating),Leading French stocks,gbp,true,IE00BP3QZJ36,XLON,ISFR,Non-UK-domiciled ETF (exempt),,
+iShares MSCI Global Semiconductors USD Acc,iShares MSCI Global Semiconductors UCITS ETF USD Acc,Semiconductors,gbp,true,IE000I8KRLL9,XLON,SEMI,Non-UK-domiciled ETF (exempt),,
+MSCI India Acc,iShares MSCI India UCITS ETF USD (GBP) (Accumulating),Indian companies,gbp,true,IE00BZCQB185,XLON,IIND,Non-UK-domiciled ETF (exempt),,
+iShares MSCI Japan Screened USD Acc,iShares MSCI Japan Screened UCITS ETF USD (Acc),Japanese ESG stocks,gbp,true,IE00BFNM3L97,XLON,SGJP,Non-UK-domiciled ETF (exempt),,
+Japan SRI Acc,iShares MSCI Japan SRI UCITS ETF USD (Accumulating),Japan ESG leaders,gbp,true,IE00BYX8XC17,XLON,SUJA,Non-UK-domiciled ETF (exempt),,
+iShares MSCI Japan USD Acc,iShares MSCI Japan UCITS ETF USD (Acc),Japanese stocks,gbp,true,IE00B53QDK08,XLON,CSJP,Non-UK-domiciled ETF (exempt),,
+iShares Mexico Acc,iShares MSCI Mexico Capped UCITS ETF USD (Acc),Mexican equities,gbp,true,IE00B5WHFQ43,XLON,CMX1,Non-UK-domiciled ETF (exempt),,
+Pacific Ex-Japan Acc,iShares MSCI Pacific Ex Japan UCITS ETF (Accumulating),Asian-Pacific companies,gbp,true,IE00B52MJY50,XLON,CPJ1,Non-UK-domiciled ETF (exempt),,
+MSCI Poland Acc,iShares MSCI Poland UCITS ETF USD (GBP) (Accumulating),Polish companies,gbp,true,IE00B4M7GH52,XLON,SPOL,Non-UK-domiciled ETF (exempt),,
+iShares MSCI South Africa ETF USD Acc,iShares MSCI South Africa UCITS ETF USD (Accumulating),South Africa equities,gbp,true,IE00B52XQP83,XLON,SRSA,Non-UK-domiciled ETF (exempt),,
+MSCI UK Small Cap Acc,iShares MSCI UK Small Cap UCITS ETF GBP (Accumulating),UK small cap,gbp,true,IE00B3VWLG82,XLON,CUKS,Non-UK-domiciled ETF (exempt),,
+MSCI UK Acc,iShares MSCI UK UCITS ETF GBP (Accumulating),Large UK companies,gbp,true,IE00B539F030,XLON,CSUK,Non-UK-domiciled ETF (exempt),,
+MSCI USA ESG Acc,iShares MSCI USA ESG Screened UCITS ETF (Accumulating),ESG companies,gbp,true,IE00BFNM3G45,XLON,GPSA,Non-UK-domiciled ETF (exempt),,
+MSCI USA Mid-Cap EWT Acc,iShares MSCI USA Mid-Cap Equal Weight UCITS USD (Accumulating),Small US companies,gbp,true,IE00BD1F4K20,XLON,IUSF,Non-UK-domiciled ETF (exempt),,
+MSCI USA Small Cap Acc,iShares MSCI USA Small Cap UCITS ETF USD (Accumulating),US small cap,gbp,true,IE00B3VWM098,XLON,CUS1,Non-UK-domiciled ETF (exempt),,
+USA SRI Acc,iShares MSCI USA SRI UCITS ETF USD (Accumulating),US ESG leaders,gbp,true,IE00BYVJRR92,XLON,SUUS,Non-UK-domiciled ETF (exempt),,
+World ESG Acc,iShares MSCI World ESG Enhanced UCITS ETF USD (Accumulating),Global ESG ETF,gbp,true,IE00BHZPJ569,XLON,EGMW,Non-UK-domiciled ETF (exempt),,
+MSCI World ex-USA USD Acc,iShares MSCI World ex-USA UCITS ETF USD (Accumulating),Developed markets stocks,gbp,true,IE000R4ZNTN3,XLON,XUSE,Non-UK-domiciled ETF (exempt),,
+iShares MSCI World Health Care Sector Advanced USD Acc,iShares MSCI World Health Care Sector Advanced UCITS ETF USD (Acc),World healthcare stocks,gbp,true,IE0009QS7W62,XLON,WHCA,Non-UK-domiciled ETF (exempt),,
+NASDAQ 100 Acc,iShares NASDAQ 100 UCITS ETF USD (Accumulating),Tech-focused companies,gbp,true,IE00B53SZB19,XLON,CNX1,Non-UK-domiciled ETF (exempt),,
+Nasdaq US Biotech Acc,iShares Nasdaq US Biotech ETF USD Acc GBP (Accumulating),Biotech ETF,gbp,true,IE00BYXG2H39,XLON,BTEK,Non-UK-domiciled ETF (exempt),,
+Nikkei 225 Acc,iShares Nikkei 225 UCITS ETF (Accumulating),Tokyo Stock Exchange,gbp,true,IE00B52MJD48,XLON,CNKY,Non-UK-domiciled ETF (exempt),,
+Oil &amp; Gas Explorers Acc,iShares Oil &amp; Gas Exploration &amp; Production UCITS ETF USD (Accumulating),Oil and gas,gbp,true,IE00B6R51Z18,XLON,SPOG,Non-UK-domiciled ETF (exempt),,
+iShares Quantum Computing USD Acc,iShares Quantum Computing UCITS ETF USD Acc,Quantum computing stocks,gbp,true,IE000C6ITGC8,XLON,QANT,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Staples Acc,iShares S&amp;P 500 Consumer Staples Sector UCITS ETF USD (Accumulating),Bread and butter stocks,gbp,true,IE00B40B8R38,XLON,ICSU,Non-UK-domiciled ETF (exempt),,
+S&amp;P Energy Sector Acc,iShares S&amp;P 500 Energy Sector UCITS ETF USD (Accumulating),Energy ETF,gbp,true,IE00B42NKQ00,XLON,IESU,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Eq Weight Acc,iShares S&amp;P 500 Equal Weight UCITS ETF USD (Accumulating),S&amp;P 500 Equal Weight,gbp,true,IE000MLMNYS0,XLON,EWSP,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Financials Acc,iShares S&amp;P 500 Financials Sector UCITS ETF (Accumulating),Financial companies,gbp,true,IE00B4JNQZ49,XLON,UIFS,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Health Care Acc,iShares S&amp;P 500 Health Care Sector UCITS ETF USD (GBP) (Accumulating),Healthcare ETF,gbp,true,IE00B43HR379,XLON,IHCU,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Industrials Acc,iShares S&amp;P 500 Industrials UCITS ETF (Accumulating),US industrials,gbp,true,IE00B4LN9N13,XLON,IISU,Non-UK-domiciled ETF (exempt),,
+US Tech Sector Acc,iShares S&amp;P 500 Information Technology Sector UCITS ETF USD (Accumulating),IT companies,gbp,true,IE00B3WJKG14,XLON,IITU,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Materials Acc,iShares S&amp;P 500 Materials Sector UCITS ETF USD (Accumulating),US Materials Cos.,gbp,true,IE00B4MKCJ84,XLON,IMSU,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Swap Acc,iShares S&amp;P 500 Swap UCITS ETF (Accumulating),Large US companies,gbp,true,IE00BMTX1Y45,XLON,I500,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Top 20 USD Acc,iShares S&amp;P 500 Top 20 UCITS ETF USD (Accumulating),S&amp;P 500 largest,gbp,true,IE000VA628D5,XLON,SP20,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Utilities Acc,iShares S&amp;P 500 Utilities Sector UCITS ETF USD (GBP) (Accumulating),Utilities,gbp,true,IE00B4KBBD01,XLON,IUSU,Non-UK-domiciled ETF (exempt),,
+iShares Space Technologies USD Acc,iShares Space Technologies UCITS ETF USD Acc,Space and drone stocks,gbp,true,IE000A9G9R73,XLON,STRR,Non-UK-domiciled ETF (exempt),,
+iShares STOXX Europe Equity Multifactor EUR Acc,iShares STOXX Europe Equity Multifactor UCITS ETF EUR (Acc),Developed Europe stocks,gbp,true,IE00BZ0PKV06,XLON,FSEU,Non-UK-domiciled ETF (exempt),,
+$ TIPS Acc,iShares $ TIPS UCITS ETF USD (Accumulating),Inflation-protected bonds,gbp,true,IE00B1FZSC47,XLON,ITPS,Non-UK-domiciled ETF (exempt),,
+US Gvt Bnd 1-3yr Acc,iShares $ Treasury Bond 1-3yr UCITS ETF (Accumulating),Short-term US govt debt,gbp,true,IE00B3VWN179,XLON,CU31,Non-UK-domiciled ETF (exempt),,
+US Enhanced Acc,iShares U.S. Equity Enhanced Active UCITS ETF (Accumulating),US large-cap stocks,gbp,true,IE0009VWHAE6,XLON,USEE,Non-UK-domiciled ETF (exempt),,
+UK Gilts 0-5yr Acc,iShares UK Gilts 0-5yr UCITS ETF GBP (Accumulating),Conventional gilts,gbp,true,IE000RCMNFR9,XLON,IGL5,Non-UK-domiciled ETF (exempt),,
+iShares Ultrashort Bond GBP Acc,iShares Ultrashort Bond UCITS ETF GBP Acc,Bonds,gbp,true,IE000V5JWFM0,XLON,ERAN,Non-UK-domiciled ETF (exempt),,
+iShares US Large Cap Deep Buffer USD Acc,iShares US Large Cap Deep Buffer UCITS ETF USD Acc,US large cap equities,gbp,true,IE000EOFR2K5,XLON,USDB,Non-UK-domiciled ETF (exempt),,
+iShares US Large Cap Max Buffer Sep USD Acc,iShares US Large Cap Max Buffer Sep USD Acc,US large cap shares,gbp,true,IE000ON9GR24,XLON,MAXS,Non-UK-domiciled ETF (exempt),,
+World Equity Active Acc,iShares World Equity Enhanced Active UCITS ETF USD Accumulating,Developed markets,gbp,true,IE000D8XC064,XLON,WOEE,Non-UK-domiciled ETF (exempt),,
+JPM BetaBuilders US Small Cap Equity USD Acc,JPM BetaBuilders US Small Cap Equity UCITS ETF USD Acc,US small cap stocks,gbp,true,IE000JNKVS10,XLON,BBCS,Non-UK-domiciled ETF (exempt),,
+JPM BetaBuilders US Treasury Bond 0-1yr USD Acc,JPM BetaBuilders US Treasury Bond 0-1yr UCITS USD ETF Acc,US Treasuries,gbp,true,IE00BJK3WF00,XLON,BBLL,Non-UK-domiciled ETF (exempt),,
+US Gov Bond 0-3 mo Acc,JPM BetaBuilders US Treasury Bond 0-3 Months UCITS ETF (Accumulating),Cash Investment,gbp,true,IE00BMD8KM66,XLON,BBM3,Non-UK-domiciled ETF (exempt),,
+Climate Change Acc,JPMorgan Climate Change Solutions UCITS ETF USD Accumulating,Climate change companies,gbp,true,IE000O8S1EX4,XLON,T3PM,Non-UK-domiciled ETF (exempt),,
+Ultra-Short Inc GBP Acc,JPMorgan GBP Ultra-Short Income UCITS ETF GBP Accumulating,Debt securities,gbp,true,IE00BG47J908,XLON,JGSA,Non-UK-domiciled ETF (exempt),,
+Global Multi-Factor Acc,JPMorgan Global Equity Multi-Factor UCITS ETF (Accumulating),Large and mid-cap equity,gbp,true,IE00BJRCLL96,XLON,JPLG,Non-UK-domiciled ETF (exempt),,
+Global Premium Income Acc,JPMorgan Global Equity Premium Income Active UCITS ETF USD Accumulating,Developed markets,gbp,true,IE000WX7BVB0,XLON,JEAG,Non-UK-domiciled ETF (exempt),,
+Global Enhanced ESG Acc,JPMorgan Global Research Enhanced Index Equity ESG UCITS ETF USD Accumulating,Developed markets,gbp,true,IE00BF4G6Y48,XLON,JGRE,Non-UK-domiciled ETF (exempt),,
+JPMorgan Japan Research Enhanced Index Equity Active USD Acc,JPMorgan Japan Research Enhanced Index Equity Active UCITS ETF USD Acc,Japanese equities,gbp,true,IE00BP2NF958,XLON,JRJE,Non-UK-domiciled ETF (exempt),,
+UK Equity Core GBP Acc,JPMorgan UK Equity Core UCITS ETF GBP Accumulating,UK companies,gbp,true,IE0009YQE5W1,XLON,JUKC,Non-UK-domiciled ETF (exempt),,
+US Enhanced Eq ESG Acc,JPMorgan US Research Enhanced Index Equity ESG UCITS ETF USD Accumulating,US companies,gbp,true,IE00BF4G7076,XLON,JURE,Non-UK-domiciled ETF (exempt),,
+Jupiter Origin Glo Smaller Cos USD Acc,Jupiter Origin Glo Smaller Cos UCITS ETF USD Acc,Global small cap stocks,gbp,true,IE000AN3AFZ1,XLON,JOGP,Non-UK-domiciled ETF (exempt),,
+China Internet ETF Acc,KraneShares CSI China Internet UCITS ETF (Accumulating),Chinese companies,gbp,true,IE00BMW13836,XLON,KWBP,Non-UK-domiciled ETF (exempt),,
+KraneShares Global Humanoid and Embodied Intelligence Acc,KraneShares Global Humanoid and Embodied Intelligence UCITS ETF (Acc),Embodied AI,gbp,true,IE000O6Z73N7,XLON,KOIB,Non-UK-domiciled ETF (exempt),,
+KRC Cat Bond USD Acc,KRC Cat Bond USD Acc,Catastrophe bonds,gbp,true,IE000UWJUW87,XLON,ILS,Non-UK-domiciled ETF (exempt),,
+L&amp;G All Commodities USD Acc,L&amp;G All Commodities USD Acc,Commodities,gbp,true,IE00BF0BCP69,XLON,BCOG,Non-UK-domiciled ETF (exempt),,
+APAC ex Japan Acc,L&amp;G Asia Pacific ex Japan Equity UCITS ETF (Accumulating),Dev countries stocks,gbp,true,IE00BFXR5W90,XLON,LGAG,Non-UK-domiciled ETF (exempt),,
+Clean Water Acc,L&amp;G Clean Water UCITS ETF (Accumulating),Global clean water,gbp,true,IE00BK5BC891,XLON,GLGG,Non-UK-domiciled ETF (exempt),,
+L&amp;G Cyber Security Innovation USD Acc,L&amp;G Cyber Security Innovation UCITS ETF USD Acc,Cyber security stocks,gbp,true,IE000ST40PX8,XLON,ASPY,Non-UK-domiciled ETF (exempt),,
+L&amp;G Europe Ex UK Equity EUR Acc,L&amp;G Europe Ex UK Equity UCITS ETF EUR Acc,European large &amp; mid-cap,gbp,true,IE00BFXR5V83,XLON,LGEG,Non-UK-domiciled ETF (exempt),,
+Global Equity Acc,L&amp;G Global Equity UCITS ETF (Accumulating),Global companies,gbp,true,IE00BFXR5S54,XLON,LGGG,Non-UK-domiciled ETF (exempt),,
+L&amp;G Global Quality Dividends USD Acc,L&amp;G Global Quality Dividends UCITS ETF USD Acc,Quality dividend stocks,gbp,true,IE000MRIQ479,XLON,GDAG,Non-UK-domiciled ETF (exempt),,
+Hydrogen Economy Acc,L&amp;G Hydrogen Economy UCITS ETF (Accumulating),Hydrogen,gbp,true,IE00BMYDM794,XLON,HTWG,Non-UK-domiciled ETF (exempt),,
+Japan Equity Acc,L&amp;G Japan Equity UCITS ETF (Accumulating),Japanese companies,gbp,true,IE00BFXR5T61,XLON,LGJG,Non-UK-domiciled ETF (exempt),,
+L&amp;G Longer Dated All Commodities USD Acc,L&amp;G Longer Dated All Commodities UCITS ETF USD Acc,Diverse commodities,gbp,true,IE00B4WPHX27,XLON,CMFP,Non-UK-domiciled ETF (exempt),,
+L&amp;G Market Neutral Commodities USD Acc,L&amp;G Market Neutral Commodities USD Acc,Non-precious commodities,gbp,true,IE000IIHLZL0,XLON,CMNG,Non-UK-domiciled ETF (exempt),,
+L&amp;G Metaverse USD Acc,L&amp;G Metaverse UCITS ETF USD Acc,Metaverse stocks,gbp,true,IE0004U3TX15,XLON,MTVG,Non-UK-domiciled ETF (exempt),,
+L&amp;G MSCI World Mid Cap USD Acc,L&amp;G MSCI World Mid Cap UCITS ETF USD Acc,Developed mid cap stocks,gbp,true,IE000DPO6LM8,XLON,MIDG,Non-UK-domiciled ETF (exempt),,
+Enhanced Commodity Acc,L&amp;G Multi-Strategy Enhanced Commodities UCITS ETF (Accumulating),Commodity futures,gbp,true,IE00BFXR6159,XLON,ENCG,Non-UK-domiciled ETF (exempt),,
+L&amp;G New Energy Commodities USD Acc,L&amp;G New Energy Commodities USD Acc,Energy transition,gbp,true,IE000BLN64M9,XLON,ETRA,Non-UK-domiciled ETF (exempt),,
+Robo Global Acc,L&amp;G ROBO Global¬Æ Robotics and Automation UCITS ETF (Accumulating),Robotics fund,gbp,true,IE00BMW3QX54,XLON,ROBG,Non-UK-domiciled ETF (exempt),,
+L&amp;G Russell 2000 US Small Cap Quality ETF Acc,L&amp;G Russell 2000 US Small Cap Quality UCITS ETF (Accumulating),US small-cap equities,gbp,true,IE00B3CNHJ55,XLON,RTWP,Non-UK-domiciled ETF (exempt),,
+L&amp;G S&amp;P 100 Equal Weight USD Acc,L&amp;G S&amp;P 100 Equal Weight UCITS ETF USD Acc,Large US companies,gbp,true,IE000YELA4E3,XLON,SPEG,Non-UK-domiciled ETF (exempt),,
+L&amp;G S&amp;P 100 USD Acc,L&amp;G S&amp;P 100 UCITS ETF USD Acc,US large cap equities,gbp,true,IE000MU0FDZ8,XLON,SP1G,Non-UK-domiciled ETF (exempt),,
+L&amp;G UK Equity GBP Acc,L&amp;G UK Equity UCITS ETF GBP Acc,UK large &amp; mid-cap,gbp,true,IE00BFXR5R48,XLON,LGUK,Non-UK-domiciled ETF (exempt),,
+L&amp;G US Equity USD Acc,L&amp;G US Equity UCITS ETF USD Acc,US large &amp; mid-cap,gbp,true,IE00BFXR5Q31,XLON,LGUG,Non-UK-domiciled ETF (exempt),,
+Gold Mining Acc,Legal &amp; General Gold Mining UCITS ETF USD (Accumulating),Gold ETF,gbp,true,IE00B3CNHG25,XLON,AUCP,Non-UK-domiciled ETF (exempt),,
+Making Europe Great Again Acc,Making Europe Great Again Acc,European growth stocks,gbp,true,IE0007WMHDE3,XLON,GR8,Non-UK-domiciled ETF (exempt),,
+Market Access NYSE Arca Gold BUGS Index Acc,Market Access NYSE Arca Gold BUGS Index UCITS ETF Acc,Gold mining stocks,gbp,true,LU0259322260,XLON,GOLB,Non-UK-domiciled ETF (exempt),,
+Market Access Rogers International Commodity Index,Market Access Rogers International Commodity Index,Global commodities,gbp,true,LU0249326488,XLON,RICI,Non-UK-domiciled ETF (exempt),,
+Nuclear Renaissance USD Acc,Nuclear Renaissance USD Acc,Nuclear energy stocks,gbp,true,IE0006WPPA00,XLON,NUKP,Non-UK-domiciled ETF (exempt),,
+Performance Trust Total Return Bond Acc,Performance Trust Total Return Bond Acc,Fixed income securities,gbp,true,IE000X5OD4M3,XLON,PTAM,Non-UK-domiciled ETF (exempt),,
+Pictet AI Enhanced World Equity USD Acc,Pictet AI Enhanced World Equity UCITS ETF USD Acc,Developed market stocks,gbp,true,IE000JBZXFH0,XLON,PQWP,Non-UK-domiciled ETF (exempt),,
+Regan Total Return Income USD Acc,Regan Total Return Income USD Acc,North American bonds,gbp,true,IE000TD32PU3,XLON,RMBP,Non-UK-domiciled ETF (exempt),,
+Saba Capital Investment Trusts Acc,Saba Capital Investment Trusts UCITS ETF Acc,Investment trust shares,gbp,true,IE0008RSSHT4,XLON,UKIT,Non-UK-domiciled ETF (exempt),,
+Saturna Al-Kawthar Global Focused Equity UCITS ETF Acc,Saturna Al-Kawthar Global Focused Equity UCITS ETF (Accumulating),Shariah equities,gbp,true,IE00BMYMHS24,XLON,AMAP,Non-UK-domiciled ETF (exempt),,
+UK All Share Acc,SPDR FTSE UK ALL-SHARE UCITS ETF (Accumulating),All companies on the LSE,gbp,true,IE00B7452L46,XLON,FTAL,Non-UK-domiciled ETF (exempt),,
+MSCI ACWI Acc,SPDR MSCI ACWI UCITS ETF (Accumulating),Global stocks,gbp,true,IE00B44Z5B48,XLON,ACWI,Non-UK-domiciled ETF (exempt),,
+SPDR MSCI Europe Financials EUR Acc,SPDR MSCI Europe Financials UCITS ETF EUR (Acc),European finance stocks,gbp,true,IE00BKWQ0G16,XLON,FNCE,Non-UK-domiciled ETF (exempt),,
+SPDR MSCI World Financials ETF USD Acc,SPDR MSCI World Financials UCITS ETF USD (Accumulating),Global financial firms,gbp,true,IE00BYTRR970,XLON,FNCW,Non-UK-domiciled ETF (exempt),,
+MSCI World Acc,SPDR MSCI World UCITS ETF (Accumulating),Global stocks,gbp,true,IE00BFY0GT14,XLON,SWLD,Non-UK-domiciled ETF (exempt),,
+World Value Acc,SPDR MSCI World Value UCITS ETF (Accumulating),UCITS ETF,gbp,true,IE00BJXRT813,XLON,VALW,Non-UK-domiciled ETF (exempt),,
+Russell 2000 US  Acc,SPDR Russell 2000 US Small-Cap UCITS ETF (Accumulating),Smaller US companies,gbp,true,IE00BJ38QD84,XLON,R2SC,Non-UK-domiciled ETF (exempt),,
+SPDR S&amp;P ETF Acc,SPDR S&amp;P 400 US Mid Cap UCITS ETF (Accumulating),UCITS ETF,gbp,true,IE00B4YBJ215,XLON,SPX4,Non-UK-domiciled ETF (exempt),,
+Copper Miners Acc,Sprott Copper Miners ESG Screened UCITS ETF (Accumulating),ESG copper,gbp,true,IE000IQQEL77,XLON,COPP,Non-UK-domiciled ETF (exempt),,
+Uranium Miners Acc,Sprott Junior Uranium Miners UCITS ETF (Accumulating),Small uranium producers,gbp,true,IE00075IVKF9,XLON,URJP,Non-UK-domiciled ETF (exempt),,
+State Street Blackstone Euro AAA CLO Acc,State Street Blackstone Euro AAA CLO UCITS ETF Acc,Euro AAA CLO bonds,gbp,true,IE000VU9AUN9,XLON,ECLO,Non-UK-domiciled ETF (exempt),,
+State Street SPDR MSCI World Health Care USD Acc,State Street SPDR MSCI World Health Care UCITS ETF USD Acc,Global healthcare stocks,gbp,true,IE00BYTRRB94,XLON,HEAW,Non-UK-domiciled ETF (exempt),,
+UBS BBG Japan Gov 1-3 JPY Acc,UBS BBG Japan Gov 1-3 UCITS ETF JPY acc,Japan treasury bonds,gbp,true,LU2098179695,XLON,JT13,Non-UK-domiciled ETF (exempt),,
+UBS Bloomberg Commodity CMCI SF USD Acc,UBS Bloomberg Commodity CMCI SF USD Acc,Broad commodities,gbp,true,IE00BYYLVH00,XLON,UD07,Non-UK-domiciled ETF (exempt),,
+UBS CMCI Composite SF USD Acc,UBS CMCI Composite SF UCITS ETF USD Acc,Diversified commodities,gbp,true,IE00B53H0131,XLON,UC15,Non-UK-domiciled ETF (exempt),,
+UBS CMCI Ex-Agriculture SF USD Acc,UBS CMCI Ex-Agriculture SF USD Acc,Energy and metals,gbp,true,IE00BZ2GV965,XLON,CXAP,Non-UK-domiciled ETF (exempt),,
+UBS CMCI Future Commodity SF USD Acc,UBS CMCI Future Commodity SF UCITS ETF USD Acc,Commodities,gbp,true,IE000WJCYGB4,XLON,CDTR,Non-UK-domiciled ETF (exempt),,
+Core MSCI World USD Acc,UBS Core MSCI World UCITS ETF USD (Accumulating),23 developed countries,gbp,true,IE00BD4TXV59,XLON,WRDA,Non-UK-domiciled ETF (exempt),,
+UBS LU MSCI Japan Socially Responsible JPY A-Acc,UBS ETF (LU) MSCI Japan Socially Responsible UCITS ETF (JPY) A-Acc,Japanese ESG stocks,gbp,true,LU1230563022,XLON,JPSO,Non-UK-domiciled ETF (exempt),,
+UBS GBP Overnight Rate SF GBP Acc,UBS GBP Overnight Rate SF UCITS ETF GBP Acc,UK money market,gbp,true,IE000WNEYKM1,XLON,GBPO,Non-UK-domiciled ETF (exempt),,
+UBS MSCI AC Asia ex Japan SF USD Acc,UBS MSCI AC Asia ex Japan SF UCITS USD acc ETF,Asia ex Japan stocks,gbp,true,IE00B7WK2W23,XLON,UC48,Non-UK-domiciled ETF (exempt),,
+UBS MSCI Canada hGBP Acc,UBS MSCI Canada UCITS ETF hGBP Acc,Canadian equities,gbp,true,LU1130156323,XLON,UC87,Non-UK-domiciled ETF (exempt),,
+MSCI EMU ETF Acc,UBS MSCI EMU Socially Responsible UCITS ETF (Accumulating),ESG-screened companies,gbp,true,LU1280300853,XLON,EUSR,Non-UK-domiciled ETF (exempt),,
+UBS MSCI United Kingdom GBP Acc,UBS MSCI United Kingdom UCITS ETF GBP Acc,UK equities,gbp,true,LU0950670850,XLON,UC64,Non-UK-domiciled ETF (exempt),,
+MSCI USA ETF Acc,UBS MSCI USA Socially Responsible UCITS ETF (GBP) (Accumulating),ESG-screened companies,gbp,true,IE00BJXT3H40,XLON,SRUG,Non-UK-domiciled ETF (exempt),,
+UBS Nasdaq-100 UCITS ETF USD Acc,UBS Nasdaq-100 UCITS ETF USD (Accumulating),Nasdaq 100,gbp,true,IE000SB4G4I4,XLON,QQQA,Non-UK-domiciled ETF (exempt),,
+UBS S&amp;P 500 Equal Weight SF USD Acc,UBS S&amp;P 500 Equal Weight SF UCITS ETF USD Acc,Large US stocks,gbp,true,IE0008GBXCA4,XLON,S5EQ,Non-UK-domiciled ETF (exempt),,
+UBS Solactive China Technology USD Acc,UBS Solactive China Technology UCITS USD ETF Acc,Chinese tech companies,gbp,true,LU2265794276,XLON,CHTE,Non-UK-domiciled ETF (exempt),,
+Ukraine Reconstruction Acc,Ukraine Reconstruction UCITS ETF Acc,Ukraine reconstruction,gbp,true,IE000R8PO127,XLON,KYIV,Non-UK-domiciled ETF (exempt),,
+VanEck Circular Economy A USD Acc,VanEck Circular Economy UCITS ETF A USD Acc,Circular economy stocks,gbp,true,IE0001J5A2T9,XLON,REUG,Non-UK-domiciled ETF (exempt),,
+Crypto &amp; Blockchain Acc,VanEck Crypto and Blockchain Innovators UCITS (Accumulating),Global digital assets,gbp,true,IE00BMDKNW35,XLON,DAGB,Non-UK-domiciled ETF (exempt),,
+VanEck Genomics and Healthcare Innovators A USD Acc,VanEck Genomics and Healthcare Innovators UCITS ETF A USD Acc,Future healthcare stocks,gbp,true,IE000B9PQW54,XLON,CURG,Non-UK-domiciled ETF (exempt),,
+Gold Miners Acc,VanEck Gold Miners UCITS (Accumulating),Gold and silver,gbp,true,IE00BQQP9F84,XLON,GDGB,Non-UK-domiciled ETF (exempt),,
+Junior Gold Miners Acc,VanEck Junior Gold Miners UCITS (Accumulating),Gold and silver,gbp,true,IE00BQQP9G91,XLON,GJGB,Non-UK-domiciled ETF (exempt),,
+VanEck Medical Robotics and Bionic Engineering Acc,VanEck Medical Robotics and Bionic Engineering UCITS ETF Acc,Bionic healthcare stocks,gbp,true,IE0005TF96I9,XLON,CYBG,Non-UK-domiciled ETF (exempt),,
+VanEck Morningstar Global Wide Moat Acc,VanEck Morningstar Global Wide Moat UCITS ETF (Accumulating),Global companies,gbp,true,IE00BL0BMZ89,XLON,GOGB,Non-UK-domiciled ETF (exempt),,
+VanEck Morningstar US ESG Wide Moat Acc,VanEck Morningstar US ESG Wide Moat UCITS ETF Acc,US ESG wide moat stocks,gbp,true,IE00BQQP9H09,XLON,MOGB,Non-UK-domiciled ETF (exempt),,
+VanEck Oil Services Acc,VanEck Oil Services UCITS ETF Acc,Oil services companies,gbp,true,IE000NXF88S1,XLON,OIGB,Non-UK-domiciled ETF (exempt),,
+Quantum Computing Acc,VanEck Quantum Computing UCITS ETF (Accumulating),Quantum computing companies,gbp,true,IE0007Y8Y157,XLON,QNTG,Non-UK-domiciled ETF (exempt),,
+VanEck S&amp;P Global Mining Acc,VanEck S&amp;P Global Mining UCITS ETF Acc,Global mining,gbp,true,IE00BDFBTQ78,XLON,GIGB,Non-UK-domiciled ETF (exempt),,
+VanEck Semiconductor Acc,VanEck Semiconductor UCITS ETF (Accumulating),Semiconductors,gbp,true,IE00BMC38736,XLON,SMGB,Non-UK-domiciled ETF (exempt),,
+VanEck Sustainable Future of Food Acc,VanEck Sustainable Future of Food UCITS ETF Acc,Sustainable food,gbp,true,IE0005B8WVT6,XLON,VEGB,Non-UK-domiciled ETF (exempt),,
+Nuclear tech Acc,VanEck Uranium and Nuclear Technologies UCITS ETF (Accumulating),Uranium &amp; nuclear energy,gbp,true,IE000M7V94E1,XLON,NUCG,Non-UK-domiciled ETF (exempt),,
+Gaming and E-Sports Acc,VanEck Video Gaming and eSports UCITS ETF USD (Accumulating),Gaming ETF,gbp,true,IE00BYWQWR46,XLON,ESGB,Non-UK-domiciled ETF (exempt),,
+Vanguard ESG Dev Europe All Cap EUR Acc,Vanguard ESG Dev Europe All Cap UCITS ETF EUR Acc,Developed Europe stocks,gbp,true,IE000QUOSE01,XLON,V3EA,Non-UK-domiciled ETF (exempt),,
+Vanguard ESG Developed Asia Pacific All Cap ETF USD Acc,Vanguard ESG Developed Asia Pacific All Cap UCITS ETF USD (Accumulating),Asia Pacific equities,gbp,true,IE000GOJO2A3,XLON,V3PB,Non-UK-domiciled ETF (exempt),,
+Vanguard ESG Emerging Markets All Cap Acc,Vanguard ESG Emerging Markets All Cap UCITS ETF Acc,Emerging market stocks,gbp,true,IE000KPJJWM6,XLON,V3MB,Non-UK-domiciled ETF (exempt),,
+ESG Global Acc,Vanguard ESG Global All Cap UCITS ETF (Accumulating),ESG Global All Cap,gbp,true,IE00BNG8L278,XLON,V3AB,Non-UK-domiciled ETF (exempt),,
+Vanguard ESG N America All Cap USD Acc,Vanguard ESG N America All Cap UCITS ETF USD Acc,US &amp; Canada equities,gbp,true,IE000O58J820,XLON,V3NB,Non-UK-domiciled ETF (exempt),,
+Vanguard EUR Eurozone Gvt Bd EUR Acc,Vanguard EUR Eurozone Gvt Bd UCITS ETF EUR Acc,Euro treasury bonds,gbp,true,IE00BH04GL39,XLON,VETA,Non-UK-domiciled ETF (exempt),,
+FTSE 100 Acc,Vanguard FTSE 100 UCITS ETF GBP (Accumulating),UK large cap stocks,gbp,true,IE00BFMXYP42,XLON,VUKG,Non-UK-domiciled ETF (exempt),,
+FTSE 250 Acc,Vanguard FTSE 250 UCITS ETF GBP (Accumulating),Mid-size UK companies,gbp,true,IE00BFMXVQ44,XLON,VMIG,Non-UK-domiciled ETF (exempt),,
+Vanguard FTSE All-World Ex-US USD Acc,Vanguard FTSE All-World Ex-U.S. UCITS ETF USD Acc,Global stocks,gbp,true,IE0009A5ADV9,XLON,VXUS,Non-UK-domiciled ETF (exempt),,
+All-World High Div Acc,Vanguard FTSE All-World High Dividend Yield UCITS ETF (Accumulating),Global high dividends,gbp,true,IE00BK5BR626,XLON,VHYG,Non-UK-domiciled ETF (exempt),,
+Vanguard FTSE All-World Acc,Vanguard FTSE All-World UCITS ETF USD (Accumulating),Global stock market,gbp,true,IE00BK5BQT80,XLON,VWRP,Non-UK-domiciled ETF (exempt),,
+FTSE Developed Acc,Vanguard FTSE Developed Asia Pacific ex Japan UCITS ETF (Accumulating),Asia Pacific stocks,gbp,true,IE00BK5BQZ41,XLON,VDPG,Non-UK-domiciled ETF (exempt),,
+FTSE Europe ex UK Acc,Vanguard FTSE Developed Europe ex UK UCITS ETF (Accumulating),European stocks,gbp,true,IE00BK5BQY34,XLON,VERG,Non-UK-domiciled ETF (exempt),,
+FTSE Dev Europe Acc,Vanguard FTSE Developed Europe UCITS ETF EUR (Accumulating),Dev countries stocks,gbp,true,IE00BK5BQX27,XLON,VEUA,Non-UK-domiciled ETF (exempt),,
+Vanguard FTSE Global All-Cap USD Acc,Vanguard FTSE Global All-Cap UCITS ETF USD Acc,Global stocks,gbp,true,IE000VAHT5T0,XLON,VALL,Non-UK-domiciled ETF (exempt),,
+Vanguard FTSE Global Small-Cap USD Acc,Vanguard FTSE Global Small-Cap UCITS ETF USD Acc,Global small-cap stocks,gbp,true,IE0007TPRF31,XLON,VSML,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Acc,Vanguard S&amp;P 500 UCITS ETF USD (Accumulating),500 large US stocks,gbp,true,IE00BFMXXD54,XLON,VUAG,Non-UK-domiciled ETF (exempt),,
+$ EM Govt Debt Acc,Vanguard USD Emerging Markets Government Bond UCITS ETF (Accumulating),USD emerging market debt,gbp,true,IE00BGYWCB81,XLON,VEMA,Non-UK-domiciled ETF (exempt),,
+USD Treasury Bond Acc,Vanguard USD Treasury Bond UCITS ETF (Accumulating),US govt debt,gbp,true,IE00BGYWFS63,XLON,VUTA,Non-UK-domiciled ETF (exempt),,
+Artificial Intelligence,WisdomTree Artificial Intelligence UCITS ETF USD (Accumulating),AI ETF,gbp,true,IE00BDVPNG13,XLON,INTL,Non-UK-domiciled ETF (exempt),,
+WisdomTree Asia Defence USD Acc,WisdomTree Asia Defence UCITS ETF USD Acc,Asia ex-China defence,gbp,true,IE000017NMH7,XLON,WDAP,Non-UK-domiciled ETF (exempt),,
+Battery Solutions Acc,WisdomTree Battery Solutions UCITS ETF - USD (Accumulating),Batteries,gbp,true,IE00BKLF1R75,XLON,CHRG,Non-UK-domiciled ETF (exempt),,
+WisdomTree BioRevolution USD Acc,WisdomTree BioRevolution UCITS ETF USD Acc,Global biotech stocks,gbp,true,IE000O8KMPM1,XLON,WBIO,Non-UK-domiciled ETF (exempt),,
+Blockchain USD Acc,WisdomTree Blockchain UCITS ETF USD Accumulating,WisdomTree Blockchain,gbp,true,IE000940RNE6,XLON,BKCN,Non-UK-domiciled ETF (exempt),,
+WisdomTree Broad Commodities USD Acc,WisdomTree Broad Commodities UCITS ETF USD Acc,Commodity futures,gbp,true,IE00BKY4W127,XLON,COMX,Non-UK-domiciled ETF (exempt),,
+Cloud Computing Acc,WisdomTree Cloud Computing UCITS ETF - USD (Accumulating),Cloud computing ETF,gbp,true,IE00BJGWQN72,XLON,KLWD,Non-UK-domiciled ETF (exempt),,
+Cybersecurity  Acc,WisdomTree Cybersecurity UCITS ETF USD (Accumulating),Cybersecurity,gbp,true,IE00BLPK3577,XLON,CYSE,Non-UK-domiciled ETF (exempt),,
+WisdomTree Emerging Markets ex-State-Owned Enterprises Acc,WisdomTree Emerging Markets ex-State-Owned Enterprises UCITS ETF Acc,Non-state EM ESG stocks,gbp,true,IE00BM9TSP27,XLON,XSOP,Non-UK-domiciled ETF (exempt),,
+WisdomTree EM High Dividend Acc,WisdomTree Emerging Markets High Dividend Equity Income UCITS ETF (Accumulating),Emerging market income,gbp,true,IE00BDF12W49,XLON,DEMS,Non-UK-domiciled ETF (exempt),,
+WisdomTree Enhanced Commodity USD Acc,WisdomTree Enhanced Commodity USD Acc,Commodity futures,gbp,true,IE00BYMLZY74,XLON,WCOB,Non-UK-domiciled ETF (exempt),,
+WisdomTree Europe Infrastructure Acc,WisdomTree Europe Infrastructure UCITS ETF (Accumualting),European infrastructure,gbp,true,IE000AFVONT7,XLON,WINF,Non-UK-domiciled ETF (exempt),,
+WisdomTree Europe Value EUR Acc,WisdomTree Europe Value UCITS ETF EUR Acc,European value equities,gbp,true,IE0005HNE843,XLON,VLUE,Non-UK-domiciled ETF (exempt),,
+WisdomTree Eurozone Efficient Core EUR Acc,WisdomTree Eurozone Efficient Core UCITS ETF EUR Acc,Eurozone multi-asset,gbp,true,IE000OV4XWA3,XLON,WEEC,Non-UK-domiciled ETF (exempt),,
+WisdomTree Global Defence USD Acc,WisdomTree Global Defence UCITS ETF USD Acc,Global defence companies,gbp,true,IE000KLC2EN9,XLON,WDFG,Non-UK-domiciled ETF (exempt),,
+WisdomTree Global Ex-USA Quality Dividend Growth EUR Acc,WisdomTree Global Ex-USA Quality Dividend Growth UCITS ETF EUR Acc,Ex-US quality div growth,gbp,true,IE000X7DRW38,XLON,USAX,Non-UK-domiciled ETF (exempt),,
+Global Div Growth Acc,WisdomTree Global Quality Dividend Growth UCITS ETF USD (Accumulating),Global quality dividends,gbp,true,IE00BZ56SW52,XLON,GGRG,Non-UK-domiciled ETF (exempt),,
+WisdomTree Global Sustainable Equity USD Acc,WisdomTree Global Sustainable Equity UCITS ETF USD Acc,Global green equities,gbp,true,IE000XNILW20,XLON,WSEQ,Non-UK-domiciled ETF (exempt),,
+WisdomTree Global Value USD Acc,WisdomTree Global Value UCITS ETF USD Acc,Global value equities,gbp,true,IE000D1017N2,XLON,VLUG,Non-UK-domiciled ETF (exempt),,
+WisdomTree India Earnings Acc,WisdomTree India Earnings UCITS ETF (Accumualting),Indian companies,gbp,true,IE000VCYXLY9,XLON,EPIP,Non-UK-domiciled ETF (exempt),,
+WisdomTree Japan Equity USD Acc,WisdomTree Japan Equity UCITS ETF USD Acc,Japanese dividend stocks,gbp,true,IE00BYQCZN58,XLON,DXJG,Non-UK-domiciled ETF (exempt),,
+Megatrends USD Acc,WisdomTree Megatrends UCITS ETF USD Accumulating,Global megatrends,gbp,true,IE0000902GT6,XLON,WMGG,Non-UK-domiciled ETF (exempt),,
+WisdomTree New Economy Real Est USD Acc,WisdomTree New Economy Real Est UCITS ETF USD Acc,Real estate companies,gbp,true,IE000MO2MB07,XLON,WTNR,Non-UK-domiciled ETF (exempt),,
+WisdomTree Quantum Computing USD Acc,WisdomTree Quantum Computing UCITS USD Acc ETF,Quantum computing,gbp,true,IE000W8WMSL2,XLON,QWTM,Non-UK-domiciled ETF (exempt),,
+WisdomTree Space Economy USD Acc,WisdomTree Space Economy UCITS ETF USD Acc,Space economy stocks,gbp,true,IE000VDH1PG3,XLON,WSPG,Non-UK-domiciled ETF (exempt),,
+WisdomTree Strategic Metals and Rare Earths Miners USD Acc,WisdomTree Strategic Metals and Rare Earths Miners UCITS USD Acc ETF,Energy transition metals,gbp,true,IE000KHX9DX6,XLON,WREE,Non-UK-domiciled ETF (exempt),,
+WisdomTree Strategic Metals USD Acc,WisdomTree Strategic Metals UCITS ETF USD Acc,Energy transition metals,gbp,true,IE0007UE04X9,XLON,NRUC,Non-UK-domiciled ETF (exempt),,
+WisdomTree True Emerging Markets USD Acc,WisdomTree True Emerging Markets UCITS ETF USD Acc,Emerging markets,gbp,true,IE000Q1M7HB8,XLON,WEMP,Non-UK-domiciled ETF (exempt),,
+WisdomTree Uranium and Nuclear Energy USD Acc,WisdomTree Uranium and Nuclear Energy UCITS ETF USD Acc,Uranium &amp; nuclear energy,gbp,true,IE0003BJ2JS4,XLON,NCLP,Non-UK-domiciled ETF (exempt),,
+US Dividend Acc,WisdomTree US Quality Dividend Growth UCITS ETF USD (Accumulating),Dividend-paying US stock,gbp,true,IE00BZ56RG20,XLON,DGRG,Non-UK-domiciled ETF (exempt),,
+WisdomTree US Value USD Acc,WisdomTree US Value UCITS ETF USD Acc,US value equities,gbp,true,IE000F9AQNW6,XLON,VLUA,Non-UK-domiciled ETF (exempt),,
+Xtrackers Artificial Intelligence &amp; Big Data 1C,Xtrackers Artificial Intelligence &amp; Big Data UCITS 1C ETF,AI and big data,gbp,true,IE00BGV5VN51,XLON,XAIX,Non-UK-domiciled ETF (exempt),,
+Xtrackers Commodity ex-Agriculture Swap GBP Acc,Xtrackers Commodity ex-Agriculture Swap GBP Acc,Commodity futures,gbp,true,LU0460391906,XLON,XDBG,Non-UK-domiciled ETF (exempt),,
+DAX,Xtrackers DAX UCITS ETF 1C (GBP),Large German stocks,gbp,true,LU0274211480,XLON,XDAX,Non-UK-domiciled ETF (exempt),,
+Xtrackers FTSE All-World 1C,Xtrackers FTSE All-World UCITS ETF 1C,Global equities,gbp,true,IE000L6ZMMC4,XLON,ALLG,Non-UK-domiciled ETF (exempt),,
+Xtrackers FTSE Developed Europe Real Estate 1C,Xtrackers FTSE Developed Europe Real Estate UCITS 1C ETF,European real estate,gbp,true,LU0489337690,XLON,XDER,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI AC Asia ex Japan ESG Swap 1C,Xtrackers MSCI AC Asia ex Japan ESG Swap UCITS 1C ETF,Asian sustainable stocks,gbp,true,LU0322252171,XLON,XAXJ,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Brazil ETF Acc,Xtrackers MSCI Brazil UCITS ETF (Accumulating),Brazilian equities,gbp,true,LU0292109344,XLON,XMBR,Non-UK-domiciled ETF (exempt),,
+MSCI China,Xtrackers MSCI China UCITS ETF 1C (GBP),Chinese companies,gbp,true,LU0514695690,XLON,XCX6,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI EM Latin America ESG Swap ETF Acc,Xtrackers MSCI EM Latin America ESG Swap UCITS ETF (Accumulating),Latin America equities,gbp,true,LU0292108619,XLON,XMLA,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI EMU Climate Transition 1C,Xtrackers MSCI EMU Climate Transition UCITS ETF 1C,Eurozone stocks,gbp,true,IE000W6L2AI3,XLON,XCEU,Non-UK-domiciled ETF (exempt),,
+MSCI EMU ETF Acc,Xtrackers MSCI EMU UCITS ETF (Accumulating),European equities,gbp,true,LU1127516455,XLON,XD5S,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Europe Financials Screened 1C,Xtrackers MSCI Europe Financials Screened UCITS ETF 1C,European finance stocks,gbp,true,LU0292103651,XLON,XS7R,Non-UK-domiciled ETF (exempt),,
+MSCI Eur. Small Cap,Xtrackers MSCI Europe Small Cap UCITS ETF 1C (GBP),European small cap firms,gbp,true,LU0322253906,XLON,XXSC,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Genomic Healthcare Innovation 1C,Xtrackers MSCI Genomic Healthcare Innovation UCITS ETF 1C,Genomic health stocks,gbp,true,IE000KD0BZ68,XLON,XGES,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Global SDG 3 Good Health 1C,Xtrackers MSCI Global SDG 3 Good Health UCITS ETF 1C,Global health stocks,gbp,true,IE00036F4K40,XLON,SDG3,Non-UK-domiciled ETF (exempt),,
+MSCI India Swap 1C Acc,Xtrackers MSCI India Swap UCITS ETF 1C,Leading Indian stocks,gbp,true,LU0514695187,XLON,XCX5,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Indonesia Swap 1C,Xtrackers MSCI Indonesia Swap UCITS 1C ETF,Indonesian stocks,gbp,true,LU0476289623,XLON,XMID,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Japan ESG 1C,Xtrackers MSCI Japan ESG UCITS ETF 1C,Japanese stocks,gbp,true,IE00BG36TC12,XLON,XESJ,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Japan 1C,Xtrackers MSCI Japan UCITS 1C ETF,Japanese stocks,gbp,true,LU0274209740,XLON,XMJP,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Korea ETF Acc,Xtrackers MSCI Korea UCITS ETF (Accumulating),Korean equities,gbp,true,LU0292100046,XLON,XKS2,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Malaysia ETF Acc,Xtrackers MSCI Malaysia UCITS ETF (Accumulating),Malaysian equities,gbp,true,LU0514694370,XLON,XCX3,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Mexico ETF Acc,Xtrackers MSCI Mexico UCITS ETF (Accumulating),Mexican equities,gbp,true,LU0476289466,XLON,XMEX,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Pacific ex Japan Screened 1C Acc,Xtrackers MSCI Pacific ex Japan Screened UCITS ETF 1C Acc,Pacific region stocks,gbp,true,LU0322252338,XLON,XPXJ,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Philippines ETF Acc,Xtrackers MSCI Philippines UCITS ETF (Accumulating),Philippines equities,gbp,true,LU0592215403,XLON,XPHG,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Taiwan 1C,Xtrackers MSCI Taiwan UCITS 1C ETF,Taiwanese stocks,gbp,true,LU0292109187,XLON,XMTW,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI Thailand 1C,Xtrackers MSCI Thailand UCITS 1C ETF,Thai stocks,gbp,true,LU0514694701,XLON,XCX4,Non-UK-domiciled ETF (exempt),,
+MSCI USA Swap ETF Acc,Xtrackers MSCI USA Swap UCITS ETF (Accumulating),US stocks,gbp,true,LU0274210672,XLON,XMUS,Non-UK-domiciled ETF (exempt),,
+MSCI USA,Xtrackers MSCI USA UCITS ETF 1C,Large US companies,gbp,true,IE00BJ0KDR00,XLON,XDUS,Non-UK-domiciled ETF (exempt),,
+MSCI World ex USA 1C Acc,Xtrackers MSCI World ex USA UCITS ETF 1C,Mid-cap ex USA,gbp,true,IE0006WW1TQ4,XLON,XMWX,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Financials 1C Acc,Xtrackers MSCI World Financials UCITS 1C ETF Acc,Global financial stocks,gbp,true,IE00BM67HL84,XLON,XWFS,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Health Care 1C,Xtrackers MSCI World Health Care UCITS ETF 1C,Global healthcare stocks,gbp,true,IE00BM67HK77,XLON,XWHS,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Industrials 1C,Xtrackers MSCI World Industrials UCITS ETF 1C,Global industrial stocks,gbp,true,IE00BM67HV82,XLON,XWIS,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Information Technology 1C Acc,Xtrackers MSCI World Information Technology UCITS ETF 1C Acc,Global tech equities,gbp,true,IE00BM67HT60,XLON,XXTW,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Materials 1C,Xtrackers MSCI World Materials UCITS ETF 1C,Global equities,gbp,true,IE00BM67HS53,XLON,XSMW,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Minimum Volatility 1C Acc,Xtrackers MSCI World Minimum Volatility UCITS 1C ETF Acc,Low-risk global stocks,gbp,true,IE00BL25JN58,XLON,XDEB,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Momentum ESG Acc,Xtrackers MSCI World Momentum ESG UCITS ETF Acc,Global momentum stocks,gbp,true,IE000TL3PL69,XLON,XWMS,Non-UK-domiciled ETF (exempt),,
+Xtrackers MSCI World Momentum 1C Acc,Xtrackers MSCI World Momentum UCITS ETF 1C Acc,Global momentum stocks,gbp,true,IE00BL25JP72,XLON,XDEM,Non-UK-domiciled ETF (exempt),,
+World Value Factor Acc,Xtrackers MSCI World Value Factor UCITS ETF (Accumulating),Developed country stocks,gbp,true,IE00BL25JM42,XLON,XDEV,Non-UK-domiciled ETF (exempt),,
+Nasdaq 100 Acc,Xtrackers Nasdaq 100 UCITS ETF 1C (Accumulating),Non-financial stocks,gbp,true,IE00BMFKG444,XLON,XNAQ,Non-UK-domiciled ETF (exempt),,
+Xtrackers Nifty 50 Swap 1C,Xtrackers Nifty 50 Swap UCITS 1C ETF,50 Indian companies,gbp,true,LU0292109690,XLON,XNIF,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 Eq Weight Acc,Xtrackers S&amp;P 500 Equal Weight UCITS ETF USD (Accumulating),500 large US stocks,gbp,true,IE00BLNMYC90,XLON,XDWE,Non-UK-domiciled ETF (exempt),,
+S&amp;P 500 ETF Acc,Xtrackers S&amp;P 500 UCITS ETF 2C (Accumulating),US large-cap stocks,gbp,true,IE00BM67HX07,XLON,XDPG,Non-UK-domiciled ETF (exempt),,
+Xtrackers S&amp;P Select Frontier Swap 1C,Xtrackers S&amp;P Select Frontier Swap UCITS 1C ETF,Frontier markets,gbp,true,LU0328476410,XLON,XSFR,Non-UK-domiciled ETF (exempt),,
+Xtrackers Vietnam Swap ETF Acc,Xtrackers Vietnam Swap UCITS ETF (Accumulating),Vietnam equities,gbp,true,LU0322252924,XLON,XFVT,Non-UK-domiciled ETF (exempt),,
+GGP.L,Greatland Resources Limited,AIM Stock,GBP,GBp,Stock,Precious Metals Mining,,AIM Stock,AU0000397705,0
+ITM.L,ITM Power plc,AIM Stock,GBP,GBp,Stock,Hydrogen / Electrolysers,,AIM Stock,GB00B0130H42,0
+FTC.L,Filtronic,AIM Stock,GBP,GBp,Stock,Defence / Electronics,,AIM Stock,GB0003362992,0
+PANR.L,Pantheon Resources plc,AIM Stock,GBP,GBp,Stock,Oil and Gas,,AIM Stock,GB00B125SX82,0
+KEFI.L,KEFI Gold and Copper Inc,AIM Stock,GBP,GBp,Stock,Gold and Copper Mining,,AIM Stock,GB00BD8GP619,0
+CAML.L,Central Asia Metals plc,AIM Stock,GBP,GBp,Stock,Copper Mining,,AIM Stock,GB00B67KBV28,0
+80M.L,80 Mile Plc,AIM Stock,GBP,GBp,Stock,Mining,,AIM Stock,GB00BFD3VF20,0
+RKH.L,Rockhopper Exploration plc,AIM Stock,GBP,GBp,Stock,Oil and Gas,,AIM Stock,GB00B0FVQX23,0
+HE1.L,Helium One Global Ltd,AIM Stock,GBP,GBp,Stock,Helium,,AIM Stock,VGG4392T1075,0
+SML.L,Strategic Minerals plc,AIM Stock,GBP,GBp,Stock,Minerals,,AIM Stock,GB00B4W8PD74,0
+AVCT.L,Avacta Group plc,AIM Stock,GBP,GBp,Stock,Biotech,,AIM Stock,GB00BYYW9G87,0
+OMI.L,Orosur Mining Inc Com Shs Npv,AIM Stock,GBP,GBp,Stock,Mining,,AIM Stock,CA6871961059,0
+WSBN.L,Wishbone Gold plc,AIM Stock,GBP,GBp,Stock,Gold Mining,,AIM Stock,GI000A41V1Y7,0
+POLR.L,Polar Capital Holdings plc,AIM Stock,GBP,GBp,Stock,Asset Management,,AIM Stock,GB00B1GCLT25,0
+YCA.L,Yellow Cake plc,AIM Stock,GBP,GBp,Stock,Uranium,,AIM Stock,JE00BF50RG45,0
+HPOW.L,H-Power Plc,AIM Stock,GBP,GBp,Stock,Hydrogen Fuel Cells,,AIM Stock,GB00B18S7B29,0
+TUN.L,Tungsten West Plc,AIM Stock,GBP,GBp,Stock,Tungsten Mining,,AIM Stock,GB00BP6QM557,0
+SRC.L,Sigmaroc plc,AIM Stock,GBP,GBp,Stock,Building Materials,,AIM Stock,GB00BYX5K988,0
+FEVR.L,Fevertree Drinks plc,AIM Stock,GBP,GBp,Stock,Beverages,,AIM Stock,GB00BRJ9BJ26,0
+RNWH.L,Renew Holdings plc,AIM Stock,GBP,GBp,Stock,Engineering Services,,AIM Stock,GB0005359004,0
+MPE.L,M. P. Evans Group Plc,AIM Stock,GBP,GBp,Stock,Palm Oil / Agriculture,,AIM Stock,GB0007538100,0
+ABDP.L,AB Dynamics plc,AIM Stock,GBP,GBp,Stock,Automotive Testing,,AIM Stock,GB00B9GQVG73,0
+BPM.L,B.P. Marsh &amp; Partners Plc,AIM Stock,GBP,GBp,Stock,Insurance Services,,AIM Stock,GB00B0XLRJ79,0
+NET.L,Netcall Plc,AIM Stock,GBP,GBp,Stock,Software,,AIM Stock,GB0000060532,0
+GFM.L,Griffin Mining Ltd,AIM Stock,GBP,GBp,Stock,Mining,,AIM Stock,BMG319201049,0
+CNC.L,Concurrent Technologies PLC Ord 1P,AIM Stock,GBP,GBp,Stock,Defence Electronics,,AIM Stock,GB0002183191,0
+AMS.L,Advanced Medical Solutions Group plc,AIM Stock,GBP,GBp,Stock,Medical Equipment,,AIM Stock,GB0004536594,0
+YOU.L,YouGov plc,AIM Stock,GBP,GBp,Stock,Market Research,,AIM Stock,GB00B1VQ6H25,0
+DEBS.L,Boohoo Group plc,AIM Stock,GBP,GBp,Stock,Retail,,AIM Stock,JE00BG6L7297,0
+CER.L,Cerillion Plc,AIM Stock,GBP,GBp,Stock,Software,,AIM Stock,GB00BYYX6C66,0
+DOTD.L,Dotdigital Group plc,AIM Stock,GBP,GBp,Stock,Software,,AIM Stock,GB00B3W40C23,0
+EYE.L,Eagle Eye Solutions Group Plc,AIM Stock,GBP,GBp,Stock,Software,,AIM Stock,GB00BKF1YD83,0
+PGH.L,Personal Group Holdings Plc,AIM Stock,GBP,GBp,Stock,Insurance Services,,AIM Stock,GB0002760279,0
+WYN.L,Wynnstay Group plc,AIM Stock,GBP,GBp,Stock,Agriculture / Food,,AIM Stock,GB0034212331,0
+SAA.L,M&amp;C Saatchi plc,AIM Stock,GBP,GBp,Stock,Media,,AIM Stock,GB00B01F7T14,0
+DXRX.L,Diaceutics Plc,AIM Stock,GBP,GBp,Stock,Healthcare Data,,AIM Stock,GB00BJQTGV64,0
+MKA.L,Mkango Resources Ltd,AIM Stock,GBP,GBp,Stock,Rare Earths,,AIM Stock,CA60686A4090,0
+WJG.L,Watkin Jones Plc,AIM Stock,GBP,GBp,Stock,Property Development,,AIM Stock,GB00BD6RF223,0
+ZPHR.L,Zephyr Energy plc,AIM Stock,GBP,GBp,Stock,Oil and Gas,,AIM Stock,GB00BF44KY60,0
+DUKE.L,Duke Capital Ltd,AIM Stock,GBP,GBp,Stock,Finance,,AIM Stock,GG00BYZSSY63,0
+

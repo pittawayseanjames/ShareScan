@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backups/
+archive/
+database/
+download.lock.guard
+*.sqlite*
+*.db
+.env
+.env.*
