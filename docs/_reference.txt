@@ -48,6 +48,7 @@ This is the iitial setup:
                   scan.py --view shows the watchlist
                       |
  I TUNING  ut_tune.py (CLI), ut_tune_research.py (search, freeze, final test and sync), ut_tune_segments.py (historical folds);
+           ut_tune_v2.py + scan_test_purpose.py (V2 independent per-test research, ut_tune.py --v2);
            ut_tune_segments.py (pre-2019 historical segment folds).
            see docs/_ut_tune.md for the research plan.
 
@@ -100,6 +101,7 @@ Scanner
   scan_data.py      read-only data reader shared by scan.py and ut_scan.py
   scan_rules.py     rule catalogue, seed profile recovery_score v1, evaluation of one ticker
   scan_tests.py     the 106 RecoveryScan tests ported to the daily table (definitions, each with its own windows)
+  scan_test_purpose.py  V2 purpose catalogue for all 106 registry tests (RECOVERY / FAILURE_RISK / CONTEXT / MIXED); never changes Role or Direction
   scan_info.py      16 info-only measures stored with each snapshot (never scored)
   scan_day.py       the second pass after the watchlist and --look: candle and course of the last day, daily plus 15m bars (read only, never stored or scored)
   scan_guard.py     report-only pre-scan check of the last 5 sessions for unusable, suspect and excluded bars (printed by scan.py --run; changes nothing)
@@ -114,6 +116,10 @@ Utilities
   ut_purge.py       explicit cleanup/purge utility
   ut_pack.py        save code, tests and docs as archive/backup_yymmdd_hhmmss.zip (--full adds the database folder: archive/full_...zip)
   ut_unpack.py      put such a zip into the project folder; dry run unless --apply; never replaces a database
+  ut_tune.py        tuning CLI: --build, --report, --search, --segments, --freeze, --final-test, --sync, --v2
+  ut_tune_research.py  parameter search, freeze, final test, sync
+  ut_tune_segments.py  historical rolling folds (ends by 2018), optional --auto-save-as / --save-best-as
+  ut_tune_v2.py     V2 independent per-test research (ut_tune.py --v2): historical search space, forward outcomes, evidence in database/datalayer_test_research.sqlite (v2_runs, v2_configs, v2_evidence); no profile is saved or promoted
   ytest.py          ad-hoc data/provider diagnostic; not a pytest test
   ytest2.py         ad-hoc data/provider diagnostic; not a pytest test
   ytest3.py         ad-hoc data/provider diagnostic; not a pytest test
