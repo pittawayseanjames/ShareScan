@@ -1,7 +1,17 @@
 # Historical parameter tuning (`ut_tune.py --segments`)
 
-Historical segments are exploratory, read-only parameter searches over data ending no later than
-31 December 2018. They do not save or promote parameter profiles.
+Historical segments are exploratory parameter searches over data ending no later than
+31 December 2018. By default they only read the frozen source database and write a JSON
+report. They never change the starting profile and never write to the production database.
+Two flags can save a new profile in the tuning database:
+
+- `--auto-save-as NAME` creates one new profile with the confirmed improvements, one value
+  per parameter. It needs a confirmation period, so give `--train-years`.
+- `--save-best-as NAME` is for exploratory runs without `--train-years` or `--confirm-years`.
+  It saves provisional selection winners only.
+
+Use one of the two, never both. A saved profile is a research result, not a promotion:
+it is not made the default. Other parameters stay at the starting profile values.
 
 ## Candidate spacing and search width
 
@@ -129,15 +139,41 @@ silently accumulate changes from earlier runs.
 
 ### Saving results from `--segments`
 
-`--segments` is historical exploration only. It writes a JSON report and does **not** save or
-promote parameter profiles. The report's `chosen` value is the best selection-period candidate;
-the report also records `confirm_delta` when enough confirmation weeks are available.
+Without a save flag, `--segments` writes a JSON report only and saves no profile. The report's
+`chosen` value is the best selection-period candidate; the report also records
+`confirm_delta` when enough confirmation weeks are available.
 
-Do not copy a historical `chosen` value into a profile merely because it ranked first. Treat it
-as a research lead. If you want to save a value, validate it with a standard single-parameter
-`--search` run and `--save-as` as shown above. The save gate accepts only a positive confirmation
-improvement; otherwise the existing profile is retained and no new profile is created.
+**`--auto-save-as NAME` with `--train-years`** (the main historical workflow): the run pools
+the fold winners for each parameter. It accepts only a value that differs from the starting
+value and has at least 16 confirmation weeks with a positive `confirm_delta`. If a parameter
+has more than one qualifying winner, it keeps the value with the highest mean confirmation
+delta. It copies the starting profile and changes only the accepted parameters. Parameters
+without a positive confirmation result stay unchanged. If nothing qualifies, no profile is
+created. The name must be new. Saving is allowed only in the tuning database. The report
+records `auto_saved_profile` (`null` when nothing qualified), the accepted values, their mean
+confirmation delta and the number of qualifying folds.
+
+```powershell
+python ut_tune.py --segments --all-params --start-year 1975 --end-year 1979 --train-years 3 --confirm-years 2 --step-pct 20 --step-count 3 --auto-save-as step_a_candidate --threads 4 --output reports/step_a_1975_1979.json
+```
+
+Then use the saved profile for the next stage:
+
+```powershell
+python ut_tune.py --segments --all-params --set-name step_a_candidate --set-version 1 --start-year 1980 --end-year 1989 --train-years 6 --confirm-years 4 --step-pct 10 --step-count 3 --auto-save-as step_b_candidate --threads 4 --output reports/step_b_1980_1989.json
+```
+
+**`--save-best-as NAME` without `--train-years` or `--confirm-years`**: the run saves the best
+selection-period value per parameter only when its mean selection delta is greater than its
+bootstrap standard error. The saved profile is marked as provisional and has no confirmation
+result. If nothing is eligible, no profile is created. The name must be new. The report records
+`best_saved_profile`.
+
+```powershell
+python ut_tune.py --segments --all-params --start-year 1975 --end-year 1979 --step-pct 30 --step-count 30 --threads 4 --output reports/early_history_1975_1979_coarse.json --save-best-as COARSE_1975
+```
 
 For a historical run that is worse than the current value, or whose confirmation result is
-missing, zero, or negative, ignore the candidate. Do not replace the current value with the
-historical winner.
+missing, zero, or negative, there is nothing to carry forward: use the existing profile
+unchanged. To validate one chosen value on its own, run a single-parameter `--search` with
+`--save-as` as shown above.
