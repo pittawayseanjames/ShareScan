@@ -892,8 +892,28 @@ def main():
     sync_parser.add_argument('--set-default', action='store_true')
     sync_parser.add_argument('--dry-run', action='store_true')
     sync_parser.add_argument('--yes', action='store_true')
+    v2 = sub.add_parser('v2', help='V2 independent per-test research on historical folds (no profile is saved or promoted)', examples='  python ut_tune.py --v2 --list-tests\n'
+                              '  python ut_tune.py --v2 --test Mom_20 --start-year 1975 --end-year 1980 --budget 9 --output reports/v2_mom20.json\n'
+                              '  python ut_tune.py --v2 --all-tests --start-year 1975 --end-year 1985 --train-years 6 --confirm-years 4 --budget 16')
+    v2.add_argument('--list-tests', action='store_true', help='List the 106 registry tests with their V2 purpose')
+    v2.add_argument('--test', action='append', help='Registry test ID to research; repeat for more')
+    v2.add_argument('--all-tests', action='store_true', help='Research every registry test independently')
+    v2.add_argument('--start-year', type=int, default=1990, help='First year in the historical period')
+    v2.add_argument('--end-year', type=int, default=2018, help='Last year in the historical period (maximum 2018)')
+    v2.add_argument('--train-years', type=int, help='Selection years per fold starting at --start-year')
+    v2.add_argument('--confirm-years', type=int, help='Confirmation years per fold; requires --train-years')
+    v2.add_argument('--budget', type=int, default=16, help='Maximum candidate configurations for one test (default 16)')
+    v2.add_argument('--seed', type=int, default=0, help='Seed for deterministic Sobol scrambling (default 0)')
+    v2.add_argument('--step-pct', type=float, default=20.0, help='Grid spacing around the default for one-window tests')
+    v2.add_argument('--resume', action='store_true', help='Continue a stored research run and skip finished evidence')
+    v2.add_argument('--db', default=str(TUNING_DB), help='Read-only source database')
+    v2.add_argument('--research-db', default='database/datalayer_test_research.sqlite', help='Isolated research storage database')
+    v2.add_argument('--set-name')
+    v2.add_argument('--set-version', type=int)
+    v2.add_argument('--output', help='New JSON report path')
+    v2.add_argument('--threads', type=int, default=1, help='Accepted for consistency; V2 research runs in one process')
     argv = sys.argv[1:]
-    if argv and argv[0].startswith('-') and argv[0] not in ('-h', '--help', '--build', '--report', '--search', '--segments', '--freeze', '--final-test', '--sync'):
+    if argv and argv[0].startswith('-') and argv[0] not in ('-h', '--help', '--build', '--report', '--search', '--segments', '--freeze', '--final-test', '--sync', '--v2'):
         argv = ['build', *argv]
     args = p.parse_args(argv)
     if args.cmd == 'build':
@@ -906,6 +926,10 @@ def main():
     if args.cmd == 'segments' and args.set_version is not None and args.set_name is None:
         p.error('--set-version requires --set-name.')
     try:
+        if args.cmd == 'v2' and getattr(args, 'list_tests', False):
+            import ut_tune_v2
+            ut_tune_v2.run(t, args)
+            return 0
         # Every tuning command starts from the same isolated working database.
         # Create it from the frozen snapshot only when it does not already exist;
         # never use or modify the live master database here.
@@ -925,6 +949,9 @@ def main():
             research.final_test(t, args)
         elif args.cmd == 'sync':
             research.sync(t, args)
+        elif args.cmd == 'v2':
+            import ut_tune_v2
+            ut_tune_v2.run(t, args)
     except KeyboardInterrupt:
         print('Stopped. For builds, resume with --restart and the same options.', file=sys.stderr)
         return 130
