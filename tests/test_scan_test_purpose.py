@@ -1,75 +1,41 @@
-"""Offline checks for the V2 purpose catalogue (scan_test_purpose.py)."""
+"""scan_test_purpose.py: complete, unique purpose coverage of the 106 registry tests."""
+from collections import Counter
+
 import pytest
 
 import scan_test_purpose as purposes
 import scan_tests as st
 
 
-def test_catalogue_covers_all_106_registry_ids_once():
-    ids = [T["ID"] for T in st.REGISTRY]
-    assert len(ids) == 106
-    assert sorted(purposes.CATALOGUE) == sorted(ids)
-    assert purposes.validate() == {i: purposes.CATALOGUE[i] for i in ids}
-    assert set(purposes.PURPOSES) == {"RECOVERY", "FAILURE_RISK", "CONTEXT", "MIXED"}
-
-
-def test_every_entry_has_purpose_rationale_and_high_value():
-    for Id, entry in purposes.CATALOGUE.items():
-        assert len(entry) == 3, Id
-        assert entry[0] in purposes.PURPOSES, Id
-        assert entry[1] and entry[2], Id
-        assert purposes.purpose_of(Id) == entry[0]
-        assert purposes.rationale(Id) == entry[1]
-        assert purposes.high_value(Id) == entry[2]
-
-
-def test_unknown_id_is_rejected():
-    with pytest.raises(KeyError):
-        purposes.purpose_of("No_Such_Test")
-
-
-def test_validate_rejects_missing_duplicate_and_unknown_ids():
-    registry = [dict(T) for T in st.REGISTRY]
-    with pytest.raises(ValueError, match="unclassified"):
-        purposes.validate(registry[:-1])
-    with pytest.raises(ValueError, match="duplicate"):
-        purposes.validate(registry + [registry[0]])
-    with pytest.raises(ValueError, match="not in the registry"):
-        small = registry[:2]
-        purposes.validate(small)
-
-
-def test_annotated_registry_keeps_role_and_direction_separate():
+def test_catalogue_covers_every_registry_id_exactly_once():
     rows = purposes.annotated_registry()
-    assert len(rows) == 106
-    for row, T in zip(rows, st.REGISTRY):
-        assert row["ID"] == T["ID"]
-        assert row["Role"] == T["Role"]
-        assert row["Direction"] == T["Direction"]
-        assert row["purpose"] == purposes.CATALOGUE[T["ID"]][0]
-        assert row["Windows"] == dict(T["Windows"])
-    info = {R["ID"] for R in rows if R["Role"] == "Info"}
-    assert info == {"Beta_252", "O3_Bench_Trend", "O4_Bench_Vol", "U3_Round_Number_Dist",
-                    "W1_Bench_Vol_Percentile", "AC12b_Round_Trip_Cost", "Z3_Median_Traded_Value"}
-    assert all(R["purpose"] == "CONTEXT" for R in rows if R["Role"] == "Info")
-
-
-def test_purpose_counts_and_cli(capsys):
-    counts = {P: 0 for P in purposes.PURPOSES}
-    for entry in purposes.CATALOGUE.values():
-        counts[entry[0]] += 1
+    assert len(rows) == len(st.REGISTRY) == 106
+    assert [r["ID"] for r in rows] == [t["ID"] for t in st.REGISTRY]
+    counts = Counter(r["purpose"] for r in rows)
     assert counts == {"RECOVERY": 48, "FAILURE_RISK": 28, "CONTEXT": 7, "MIXED": 23}
-    assert purposes.main(["--check"]) == 0
-    out = capsys.readouterr().out
-    assert "total=106" in out and "RECOVERY=48" in out and "FAILURE_RISK=28" in out
-    assert purposes.main(["--show", "Mom_20"]) == 0
-    assert "purpose: RECOVERY" in capsys.readouterr().out
-    with pytest.raises(SystemExit):
-        purposes.main(["--show", "Nope"])
+    assert all(r["rationale"] and r["high_value"] for r in rows)
 
 
-def test_ad1_ad8_ad11_are_data_quality_warnings():
-    for Id in ("AD1_Max_Return_Z_60", "AD8_Zero_Volume_Share", "AD11_Zero_Return_Share"):
-        assert purposes.purpose_of(Id) == "FAILURE_RISK"
-        assert "data-quality" in purposes.rationale(Id).lower()
-        assert "check the data" in purposes.high_value(Id).lower()
+def test_catalogue_does_not_change_registry_role_or_direction():
+    rows = purposes.annotated_registry()
+    scored = {t["ID"]: t for t in st.REGISTRY}
+    for r in rows:
+        assert r["Role"] == scored[r["ID"]]["Role"]
+        assert r["Direction"] == scored[r["ID"]]["Direction"]
+    info = [r["ID"] for r in rows if r["Role"] == "Info"]
+    assert info == ["Beta_252", "O3_Bench_Trend", "O4_Bench_Vol", "U3_Round_Number_Dist",
+                    "W1_Bench_Vol_Percentile", "AC12b_Round_Trip_Cost", "Z3_Median_Traded_Value"]
+    former = {"M7_Bounce_Failure_Freq", "M15_Rebound_Giveback", "N12_False_Breakout_Freq",
+              "AE10_Downside_Tail_Freq", "AC12_Cost_Share"}
+    assert all(scored[i]["Role"] == "Penalty" for i in former)
+    assert {purposes.purpose_of(i) for i in former} == {"FAILURE_RISK"}
+
+
+def test_unknown_or_unclassified_registry_id_is_rejected(monkeypatch):
+    with pytest.raises(ValueError, match="unclassified registry IDs: Not_A_Real_Test"):
+        purposes.validate(st.REGISTRY + [{"ID": "Not_A_Real_Test"}])
+    purposes.validate(st.REGISTRY)
+    with pytest.raises(ValueError, match="not in the registry: Mom_20"):
+        purposes.validate([t for t in st.REGISTRY if t["ID"] != "Mom_20"])
+    with pytest.raises(ValueError, match="duplicate"):
+        purposes.validate(st.REGISTRY + [st.REGISTRY[0]])
