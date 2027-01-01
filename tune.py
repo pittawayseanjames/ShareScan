@@ -63,19 +63,30 @@ import numpy as np
 import tn_purpose as stp
 import tn_events as ev
 import tn_search as vs
+import tn_signals as tsig
 import tn_store as st
 from tn_arena import Arena, Fold, load_snapshot, make_folds
 from tn_events import EventTable, build_events, circular_shift_null, shuffle_null
 from tn_outcomes import Costs
 
-BUILTIN_TESTS = ("Mom_20", "Rel_Mom_60", "Drawdown_252", "Range_Pos_252", "Vol_Ratio", "Dist_SMA_50", "ATR_Pct")
+BUILTIN_TESTS = tsig.SUPPORTED_IDS
 # Explicit reason codes recorded in the evidence detail (never a silent drop).
 REASON_BUILTIN_UNSUPPORTED = "builtin_unsupported"
+REASON_UNKNOWN_TEST = "unknown_test_id"
 REASON_SIGNAL_ERROR = "signal_error"
 REASON_INSUFFICIENT_EVENTS = "insufficient_events"
 REASON_MISSING_FLOOR = "missing_floor"
 REASON_CANDIDATE_ERROR = "candidate_error"
 _STOP = threading.Event()
+
+
+class UnsupportedTestError(ValueError):
+    """Requested test IDs cannot be evaluated; carries a reason_code and details."""
+
+    def __init__(self, ReasonCode: str, Detail: dict):
+        super().__init__(f"{ReasonCode}: {Detail}")
+        self.reason_code = ReasonCode
+        self.detail = Detail
 
 
 @dataclass(frozen=True)
@@ -151,49 +162,9 @@ def _usable(S, Pos: int):
 
 def signal_builtin(Arena_: Arena, Ticker: str, Pos: int, TestID: str, Params: dict) -> float:
     """V2-native signal value at one anchor bar. NaN when it cannot be computed."""
-    S = Arena_.tickers.get(Ticker)
-    if S is None or Pos < 0 or Pos >= len(S) or not S.usable[Pos]:
-        return float("nan")
-    if TestID not in BUILTIN_TESTS:
+    if TestID not in tsig.HANDLERS:
         raise KeyError(f"no builtin signal for {TestID}")
-    U = _usable(S, Pos)
-    C = S.close[U].astype(np.float64)
-    if C.size < 3:
-        return float("nan")
-    if TestID in ("Mom_20", "Rel_Mom_60"):
-        N = int(Params["n"])
-        return float(C[-1] / C[-1 - N] - 1.0) if C.size > N else float("nan")
-    if TestID == "Drawdown_252":
-        N = int(Params["n"])
-        W = C[-N:] if C.size >= N else C
-        return float(C[-1] / W.max() - 1.0) if W.size >= 2 and W.max() > 0 else float("nan")
-    if TestID == "Range_Pos_252":
-        N = int(Params["n"])
-        W = C[-N:] if C.size >= N else C
-        Span = W.max() - W.min()
-        return float((C[-1] - W.min()) / Span) if W.size >= 2 and Span > 0 else float("nan")
-    if TestID == "Vol_Ratio":
-        Short, Long = int(Params["short"]), int(Params["long"])
-        R = C[1:] / C[:-1] - 1.0
-        if R.size < Long:
-            return float("nan")
-        Den = np.std(R[-Long:], ddof=1)
-        return float(np.std(R[-Short:], ddof=1) / Den) if Den > 0 else float("nan")
-    if TestID == "Dist_SMA_50":
-        N = int(Params["n"])
-        W = C[-N:]
-        return float(C[-1] / W.mean() - 1.0) if W.size >= N and W.mean() > 0 else float("nan")
-    if TestID == "ATR_Pct":
-        N = int(Params["atr"])
-        H = S.high[U].astype(np.float64)
-        L = S.low[U].astype(np.float64)
-        if C.size < N + 1:
-            return float("nan")
-        PC = C[:-1]
-        TR = np.maximum.reduce([H[1:] - L[1:], np.abs(H[1:] - PC), np.abs(L[1:] - PC)])
-        Atr = float(np.mean(TR[-N:]))
-        return float(Atr / C[-1]) if C[-1] > 0 else float("nan")
-    raise KeyError(f"no builtin signal for {TestID}")
+    return tsig.signal_at(Arena_, Ticker, Pos, TestID, Params)
 
 
 def signal_legacy(Arena_: Arena, Ticker: str, Pos: int, TestID: str, Params: dict) -> float:
@@ -347,7 +318,7 @@ def _evaluate_one(Task: tuple[str, str, dict, str]) -> dict:
     MissingFloor: float = Cfg.MissingFloor
     MinEvents: int = Cfg.MinEvents
     Result = {"test_id": TestID, "candidate_hash": Hash, "params": dict(Params), "folds": [], "error": ""}
-    if Source == "builtin" and TestID not in BUILTIN_TESTS:
+    if Source == "builtin" and TestID not in tsig.HANDLERS:
         Detail = f"reason_code={REASON_BUILTIN_UNSUPPORTED}: no builtin signal for {TestID}"
         Result["error"] = Detail
         Result["folds"].append({"fold": None, "status": "failed", "top_x_avg_score": None,
@@ -355,16 +326,25 @@ def _evaluate_one(Task: tuple[str, str, dict, str]) -> dict:
                                 "n_events": None, "n_scored": None, "detail": Detail})
         return Result
     Valid = Events.valid_mask()
-    AllValidLabels = Events.label[Valid]
     try:
-        SigByFold = []
+        ShortCircuit: str | None = None
+        ZeroStreak = 0
         for F in Folds:
             if _state_stop(State):
                 Result["error"] = "stopped"
                 break
+            if ShortCircuit is not None:
+                # short-circuit: a candidate with zero scored events in two earlier
+                # folds fails the sample gate; record the remaining folds without work
+                Result["folds"].append({
+                    "fold": F.index, "test_range": list(F.test), "status": "no_signal",
+                    "top_x_avg_score": None, "peak_score": None, "lift": None,
+                    "missing_rate": None, "n_events": None, "n_scored": 0,
+                    "detail": ShortCircuit,
+                })
+                continue
             Idx = np.where(Valid & (Events.anchor_day >= F.test[0]) & (Events.anchor_day <= F.test[1]))[0]
             Sig = _fold_signals(Arena_, Events, Idx, TestID, Params, Source)
-            SigByFold.append((F, Idx, Sig))
             Labels = Events.label[Idx]
             # base label mean: all valid events of the fold, even without a signal
             Base = float(Events.label[Idx].astype(np.float64).mean()) if Idx.size else 0.0
@@ -375,6 +355,13 @@ def _evaluate_one(Task: tuple[str, str, dict, str]) -> dict:
             if Missing > MissingFloor and Status == "ok":
                 Status, Top, Lift = "no_signal", None, None
                 Detail = f"reason_code={REASON_MISSING_FLOOR}: missing_rate {Missing:.4f} > {MissingFloor}"
+            if NScored == 0:
+                ZeroStreak += 1
+                if ZeroStreak >= 2:
+                    ShortCircuit = (f"reason_code={REASON_INSUFFICIENT_EVENTS}: scored 0 < min_events {MinEvents} "
+                                    f"(short_circuit_no_signal)")
+            else:
+                ZeroStreak = 0
             Peak = Top
             FoldRec = {
                 "fold": F.index, "test_range": list(F.test), "status": Status,
@@ -562,6 +549,68 @@ def run_candidates(
     return [R for R in Results if R is not None]
 
 
+def resume_done_keys(OutDir: str | Path | None, Mode: str) -> set[tuple[str, str, str]]:
+    """(test_id, candidate_hash, split_tag) rows already recorded with status 'ok'."""
+    if not OutDir:
+        return set()
+    Store = Path(OutDir) / st.V2_STORE_NAME
+    if not Store.is_file():
+        return set()
+    import sqlite3
+    try:
+        Conn = sqlite3.connect(f"file:{Store.resolve().as_posix()}?mode=ro", uri=True)
+    except sqlite3.Error:
+        return set()
+    try:
+        Rows = Conn.execute(
+            "SELECT DISTINCT test_id, candidate_hash, mode FROM v2_trials WHERE status='ok'"
+        ).fetchall()
+        return {(str(T), str(H), str(M)) for T, H, M in Rows if str(M) == str(Mode)}
+    except sqlite3.Error:
+        return set()
+    finally:
+        Conn.close()
+
+
+def preflight_check(
+    TestIDs: list[str],
+    Source: str = "builtin",
+    OutDir: str | Path | None = None,
+    Mode: str = "eval",
+) -> dict:
+    """Startup pre-flight: resolve test IDs and the resume set before any DB load.
+
+    Returns status 'ok' or 'blocked' with reason_code 'unknown_test_id' or
+    'builtin_unsupported'. No file is created; the V2 store is read-only here.
+    """
+    Unknown = [T for T in TestIDs if T not in stp.PURPOSE_BY_ID]
+    if Unknown:
+        return {
+            "status": "blocked", "reason_code": REASON_UNKNOWN_TEST, "source": Source, "mode": Mode,
+            "unsupported": Unknown, "detail": f"test ids not in the 106-ID registry: {Unknown}",
+            "registry_totals": tsig.registry_report()["totals"],
+        }
+    if Source == "builtin":
+        Unsupported = [T for T in TestIDs if T not in tsig.HANDLERS]
+        if Unsupported:
+            return {
+                "status": "blocked", "reason_code": REASON_BUILTIN_UNSUPPORTED, "source": Source, "mode": Mode,
+                "unsupported": Unsupported, "detail": f"no builtin handler for: {Unsupported}",
+                "registry_totals": tsig.registry_report()["totals"],
+            }
+    Done = resume_done_keys(OutDir, Mode)
+    DoneTests = sorted({T for T, _H, _M in Done})
+    ResumeSkip = sum(1 for T in TestIDs if T in DoneTests)
+    return {
+        "status": "ok", "reason_code": "", "source": Source, "mode": Mode,
+        "tests": list(TestIDs), "n_tests": len(TestIDs),
+        "info_excluded": sorted(T for T in TestIDs if T in stp.INFO_IDS),
+        "resume_done_rows": len(Done), "resume_done_tests": DoneTests,
+        "resumed_skip_tests": ResumeSkip,
+        "registry_totals": tsig.registry_report()["totals"],
+    }
+
+
 def candidate_tasks(TestIDs: list[str], Cfg: HarnessConfig, RunID: str, BaseByTest: dict | None = None) -> list[tuple[str, str, dict, str]]:
     Tasks = []
     for TestID in TestIDs:
@@ -575,9 +624,10 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
     """Run one harness pass over already loaded data. Returns a report dict."""
     if Cfg.Mode == "null" and Cfg.Nulls < 1:
         raise ValueError("null mode needs Nulls >= 1")
-    for TestID in TestIDs:
-        if TestID not in stp.PURPOSE_BY_ID:
-            raise KeyError(f"unknown test id: {TestID}")
+    # Pre-flight: fail fast on unknown or unsupported IDs before any DB or file work.
+    Pre = preflight_check(TestIDs, Cfg.SignalSource, Cfg.OutDir, Cfg.Mode)
+    if Pre["status"] != "ok":
+        raise UnsupportedTestError(Pre["reason_code"], Pre)
     RunID = RunID or st.utc_now().replace(":", "").replace("-", "")
     Events = build_events(Arena_, Cfg.event_config())
     Folds = make_folds(Arena_.dates, NFolds=Cfg.NFolds, HorizonDays=Cfg.HorizonDays,
@@ -588,6 +638,11 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
     SummaryDir.mkdir(parents=True, exist_ok=True)
     Store.start_run(RunID, Cfg.Mode, Detail={"tests": list(TestIDs), "folds": len(Folds), "config": asdict(Cfg)})
     Tasks = candidate_tasks(TestIDs, Cfg, RunID, BaseByTest)
+    # Hash-based resume: skip (test_id, params_hash, split_tag) already 'ok' in the store.
+    Done = resume_done_keys(Cfg.OutDir, Cfg.Mode)
+    Kept = [T for T in Tasks if (T[0], T[1], Cfg.Mode) not in Done]
+    ResumeSkipped = len(Tasks) - len(Kept)
+    Tasks = Kept
 
     # Evaluate test by test so a stop still leaves finished tests summarised.
     AllResults: list[dict] = []
@@ -636,6 +691,8 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
         "run_id": RunID, "mode": Cfg.Mode, "tests": list(TestIDs), "folds": [{"index": F.index, "train": list(F.train), "test": list(F.test),
                                                                               "purge_days": F.purge_days, "embargo_days": F.embargo_days} for F in Folds],
         "n_candidates": len(Tasks), "n_result_rows": len(AllResults), "summaries": Summaries,
+        "resumed_skipped": ResumeSkipped, "preflight": Pre,
+        "registry_coverage": tsig.registry_report()["totals"],
         "partial": Partial, "stopped": bool(_done()), "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
     }
     if Cfg.Mode == "walk":
@@ -688,6 +745,7 @@ def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
     Parser.add_argument("--start", default=None, help="first bar date (ISO)")
     Parser.add_argument("--end", default=None, help="last bar date (ISO)")
     Parser.add_argument("--run-id", default=None)
+    Parser.add_argument("--registry-report", default=None, help="optional path for the registry coverage JSON")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -729,9 +787,26 @@ def main(argv: list[str] | None = None) -> int:
         TestIDs = list(stp.SCORED_IDS)
     else:
         TestIDs = [T.strip() for T in Args.tests.split(",") if T.strip()]
+    # Pre-flight before the database is opened: unsupported or unknown test IDs
+    # fail fast with an explicit reason_code instead of zero-unique candidate rows.
+    Pre = preflight_check(TestIDs, Cfg.SignalSource, Cfg.OutDir, Cfg.Mode)
+    try:
+        Cover = tsig.registry_report()
+        st.atomic_write_json(Path(Cfg.SummaryDir) / "registry_coverage.json", Cover)
+        if Args.registry_report:
+            st.atomic_write_json(Path(Args.registry_report), Cover)
+    except OSError:
+        pass
+    if Pre["status"] != "ok":
+        Blocked = {"status": "blocked", "reason_code": Pre["reason_code"], "preflight": Pre}
+        print(json.dumps(Blocked, indent=2, sort_keys=True))
+        return 2
     try:
         Arena_ = load_snapshot(Args.db, Start=Args.start, End=Args.end, ValidatedFrom=Args.validated_from)
         Report = run_harness(Arena_, TestIDs, Cfg, RunID=Args.run_id)
+    except UnsupportedTestError as Exc:
+        print(json.dumps({"status": "blocked", "reason_code": Exc.reason_code, "preflight": Exc.detail}, indent=2, sort_keys=True))
+        return 2
     except Exception as Exc:
         print(f"error: {type(Exc).__name__}: {Exc}", file=sys.stderr)
         return 1

@@ -93,14 +93,62 @@ def test_eval_records_trials_and_dedup_summary(Arena_, tmp_path):
     assert not list((tmp_path / "sum").glob("*.tmp"))
 
 
-def test_unsupported_builtin_test_is_recorded_as_failed(Arena_, tmp_path):
-    Report = vh.run_harness(Arena_, ["M2_Down_Volume_Dryup"], _cfg(tmp_path, MaxCandidates=2), RunID="r2")
+def test_unsupported_builtin_fails_fast_before_db(tmp_path, Arena_, monkeypatch):
+    import tn_signals as tsig
+    monkeypatch.delitem(tsig.HANDLERS, "M2_Down_Volume_Dryup")
+    with pytest.raises(vh.UnsupportedTestError) as Exc:
+        vh.run_harness(Arena_, ["M2_Down_Volume_Dryup"], _cfg(tmp_path, MaxCandidates=2), RunID="r2")
+    assert Exc.value.reason_code == vh.REASON_BUILTIN_UNSUPPORTED
+    assert Exc.value.detail["unsupported"] == ["M2_Down_Volume_Dryup"]
+    assert not (tmp_path / "out" / "evidence.jsonl").exists()
+    assert not (tmp_path / "sum" / "M2_Down_Volume_Dryup_topx.json").exists()
+    Code = vh.main(["--db", str(tmp_path / "absent.sqlite"), "--tests", "M2_Down_Volume_Dryup",
+                    "--out-dir", str(tmp_path / "o"), "--summary-dir", str(tmp_path / "s")])
+    assert Code == 2
+    assert not (tmp_path / "o").exists()
+
+
+def test_unknown_test_id_fails_fast(tmp_path, Arena_):
+    Pre = vh.preflight_check(["Not_A_Test"], "builtin", tmp_path / "o")
+    assert Pre["status"] == "blocked" and Pre["reason_code"] == vh.REASON_UNKNOWN_TEST
+    assert Pre["unsupported"] == ["Not_A_Test"]
+    with pytest.raises(vh.UnsupportedTestError):
+        vh.run_harness(Arena_, ["Not_A_Test"], _cfg(tmp_path), RunID="u1")
+    Code = vh.main(["--db", str(tmp_path / "absent.sqlite"), "--tests", "Not_A_Test",
+                    "--out-dir", str(tmp_path / "o2"), "--summary-dir", str(tmp_path / "s2")])
+    assert Code == 2
+    assert not (tmp_path / "o2").exists()
+
+
+def test_preflight_reports_coverage_and_is_ok(Arena_):
+    Pre = vh.preflight_check(["T2_Gap_Fade", "W1_Vol_Percentile"], "builtin")
+    assert Pre["status"] == "ok" and Pre["reason_code"] == ""
+    assert Pre["n_tests"] == 2
+    assert Pre["registry_totals"]["missing"] == 0
+    assert Pre["registry_totals"]["total"] == 106
+
+
+def test_resume_skips_ok_rows_on_rerun(Arena_, tmp_path):
+    Cfg = _cfg(tmp_path, MaxCandidates=3)
+    First = vh.run_harness(Arena_, ["Mom_20"], Cfg, RunID="rs1")
+    assert First["n_candidates"] == 3 and First["resumed_skipped"] == 0
+    Rows1 = len(_evidence(tmp_path))
+    Second = vh.run_harness(Arena_, ["Mom_20"], Cfg, RunID="rs2")
+    assert Second["resumed_skipped"] == 3 - Second["n_candidates"]
+    assert Second["resumed_skipped"] >= 1
+    assert Second["n_candidates"] < 3
+    assert len(_evidence(tmp_path)) >= Rows1
+    # a candidate that is ok in the store is never evaluated again
+    Done = vh.resume_done_keys(tmp_path / "out", "eval")
+    assert vh.preflight_check(["Mom_20"], "builtin", tmp_path / "out", "eval")["resume_done_rows"] == len(Done)
+
+
+def test_walk_folds_short_circuit_when_no_signal(Arena_, tmp_path):
+    # 170-row arena: Drawdown_252 window 252 has no finite values in any fold
+    vh.run_harness(Arena_, ["Drawdown_252"], _cfg(tmp_path, MaxCandidates=2), RunID="sc1")
     Rows = _evidence(tmp_path)
-    assert Rows and all(R["status"] == "failed" for R in Rows)
-    assert all("no builtin signal" in R["detail"] for R in Rows)
-    assert all("reason_code=builtin_unsupported" in R["detail"] for R in Rows)
-    Data = json.loads((tmp_path / "sum" / "M2_Down_Volume_Dryup_topx.json").read_text(encoding="utf-8"))
-    assert all(R["status"] == "failed" for R in Data["rows"])
+    assert Rows and all(R["status"] == "no_signal" for R in Rows)
+    assert any("short_circuit_no_signal" in (R["detail"] or "") for R in Rows)
 
 
 def test_too_few_events_gives_no_signal(Arena_, tmp_path):
