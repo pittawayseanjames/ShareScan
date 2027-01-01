@@ -1,4 +1,4 @@
-"""Synthetic tests for v2_outcomes and v2_events: labels, censoring, sampling, nulls."""
+"""Synthetic tests for tn_outcomes and tn_events: labels, censoring, sampling, nulls."""
 from __future__ import annotations
 
 import datetime as dt
@@ -6,12 +6,12 @@ import datetime as dt
 import numpy as np
 import pytest
 
-from v2_arena import Arena, TickerSeries, to_day
-from v2_events import (
+from tn_arena import Arena, TickerSeries, to_day
+from tn_events import (
     BAD, FLAT, GOOD, END_OF_HISTORY, MISSING_VOL, SMALL_COHORT,
     EventConfig, build_events, circular_shift_null, matched_sample, shuffle_null,
 )
-from v2_outcomes import Costs, compute_outcome
+from tn_outcomes import Costs, compute_outcome
 
 
 def _days(Count: int, Start: dt.date = dt.date(2015, 1, 1)) -> np.ndarray:

@@ -1,4 +1,4 @@
-"""v2_outcomes.py - independent forward outcome and path metrics for V2.
+"""tn_outcomes.py - independent forward outcome and path metrics for ShareScan.
 
 One anchor bar and a horizon (in trading bars of the same ticker, default 28
 bars = about 4 weeks) give:
@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from v2_arena import Arena, TickerSeries
+from tn_arena import Arena, TickerSeries
 
 FUND_WORDS = ("etf", "etc", "fund", "trust", "closed-end", "investment")
 

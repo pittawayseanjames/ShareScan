@@ -1,4 +1,4 @@
-"""Synthetic tests for v2_arena: snapshot load, flags, folds, padding, missing_rate."""
+"""Synthetic tests for tn_arena: snapshot load, flags, folds, padding, missing_rate."""
 from __future__ import annotations
 
 import datetime as dt
@@ -7,7 +7,7 @@ import sqlite3
 import numpy as np
 import pytest
 
-import v2_arena as v2
+import tn_arena as v2
 
 
 SCHEMA = """

@@ -1,4 +1,4 @@
-"""Synthetic tests for v2_store: atomic writes, top-x dedupe, evidence log, isolated store."""
+"""Synthetic tests for tn_store: atomic writes, top-x dedupe, evidence log, isolated store."""
 from __future__ import annotations
 
 import json
@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-import v2_store as st
+import tn_store as st
 
 
 # ------------------------------------------------------------- atomic --------

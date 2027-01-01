@@ -1,4 +1,4 @@
-"""Synthetic tests for v2_harness: modes, scoring, flushes, executors, CLI."""
+"""Synthetic tests for tune: modes, scoring, flushes, executors, CLI."""
 from __future__ import annotations
 
 import datetime as dt
@@ -7,11 +7,11 @@ import json
 import numpy as np
 import pytest
 
-import v2_harness as vh
-import v2_store as st
-from v2_arena import Arena, TickerSeries, to_iso
-from v2_events import EventTable, build_events
-from v2_outcomes import Costs
+import tune as vh
+import tn_store as st
+from tn_arena import Arena, TickerSeries, to_iso
+from tn_events import EventTable, build_events
+from tn_outcomes import Costs
 
 
 def _days(Count: int, Start: dt.date = dt.date(2010, 1, 1)) -> np.ndarray:

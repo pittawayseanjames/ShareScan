@@ -1,7 +1,7 @@
-"""v2_eval.py - D4.12 core evaluation, cooldown engine, clustering and Stage 3 gate.
+"""tn_eval.py - D4.12 core evaluation, cooldown engine, clustering and Stage 3 gate.
 
 This module implements the Step 2/Step 3 D4.12 contract. It is separate from
-v2_arena.py: the walk-forward / sealed-tail folds of v2_arena.py are NOT used
+tn_arena.py: the walk-forward / sealed-tail folds of tn_arena.py are NOT used
 here. The D4.12 split is a per-rule chronological 70/15/15 split on the rule's
 own rows. Do not mix the two split systems.
 

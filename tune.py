@@ -1,8 +1,8 @@
-"""v2_harness.py - V2 CLI orchestrator: eval, walk, plateau and null modes.
+"""tune.py - ShareScan CLI orchestrator: eval, walk, plateau and null modes.
 
 Flow:
   load arena (read once, closed)  ->  build frozen ternary event table
-  ->  purged/embargoed folds  ->  candidate list per test (v2_search)
+  ->  purged/embargoed folds  ->  candidate list per test (tn_search)
   ->  score each candidate per fold: signals from the arena, labels from the
       event table  ->  out-of-fold deduplication by candidate_hash
   ->  evidence JSONL (every trial, including failed and no-signal)  +  V2 store
@@ -60,13 +60,13 @@ from pathlib import Path
 
 import numpy as np
 
-import v2_purpose as stp
-import v2_events as ev
-import v2_search as vs
-import v2_store as st
-from v2_arena import Arena, Fold, load_snapshot, make_folds
-from v2_events import EventTable, build_events, circular_shift_null, shuffle_null
-from v2_outcomes import Costs
+import tn_purpose as stp
+import tn_events as ev
+import tn_search as vs
+import tn_store as st
+from tn_arena import Arena, Fold, load_snapshot, make_folds
+from tn_events import EventTable, build_events, circular_shift_null, shuffle_null
+from tn_outcomes import Costs
 
 BUILTIN_TESTS = ("Mom_20", "Rel_Mom_60", "Drawdown_252", "Range_Pos_252", "Vol_Ratio", "Dist_SMA_50", "ATR_Pct")
 # Explicit reason codes recorded in the evidence detail (never a silent drop).
@@ -657,7 +657,7 @@ def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
     Parser.add_argument("--db", required=True, help="SQLite database file (opened read-only)")
     Parser.add_argument("--tests", default="", help="comma-separated registry test IDs (default: all 99 scored tests)")
     Parser.add_argument("--all", action="store_true", help="run all 99 scored tests")
-    Parser.add_argument("--out-dir", default="v2_out", help="V2 output folder: evidence.jsonl, v2_store.sqlite")
+    Parser.add_argument("--out-dir", default="v2_out", help="research output folder: evidence.jsonl, v2_store.sqlite")
     Parser.add_argument("--summary-dir", default="v2_summary", help="folder for <test>_topx.json summaries")
     Parser.add_argument("--mode", choices=("eval", "walk", "plateau", "null"), default="eval")
     Parser.add_argument("--scale", choices=("vol", "cohort"), default="vol")
@@ -691,7 +691,7 @@ def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    Parser = argparse.ArgumentParser(prog="v2_harness", description="FinScan V2 research harness")
+    Parser = argparse.ArgumentParser(prog="tune", description="ShareScan research harness")
     add_common_arguments(Parser)
     return Parser.parse_args(argv)
 

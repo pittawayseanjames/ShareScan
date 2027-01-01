@@ -1,7 +1,7 @@
 """scan_test_purpose.py - V2 metadata: the purpose of each of the 106 ShareScan test IDs.
 
 Frozen data, no runtime import of scan_tests.py. The parity test
-(tests/test_v2_parity.py) checks these IDs against scan_tests.REGISTRY.
+(tests/test_tn_parity.py) checks these IDs against scan_tests.REGISTRY.
 
 PURPOSE says what a test is for, which is not the same as its ranking Direction
 or its legacy Role:

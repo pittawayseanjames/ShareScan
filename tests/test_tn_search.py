@@ -1,11 +1,11 @@
-"""Synthetic tests for v2_search: bounds, ordering constraints, grid and Sobol generation."""
+"""Synthetic tests for tn_search: bounds, ordering constraints, grid and Sobol generation."""
 from __future__ import annotations
 
 import pytest
 
 import scan_tests as Legacy
-import v2_purpose as stp
-import v2_search as vs
+import tn_purpose as stp
+import tn_search as vs
 
 
 def test_window_defaults_match_legacy_registry_exactly():

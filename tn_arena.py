@@ -1,4 +1,4 @@
-"""v2_arena.py - V2 read-once snapshot loader, venue/quarantine flags, and purged/embargoed fold slicer.
+"""tn_arena.py - ShareScan read-once snapshot loader, venue/quarantine flags, and purged/embargoed fold slicer.
 
 No legacy imports. The database is opened read-only, read once, and closed
 immediately. All later work uses in-memory numpy arrays with one shared layout:

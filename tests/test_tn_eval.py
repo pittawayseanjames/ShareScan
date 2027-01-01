@@ -1,4 +1,4 @@
-"""Synthetic D4.12 fixtures for v2_eval: splits, cooldown, clusters, Stage 3 gate."""
+"""Synthetic D4.12 fixtures for tn_eval: splits, cooldown, clusters, Stage 3 gate."""
 from __future__ import annotations
 
 import datetime as dt
@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import v2_eval as ve
+import tn_eval as ve
 
 
 def _dates(Count: int, Start: dt.date = dt.date(2020, 1, 1)) -> list[dt.date]:

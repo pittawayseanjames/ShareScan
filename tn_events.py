@@ -1,4 +1,4 @@
-"""v2_events.py - immutable ternary event table for V2, plus matched sampling and null labels.
+"""tn_events.py - immutable ternary event table for ShareScan, plus matched sampling and null labels.
 
 Every anchor bar (ticker, anchor date, horizon, venue) gets one label:
 
@@ -31,8 +31,8 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from v2_arena import Arena, TickerSeries, era_of_year
-from v2_outcomes import Costs, compute_outcome
+from tn_arena import Arena, TickerSeries, era_of_year
+from tn_outcomes import Costs, compute_outcome
 
 GOOD = 1
 FLAT = 0

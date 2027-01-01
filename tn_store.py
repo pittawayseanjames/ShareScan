@@ -1,4 +1,4 @@
-"""v2_store.py - isolated V2 persistence: SQLite store, JSONL evidence log, atomic top-x summaries.
+"""tn_store.py - isolated ShareScan persistence: SQLite store, JSONL evidence log, atomic top-x summaries.
 
 Rules:
   * Writes go only under the V2 output and summary directories.

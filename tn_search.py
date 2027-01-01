@@ -1,4 +1,4 @@
-"""v2_search.py - V2 per-test parameter spaces and candidate generation.
+"""tn_search.py - ShareScan per-test parameter spaces and candidate generation.
 
 No legacy imports. WINDOW_DEFAULTS is a frozen copy of the window defaults of
 all 106 registry tests (the legacy registry is checked in the parity test).
@@ -28,7 +28,7 @@ import json
 
 import numpy as np
 
-import v2_purpose as stp
+import tn_purpose as stp
 
 # Frozen copy of the registry windows (TestID -> {window: default}).
 WINDOW_DEFAULTS: dict[str, dict[str, int]] = {

@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 
 import scan_tests as Legacy
-import v2_purpose as stp
+import tn_purpose as stp
 
 
 def _legacy_ids():

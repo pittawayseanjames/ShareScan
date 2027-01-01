@@ -1,8 +1,8 @@
-"""v2_sensitivity.py - Step 6 real-database sensitivity sweeps and kill-gate.
+"""tn_sensitivity.py - Step 6 real-database sensitivity sweeps and kill-gate.
 
 This module is explicitly blocked (skipped with a reason code) when the real
 database `database/datalayer.sqlite` is absent. It never creates or writes to
-that database; the database is opened read-only by v2_arena.load_snapshot().
+that database; the database is opened read-only by tn_arena.load_snapshot().
 
 Slices:
   full       all dates
@@ -26,9 +26,9 @@ from pathlib import Path
 
 import numpy as np
 
-import v2_eval as ve
-import v2_harness as vh
-from v2_arena import Arena, TickerSeries, load_snapshot
+import tn_eval as ve
+import tune as vh
+from tn_arena import Arena, TickerSeries, load_snapshot
 
 DEFAULT_DB = "database/datalayer.sqlite"
 BLOCKED_REASON = "database_absent"
@@ -198,7 +198,7 @@ def run_sensitivity(
 
 
 def main(argv: list[str] | None = None) -> int:
-    Parser = argparse.ArgumentParser(prog="v2_sensitivity", description="ShareScan V2 sensitivity sweep and kill-gate")
+    Parser = argparse.ArgumentParser(prog="tn_sensitivity", description="ShareScan sensitivity sweep and kill-gate")
     Parser.add_argument("--db", default=DEFAULT_DB)
     Parser.add_argument("--tests", default="", help="comma-separated test IDs (empty: all scored)")
     Parser.add_argument("--out-dir", default="v2_out")
@@ -209,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"schema": SENSITIVITY_SCHEMA, "sensitivity": Gate}, indent=2, sort_keys=True))
         return 2
     if not Args.tests.strip():
-        import v2_purpose as stp
+        import tn_purpose as stp
         Tests = list(stp.SCORED_IDS)
     else:
         Tests = [T.strip() for T in Args.tests.split(",") if T.strip()]

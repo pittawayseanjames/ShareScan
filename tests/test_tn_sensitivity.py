@@ -1,4 +1,4 @@
-"""Synthetic tests for v2_sensitivity: DB gate, slicing and kill gate."""
+"""Synthetic tests for tn_sensitivity: DB gate, slicing and kill gate."""
 from __future__ import annotations
 
 import datetime as dt
@@ -6,8 +6,8 @@ import json
 
 import numpy as np
 
-import v2_sensitivity as sens
-from v2_arena import Arena, TickerSeries
+import tn_sensitivity as sens
+from tn_arena import Arena, TickerSeries
 
 
 def _arena() -> Arena:
