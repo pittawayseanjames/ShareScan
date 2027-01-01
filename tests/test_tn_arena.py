@@ -160,6 +160,47 @@ def test_slice_pads_before_test_and_missing_rate_ignores_padding(Arena_):
     assert Sl2.pad_len == 20
 
 
+def test_benchmark_series_loaded_aligned_and_fallback(tmp_path):
+    Db = tmp_path / "b.sqlite"
+    Days = _business_days(dt.date(2015, 1, 1), 20)
+    Conn = sqlite3.connect(Db)
+    Conn.executescript(SCHEMA)
+    Conn.execute("INSERT INTO tickers (ticker, benchmark, excluded) VALUES ('BMK', 'BMK', 1)")
+    Conn.execute("INSERT INTO tickers (ticker, benchmark, excluded) VALUES ('AAA', 'BMK', 0)")
+    Conn.execute("INSERT INTO tickers (ticker, benchmark, excluded) VALUES ('BBB', '', 0)")
+    for I, Day in enumerate(Days):
+        Ts = Day.isoformat()
+        Conn.execute("INSERT INTO bars (ticker, interval, ts, open, high, low, close, volume, row_codes) VALUES (?, '1d', ?, ?, ?, ?, ?, 1000, '')",
+                     ("BMK", Ts, 10 + I, 10 + I, 10 + I, 10 + I))
+        Conn.execute("INSERT INTO bars (ticker, interval, ts, open, high, low, close, volume, row_codes) VALUES (?, '1d', ?, ?, ?, ?, ?, 1000, '')",
+                     ("AAA", Ts, 20 + I, 20 + I, 20 + I, 20 + I))
+        Conn.execute("INSERT INTO bars (ticker, interval, ts, open, high, low, close, volume, row_codes) VALUES (?, '1d', ?, ?, ?, ?, ?, 1000, '')",
+                     ("BBB", Ts, 30 + I, 30 + I, 30 + I, 30 + I))
+    Conn.commit()
+    Conn.close()
+    Ar = v2.load_snapshot(Db)
+    assert "BMK" in Ar.tickers and "AAA" in Ar.tickers
+    assert v2.benchmark_name(Ar, "AAA") == "BMK"
+    assert v2.benchmark_name(Ar, "BBB") is None
+    Cl = v2.benchmark_close(Ar, "AAA", Ar.tickers["AAA"].day)
+    assert Cl is not None and np.allclose(Cl, Ar.tickers["BMK"].close)
+    assert v2.benchmark_close(Ar, "BBB", Ar.tickers["BBB"].day) is None
+    Ar2 = v2.load_snapshot(Db, Tickers=["AAA"], BenchmarkTicker="BMK")
+    assert set(Ar2.tickers) == {"AAA", "BMK"}
+    assert v2.benchmark_name(Ar2, "AAA") == "BMK"
+    # fallback to a ticker itself never self-benchmarks
+    Ar3 = v2.load_snapshot(Db, Tickers=["AAA"], BenchmarkTicker="AAA")
+    assert v2.benchmark_name(Ar3, "AAA") == "BMK"      # own field still wins
+    Ar4 = v2.load_snapshot(Db, Tickers=["BBB"], BenchmarkTicker="BBB")
+    assert v2.benchmark_name(Ar4, "BBB") is None
+    assert v2.benchmark_available(Ar4, "BBB") is False
+    assert v2.benchmark_usable_bars(Ar, "BMK") == 20
+    assert v2.benchmark_usable_bars(Ar, "NOPE") == 0
+    Cov = v2.benchmark_coverage(Ar)
+    assert Cov["tickers"] == 3 and Cov["resolved"] == 1 and Cov["nan"] == 2
+    assert Cov["fallback"] is None and set(Cov["missing"]) == {"BBB", "BMK"}
+
+
 def test_slice_missing_rate_counts_only_test_block(Arena_):
     S = Arena_.tickers["BBB.L"]
     Fold = v2.Fold(index=0, train=(int(S.day[0]), int(S.day[9])), test=(int(S.day[10]), int(S.day[19])))

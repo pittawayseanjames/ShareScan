@@ -284,6 +284,68 @@ def test_main_missing_db_returns_error(tmp_path):
     assert vh.main(["--db", str(tmp_path / "missing.sqlite"), "--tests", "Mom_20", "--out-dir", str(tmp_path / "o"), "--summary-dir", str(tmp_path / "s")]) == 1
 
 
+def _write_cli_db(Path_, Arena_, Benchmarks: dict | None = None) -> None:
+    import sqlite3
+    Conn = sqlite3.connect(Path_)
+    Conn.executescript("""
+        CREATE TABLE tickers (ticker TEXT PRIMARY KEY, name TEXT, category TEXT, currency TEXT, price_unit TEXT,
+            instrument_type TEXT, sector TEXT, benchmark TEXT, peer_group TEXT, excluded INTEGER NOT NULL DEFAULT 0, isin TEXT NOT NULL DEFAULT '');
+        CREATE TABLE bars (ticker TEXT NOT NULL, interval TEXT NOT NULL, ts TEXT NOT NULL, open REAL, high REAL, low REAL, close REAL,
+            volume REAL, price_unit TEXT NOT NULL DEFAULT '', row_codes TEXT NOT NULL DEFAULT '', PRIMARY KEY (ticker, interval, ts));
+    """)
+    for S in Arena_.tickers.values():
+        Bench = (Benchmarks or {}).get(S.ticker, "")
+        Conn.execute("INSERT INTO tickers (ticker, category, currency, instrument_type, benchmark) VALUES (?, 'Equity', ?, 'stock', ?)",
+                     (S.ticker, S.currency, Bench))
+        for I in range(len(S)):
+            Conn.execute("INSERT INTO bars (ticker, interval, ts, open, high, low, close, volume, row_codes) VALUES (?, '1d', ?, ?, ?, ?, ?, 1000, '')",
+                         (S.ticker, to_iso(int(S.day[I])),
+                          float(S.open[I]), float(S.high[I]), float(S.low[I]), float(S.close[I])))
+    Conn.commit()
+    Conn.close()
+
+
+def _cli_args(Db, tmp_path, Tests: str, Extra: list[str] | None = None) -> list[str]:
+    return ["--db", str(Db), "--tests", Tests, "--folds", "3", "--horizon-days", "5",
+            "--sealed-years", "0.1", "--min-train-days", "25", "--horizon", "5", "--min-move", "0.02",
+            "--max-candidates", "2", "--min-events", "5", "--missing-floor", "1.0",
+            "--out-dir", str(tmp_path / "out"), "--summary-dir", str(tmp_path / "sum")] + list(Extra or [])
+
+
+def test_invalid_benchmark_fails_fast_for_benchmark_ids(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Code = vh.main(_cli_args(Db, tmp_path, "W1_Bench_Vol_Percentile", ["--benchmark", "NOPE"]))
+    Err = capsys.readouterr().err
+    assert Code == 2
+    assert "NOPE" in Err and "zero usable bars" in Err
+    assert not (tmp_path / "out").exists()
+
+
+def test_invalid_benchmark_warns_for_non_benchmark_ids(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20", ["--benchmark", "NOPE"]))
+    Cap = capsys.readouterr()
+    assert Code == 0
+    assert "warning:" in Cap.err and "NOPE" in Cap.err
+    assert "benchmark coverage:" in Cap.out and "fallback=--benchmark NOPE" in Cap.out
+
+
+def test_coverage_log_and_atomic_summary(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20", ["--benchmark", "T0"]))
+    Cap = capsys.readouterr()
+    assert Code == 0
+    assert "benchmark coverage: resolved=4/5 nan=1 fallback=--benchmark T0" in Cap.out
+    CovPath = tmp_path / "sum" / "benchmark_coverage.json"
+    Cov = json.loads(CovPath.read_text(encoding="utf-8"))
+    assert Cov["resolved"] == 4 and Cov["nan"] == 1 and Cov["fallback"] == "T0"
+    assert Cov["missing"] == ["T0"]                  # self-benchmark guard
+    assert not list((tmp_path / "sum").glob("*.tmp")) and not list((tmp_path / "out").glob("*.tmp"))
+
+
 def test_main_runs_on_synthetic_db(tmp_path, Arena_):
     import sqlite3
     Db = tmp_path / "t.sqlite"

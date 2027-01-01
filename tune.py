@@ -65,7 +65,10 @@ import tn_events as ev
 import tn_search as vs
 import tn_signals as tsig
 import tn_store as st
-from tn_arena import Arena, Fold, load_snapshot, make_folds
+from tn_arena import (
+    Arena, Fold, benchmark_available, benchmark_coverage, benchmark_usable_bars,
+    load_snapshot, make_folds,
+)
 from tn_events import EventTable, build_events, circular_shift_null, shuffle_null
 from tn_outcomes import Costs
 
@@ -75,6 +78,7 @@ REASON_BUILTIN_UNSUPPORTED = "builtin_unsupported"
 REASON_UNKNOWN_TEST = "unknown_test_id"
 REASON_SIGNAL_ERROR = "signal_error"
 REASON_INSUFFICIENT_EVENTS = "insufficient_events"
+REASON_MISSING_BENCHMARK = "missing_benchmark"
 REASON_MISSING_FLOOR = "missing_floor"
 REASON_CANDIDATE_ERROR = "candidate_error"
 _STOP = threading.Event()
@@ -184,8 +188,14 @@ def signal_legacy(Arena_: Arena, Ticker: str, Pos: int, TestID: str, Params: dic
         "Volume": S.volume[U].astype(float),
     })
     Frame["Ret_1"] = Frame["Close"].pct_change()
-    Frame["Bench_Ret_1"] = 0.0
-    Frame["Bench_Close"] = Frame["Close"]
+    from tn_arena import benchmark_close
+    Bench = benchmark_close(Arena_, Ticker, S.day[U])
+    if Bench is None:
+        Frame["Bench_Close"] = np.full(U.size, np.nan)
+        Frame["Bench_Ret_1"] = np.full(U.size, np.nan)
+    else:
+        Frame["Bench_Close"] = Bench
+        Frame["Bench_Ret_1"] = pd.Series(Bench).pct_change().to_numpy()
     Frame["Trade_Cost"] = Costs().round_trip(S)
     Func = None
     for T in Legacy.REGISTRY:
@@ -350,15 +360,25 @@ def _evaluate_one(Task: tuple[str, str, dict, str]) -> dict:
             Base = float(Events.label[Idx].astype(np.float64).mean()) if Idx.size else 0.0
             Status, Top, Lift, Missing, NScored = _score_signals(Sig, Labels, np.full(Idx.size, Base), TopPct, MinEvents)
             Detail = ""
+            MissingBench = False
             if Status == "no_signal":
-                Detail = f"reason_code={REASON_INSUFFICIENT_EVENTS}: scored {NScored} < min_events {MinEvents}"
+                if NScored == 0 and TestID in tsig.BENCHMARK_IDS and Idx.size:
+                    FoldTickers = {str(T) for T in Events.ticker[Idx]}
+                    MissingBench = not any(benchmark_available(Arena_, T) for T in FoldTickers)
+                if MissingBench:
+                    Code = REASON_MISSING_BENCHMARK
+                    Detail = (f"reason_code={Code}: no usable benchmark series; "
+                              f"scored 0 < min_events {MinEvents}")
+                else:
+                    Code = REASON_INSUFFICIENT_EVENTS
+                    Detail = f"reason_code={Code}: scored {NScored} < min_events {MinEvents}"
             if Missing > MissingFloor and Status == "ok":
                 Status, Top, Lift = "no_signal", None, None
                 Detail = f"reason_code={REASON_MISSING_FLOOR}: missing_rate {Missing:.4f} > {MissingFloor}"
             if NScored == 0:
                 ZeroStreak += 1
                 if ZeroStreak >= 2:
-                    ShortCircuit = (f"reason_code={REASON_INSUFFICIENT_EVENTS}: scored 0 < min_events {MinEvents} "
+                    ShortCircuit = (f"reason_code={Code}: scored 0 < min_events {MinEvents} "
                                     f"(short_circuit_no_signal)")
             else:
                 ZeroStreak = 0
@@ -423,6 +443,13 @@ def _aggregate(TestID: str, Results: list[dict], Cfg: HarnessConfig) -> list[dic
         }
         if Res["error"]:
             Base["detail"] = Res["error"]
+        elif not Good and NoSig:
+            Details = [F.get("detail") or "" for F in NoSig]
+            if any("reason_code=missing_benchmark" in D for D in Details):
+                Base["detail"] = (f"reason_code={REASON_MISSING_BENCHMARK}: "
+                                  "no usable benchmark series")
+            elif any(Details):
+                Base["detail"] = next(D for D in Details if D)
         if Good:
             Scores = [float(F["top_x_avg_score"]) for F in Good]
             Lifts = [float(F["lift"]) for F in Good]
@@ -622,6 +649,13 @@ def candidate_tasks(TestIDs: list[str], Cfg: HarnessConfig, RunID: str, BaseByTe
 
 def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: str | None = None, BaseByTest: dict | None = None) -> dict:
     """Run one harness pass over already loaded data. Returns a report dict."""
+    try:
+        return _run_harness(Arena_, TestIDs, Cfg, RunID=RunID, BaseByTest=BaseByTest)
+    finally:
+        tsig.clear_signal_caches(Arena_.cache_key)
+
+
+def _run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: str | None = None, BaseByTest: dict | None = None) -> dict:
     if Cfg.Mode == "null" and Cfg.Nulls < 1:
         raise ValueError("null mode needs Nulls >= 1")
     # Pre-flight: fail fast on unknown or unsupported IDs before any DB or file work.
@@ -693,6 +727,7 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
         "n_candidates": len(Tasks), "n_result_rows": len(AllResults), "summaries": Summaries,
         "resumed_skipped": ResumeSkipped, "preflight": Pre,
         "registry_coverage": tsig.registry_report()["totals"],
+        "benchmark_coverage": benchmark_coverage(Arena_),
         "partial": Partial, "stopped": bool(_done()), "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
     }
     if Cfg.Mode == "walk":
@@ -741,6 +776,7 @@ def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
     Parser.add_argument("--deadline", type=float, default=None, help="stop after this many seconds, flush partial results")
     Parser.add_argument("--signal-source", choices=("builtin", "legacy"), default="builtin")
     Parser.add_argument("--top-x", type=int, default=10)
+    Parser.add_argument("--benchmark", default=None, help="fallback benchmark ticker for shares with no benchmark")
     Parser.add_argument("--validated-from", default=None, help="ISO date: bars before it are flagged PRE_VALIDATION")
     Parser.add_argument("--start", default=None, help="first bar date (ISO)")
     Parser.add_argument("--end", default=None, help="last bar date (ISO)")
@@ -802,8 +838,28 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(Blocked, indent=2, sort_keys=True))
         return 2
     try:
-        Arena_ = load_snapshot(Args.db, Start=Args.start, End=Args.end, ValidatedFrom=Args.validated_from)
+        Arena_ = load_snapshot(Args.db, Start=Args.start, End=Args.end, ValidatedFrom=Args.validated_from,
+                               BenchmarkTicker=Args.benchmark)
+        if Args.benchmark and str(Args.benchmark).strip():
+            BName = str(Args.benchmark).strip()
+            NBars = benchmark_usable_bars(Arena_, BName)
+            if NBars == 0:
+                Msg = f"--benchmark {BName} has zero usable bars in the loaded snapshot"
+                NeedsBench = [T for T in TestIDs if T in tsig.BENCHMARK_IDS]
+                if NeedsBench:
+                    print(f"error: {Msg}; benchmark-dependent tests requested: {NeedsBench}", file=sys.stderr)
+                    return 2
+                print(f"warning: {Msg}; no benchmark-dependent tests requested, continuing", file=sys.stderr)
+        Cov = benchmark_coverage(Arena_)
+        try:
+            st.atomic_write_json(Path(Cfg.SummaryDir) / "benchmark_coverage.json", Cov)
+        except OSError:
+            pass
+        Fallback = f"--benchmark {Cov['fallback']}" if Cov.get("fallback") else "none"
+        print(f"benchmark coverage: resolved={Cov['resolved']}/{Cov['tickers']} "
+              f"nan={Cov['nan']} fallback={Fallback}")
         Report = run_harness(Arena_, TestIDs, Cfg, RunID=Args.run_id)
+        Report["benchmark_coverage"] = Cov
     except UnsupportedTestError as Exc:
         print(json.dumps({"status": "blocked", "reason_code": Exc.reason_code, "preflight": Exc.detail}, indent=2, sort_keys=True))
         return 2

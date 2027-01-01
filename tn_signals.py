@@ -11,25 +11,30 @@ arena arrays:
     value is the last one known at the anchor bar;
   * the input frame is never mutated; handlers return new Series/arrays.
 
-The frame uses the same placeholder benchmark as the read-only legacy adapter
-in tune.signal_legacy(): Bench_Close = Close and Bench_Ret_1 = 0.0. So the
-benchmark-relative tests reduce to their unbenchmarked form and beta-based
-tests return NaN until a real benchmark series is in the arena.
+Bench_Close and Bench_Ret_1 come from the real benchmark ticker series in the
+arena (the share's benchmark field, or Arena.benchmark_ticker as fallback),
+aligned by trading date with a trailing as-of join (zero lookahead). When no
+usable benchmark exists both columns are NaN; benchmark-relative tests then
+return NaN and are recorded as no_signal, never a fabricated self-benchmark.
 
 Common trailing series (Ret_1, true range, rolling vol, SMA cache, volume,
-zero-return mask) are shared per (arena, ticker). Each per-test series is
-cached per (arena, ticker, test_id, params) with a size cap.
+zero-return mask) are shared per (arena, ticker). Per-test series and frames
+live in bounded LRU caches guarded by a lock. clear_signal_caches() evicts
+entries for one finished arena (or all arenas).
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import threading
+from collections import OrderedDict
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
 import tn_purpose as stp
-from tn_arena import Arena
+from tn_arena import Arena, benchmark_close
 
 NaN = float("nan")
 RANGE_WINDOW = 252
@@ -932,7 +937,7 @@ def h_w1(T, P):
 def h_w1b(T, P):
     Vol_, N = int(P["vol"]), int(P["n"])
     V = T["Bench_Ret_1"].rolling(Vol_).std()
-    return _tail_compare(V, N, "lt")
+    return _tail_compare(V, N, "lt").where(V.notna())
 
 
 def h_ac3(T, P):
@@ -1162,6 +1167,15 @@ SHARED_HANDLER_ALIAS: dict[str, str] = {
     "T3_Close_Location_Weak": "T3_Close_Location",
 }
 
+# IDs whose formula reads Bench_Close or Bench_Ret_1.
+BENCHMARK_FUNCS = (
+    h_rel_mom, h_n2, h_beta, h_o1, h_o2, h_o3, h_o4, h_o5, h_o6,
+    h_o10, h_o13, h_o14, h_o15a, h_o15b, h_o16, h_ab1, h_w1b,
+)
+BENCHMARK_IDS: tuple[str, ...] = tuple(
+    ID for ID, (Func, _Sym) in HANDLERS.items() if Func in BENCHMARK_FUNCS
+)
+
 SUPPORTED_IDS: tuple[str, ...] = tuple(stp.ALL_IDS)
 
 
@@ -1203,15 +1217,32 @@ def registry_report() -> dict:
 # ------------------------------------------------------------ frame cache -----
 
 _LOCK = threading.Lock()
-_FRAMES: dict[tuple, pd.DataFrame] = {}
-_SERIES: dict[tuple, np.ndarray] = {}
-_SERIES_CAP = 4096
+_FRAMES: OrderedDict[tuple, pd.DataFrame] = OrderedDict()
+_SHARED: OrderedDict[tuple, dict] = OrderedDict()
+_SERIES_CACHE: OrderedDict[tuple, np.ndarray] = OrderedDict()
+_MAX_ARENA_CACHES = 32
+_MAX_SERIES_CACHES = 4096
+
+
+def _lru_get(Cache: OrderedDict, Key: tuple):
+    with _LOCK:
+        if Key not in Cache:
+            return None
+        Cache.move_to_end(Key)
+        return Cache[Key]
+
+
+def _lru_put(Cache: OrderedDict, Key: tuple, Val, Cap: int) -> None:
+    with _LOCK:
+        Cache[Key] = Val
+        Cache.move_to_end(Key)
+        while len(Cache) > Cap:
+            Cache.popitem(last=False)
 
 
 def _frame(Arena_: Arena, Ticker: str) -> pd.DataFrame | None:
-    Key = (id(Arena_), Ticker)
-    with _LOCK:
-        Cached = _FRAMES.get(Key)
+    Key = (Arena_.cache_key, Ticker)
+    Cached = _lru_get(_FRAMES, Key)
     if Cached is not None:
         return Cached
     S = Arena_.tickers.get(Ticker)
@@ -1226,20 +1257,23 @@ def _frame(Arena_: Arena, Ticker: str) -> pd.DataFrame | None:
         "Low": S.low[U].astype(float), "Close": Close, "Volume": S.volume[U].astype(float),
     })
     T["Ret_1"] = T["Close"].pct_change()
-    T["Bench_Close"] = T["Close"]
-    T["Bench_Ret_1"] = 0.0
+    Bench = benchmark_close(Arena_, Ticker, S.day[U])
+    if Bench is None:
+        T["Bench_Close"] = np.full(U.size, np.nan)
+        T["Bench_Ret_1"] = np.full(U.size, np.nan)
+    else:
+        T["Bench_Close"] = Bench
+        T["Bench_Ret_1"] = pd.Series(Bench).pct_change().to_numpy()
     from tn_outcomes import Costs
     T["Trade_Cost"] = float(Costs().round_trip(S))
-    with _LOCK:
-        _FRAMES[Key] = T
+    _lru_put(_FRAMES, Key, T, _MAX_ARENA_CACHES)
     return T
 
 
 def shared_series(Arena_: Arena, Ticker: str) -> dict:
     """Common trailing series computed once per ticker (diagnostics and reuse)."""
-    Key = (id(Arena_), Ticker, "__shared__")
-    with _LOCK:
-        Cached = _SERIES.get(Key)
+    Key = (Arena_.cache_key, Ticker)
+    Cached = _lru_get(_SHARED, Key)
     if Cached is not None:
         return Cached
     T = _frame(Arena_, Ticker)
@@ -1252,8 +1286,7 @@ def shared_series(Arena_: Arena, Ticker: str) -> dict:
         "sma_50": _sma(T, 50).to_numpy(dtype=float),
         "zero_return": (T["Ret_1"] == 0).to_numpy(dtype=bool),
     }
-    with _LOCK:
-        _SERIES[Key] = Out
+    _lru_put(_SHARED, Key, Out, _MAX_ARENA_CACHES)
     return Out
 
 
@@ -1263,9 +1296,9 @@ def series_for(Arena_: Arena, Ticker: str, TestID: str, Params: dict) -> np.ndar
     if Entry is None:
         return None
     P = {str(K): int(V) for K, V in sorted((Params or {}).items())}
-    Key = (id(Arena_), Ticker, TestID, tuple(P.items()))
-    with _LOCK:
-        Cached = _SERIES.get(Key)
+    ParamsHash = hashlib.sha256(json.dumps(P, sort_keys=True).encode("utf-8")).hexdigest()
+    Key = (Arena_.cache_key, Ticker, TestID, ParamsHash)
+    Cached = _lru_get(_SERIES_CACHE, Key)
     if Cached is not None:
         return Cached
     T = _frame(Arena_, Ticker)
@@ -1279,10 +1312,7 @@ def series_for(Arena_: Arena, Ticker: str, TestID: str, Params: dict) -> np.ndar
     Arr = np.asarray(Val, dtype=float)
     if Arr.size != T.shape[0]:
         return None
-    with _LOCK:
-        if len(_SERIES) > _SERIES_CAP:
-            _SERIES.clear()
-        _SERIES[Key] = Arr
+    _lru_put(_SERIES_CACHE, Key, Arr, _MAX_SERIES_CACHES)
     return Arr
 
 
@@ -1303,7 +1333,18 @@ def signal_at(Arena_: Arena, Ticker: str, Pos: int, TestID: str, Params: dict) -
     return V if np.isfinite(V) else NaN
 
 
-def clear_cache() -> None:
+def clear_signal_caches(cache_key: str | None = None) -> None:
+    """Evict cached frames/series for one arena key, or all arenas when None."""
     with _LOCK:
-        _FRAMES.clear()
-        _SERIES.clear()
+        if cache_key is None:
+            _FRAMES.clear()
+            _SHARED.clear()
+            _SERIES_CACHE.clear()
+            return
+        for Cache in (_FRAMES, _SHARED, _SERIES_CACHE):
+            for Key in [K for K in Cache if K and K[0] == cache_key]:
+                del Cache[Key]
+
+
+def clear_cache() -> None:
+    clear_signal_caches()

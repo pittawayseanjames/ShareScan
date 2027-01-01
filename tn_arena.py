@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import sqlite3
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -128,6 +129,8 @@ class Arena:
     validated_from: int | None = None      # day number; None = no pre-validation era
     delist_gap_days: int = 21
     source: str = ""
+    benchmark_ticker: str | None = None    # optional fallback benchmark ticker
+    cache_key: str = field(default_factory=lambda: uuid.uuid4().hex, repr=False, compare=False)
 
     @property
     def last_day(self) -> int:
@@ -155,6 +158,86 @@ def report_eras(S: TickerSeries) -> tuple[int, ...]:
     return tuple(sorted(set(int(E) for E in S.era.tolist())))
 
 
+def benchmark_name(Arena_: Arena, Ticker: str) -> str | None:
+    """Benchmark ticker for one share, or None when there is no usable benchmark.
+
+    The share's own benchmark field is used first. When it is blank, equal to the
+    share, or not loaded in the arena, Arena_.benchmark_ticker is the fallback.
+    The benchmark must be another loaded ticker; a share never benchmarks itself.
+    """
+    S = Arena_.tickers.get(Ticker)
+    Name = (S.benchmark or "").strip() if S is not None else ""
+    if Name and Name != Ticker and Name in Arena_.tickers:
+        return Name
+    Default = (Arena_.benchmark_ticker or "").strip()
+    if Default and Default != Ticker and Default in Arena_.tickers:
+        return Default
+    return None
+
+
+def benchmark_close(Arena_: Arena, Ticker: str, Days: np.ndarray) -> np.ndarray | None:
+    """Trailing as-of benchmark close on each given day, or None when unavailable.
+
+    For each day, the value is the close of the last usable benchmark bar on or
+    before that day (never a later bar). Days before the first benchmark bar get
+    NaN. Returns None when the share has no benchmark in the arena or the
+    benchmark has no usable close at all.
+    """
+    Name = benchmark_name(Arena_, Ticker)
+    if Name is None:
+        return None
+    S = Arena_.tickers[Name]
+    Ok = S.usable & np.isfinite(S.close) & (S.close > 0)
+    if not bool(Ok.any()):
+        return None
+    BDay = S.day[Ok]
+    BClose = S.close[Ok].astype(float)
+    Query = np.asarray(Days, dtype=np.int64)
+    Idx = np.searchsorted(BDay, Query, side="right") - 1
+    Out = np.full(Query.size, np.nan)
+    Has = Idx >= 0
+    Out[Has] = BClose[Idx[Has]]
+    return Out if bool(np.isfinite(Out).any()) else None
+
+
+def benchmark_available(Arena_: Arena, Ticker: str) -> bool:
+    """True when the share resolves a benchmark ticker with at least one usable close."""
+    Name = benchmark_name(Arena_, Ticker)
+    if Name is None:
+        return False
+    S = Arena_.tickers[Name]
+    return bool((S.usable & np.isfinite(S.close) & (S.close > 0)).any())
+
+
+def benchmark_usable_bars(Arena_: Arena, Name: str) -> int:
+    """Count usable bars of one ticker (0 when the ticker is not loaded)."""
+    S = Arena_.tickers.get(str(Name or "").strip())
+    if S is None:
+        return 0
+    Ok = S.usable & np.isfinite(S.close) & (S.close > 0)
+    return int(Ok.sum())
+
+
+def benchmark_coverage(Arena_: Arena) -> dict:
+    """How many loaded tickers resolve a usable benchmark vs fall back to NaN."""
+    Missing: list[str] = []
+    Resolved = 0
+    for T in sorted(Arena_.tickers):
+        if benchmark_available(Arena_, T):
+            Resolved += 1
+        else:
+            Missing.append(T)
+    Total = len(Arena_.tickers)
+    return {
+        "schema": "sharescan_v2_benchmark_coverage_v1",
+        "tickers": Total,
+        "resolved": Resolved,
+        "nan": Total - Resolved,
+        "missing": Missing,
+        "fallback": (Arena_.benchmark_ticker or None),
+    }
+
+
 def load_snapshot(
     DbPath: str | Path,
     Start: str | None = None,
@@ -162,6 +245,7 @@ def load_snapshot(
     Tickers: list[str] | None = None,
     ValidatedFrom: str | None = None,
     DelistGapDays: int = 21,
+    BenchmarkTicker: str | None = None,
 ) -> Arena:
     """Read the daily bars once from a read-only SQLite file, then close it.
 
@@ -188,9 +272,18 @@ def load_snapshot(
             Sql += " AND ts <= ?"
             Args.append(to_iso(to_day(End)))
         if Tickers:
-            Marks = ",".join("?" for _ in Tickers)
+            LoadSet = set(Tickers)
+            for T in Tickers:
+                M = Meta.get(T)
+                B = (M["benchmark"] or "").strip() if M else ""
+                if B and B != T:
+                    LoadSet.add(B)
+            if BenchmarkTicker:
+                LoadSet.add(str(BenchmarkTicker).strip())
+            LoadList = sorted(LoadSet)
+            Marks = ",".join("?" for _ in LoadList)
             Sql += f" AND ticker IN ({Marks})"
-            Args.extend(Tickers)
+            Args.extend(LoadList)
         Sql += " ORDER BY ticker, ts"
         Rows = Conn.execute(Sql, Args).fetchall()
     finally:
@@ -198,13 +291,21 @@ def load_snapshot(
 
     ValidatedDay = to_day(ValidatedFrom) if ValidatedFrom else None
     Wanted = set(Tickers) if Tickers else None
+    # Benchmark tickers are needed even when excluded or outside the Tickers list.
+    BenchNames: set[str] = set()
+    for T, M in Meta.items():
+        B = (M["benchmark"] or "").strip()
+        if B and B != T and (Wanted is None or T in Wanted):
+            BenchNames.add(B)
+    if BenchmarkTicker:
+        BenchNames.add(str(BenchmarkTicker).strip())
 
     Buckets: dict[str, list[sqlite3.Row]] = {}
     for R in Rows:
         T = R["ticker"]
-        if Meta and T in Meta and int(Meta[T]["excluded"] or 0) == 1:
+        if Wanted is not None and T not in Wanted and T not in BenchNames:
             continue
-        if Wanted is not None and T not in Wanted:
+        if Meta and T in Meta and int(Meta[T]["excluded"] or 0) == 1 and T not in BenchNames:
             continue
         Buckets.setdefault(T, []).append(R)
 
@@ -259,7 +360,8 @@ def load_snapshot(
         if len(S) and LastDay and (LastDay - int(S.day[-1])) > DelistGapDays:
             S.right_censored[-1] = True
 
-    return Arena(dates=Dates, tickers=Built, validated_from=ValidatedDay, delist_gap_days=DelistGapDays, source=str(Path_))
+    return Arena(dates=Dates, tickers=Built, validated_from=ValidatedDay, delist_gap_days=DelistGapDays,
+                 source=str(Path_), benchmark_ticker=BenchmarkTicker)
 
 
 # ----------------------------------------------------------- folds / slices ---
