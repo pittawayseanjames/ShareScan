@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from v2 import v2_eval as ve
+import v2_eval as ve
 
 
 def _dates(Count: int, Start: dt.date = dt.date(2020, 1, 1)) -> list[dt.date]:

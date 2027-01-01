@@ -7,11 +7,11 @@ import json
 import numpy as np
 import pytest
 
-from v2 import v2_harness as vh
-from v2 import v2_store as st
-from v2.v2_arena import Arena, TickerSeries, to_iso
-from v2.v2_events import EventTable, build_events
-from v2.v2_outcomes import Costs
+import v2_harness as vh
+import v2_store as st
+from v2_arena import Arena, TickerSeries, to_iso
+from v2_events import EventTable, build_events
+from v2_outcomes import Costs
 
 
 def _days(Count: int, Start: dt.date = dt.date(2010, 1, 1)) -> np.ndarray:

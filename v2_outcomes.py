@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from v2.v2_arena import Arena, TickerSeries
+from v2_arena import Arena, TickerSeries
 
 FUND_WORDS = ("etf", "etc", "fund", "trust", "closed-end", "investment")
 

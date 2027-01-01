@@ -31,8 +31,8 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from v2.v2_arena import Arena, TickerSeries, era_of_year
-from v2.v2_outcomes import Costs, compute_outcome
+from v2_arena import Arena, TickerSeries, era_of_year
+from v2_outcomes import Costs, compute_outcome
 
 GOOD = 1
 FLAT = 0

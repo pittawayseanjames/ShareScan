@@ -7,7 +7,7 @@ import sqlite3
 import numpy as np
 import pytest
 
-from v2 import v2_arena as v2
+import v2_arena as v2
 
 
 SCHEMA = """

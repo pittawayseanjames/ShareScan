@@ -6,8 +6,8 @@ import json
 
 import numpy as np
 
-from v2 import v2_sensitivity as sens
-from v2.v2_arena import Arena, TickerSeries
+import v2_sensitivity as sens
+from v2_arena import Arena, TickerSeries
 
 
 def _arena() -> Arena:

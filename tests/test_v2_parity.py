@@ -1,14 +1,14 @@
 """Step 0 parity guard: V2 registry metadata must match legacy scan_tests.py exactly.
 
 Legacy files are read only here; nothing writes to them.
-Run from the project root:  python -m pytest v2/tests -q
+Run from the project root:  python -m pytest tests -q
 """
 from __future__ import annotations
 
 import pytest
 
 import scan_tests as Legacy
-from v2 import scan_test_purpose as stp
+import v2_purpose as stp
 
 
 def _legacy_ids():

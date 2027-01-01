@@ -60,13 +60,13 @@ from pathlib import Path
 
 import numpy as np
 
-from v2 import scan_test_purpose as stp
-from v2 import v2_events as ev
-from v2 import v2_search as vs
-from v2 import v2_store as st
-from v2.v2_arena import Arena, Fold, load_snapshot, make_folds
-from v2.v2_events import EventTable, build_events, circular_shift_null, shuffle_null
-from v2.v2_outcomes import Costs
+import v2_purpose as stp
+import v2_events as ev
+import v2_search as vs
+import v2_store as st
+from v2_arena import Arena, Fold, load_snapshot, make_folds
+from v2_events import EventTable, build_events, circular_shift_null, shuffle_null
+from v2_outcomes import Costs
 
 BUILTIN_TESTS = ("Mom_20", "Rel_Mom_60", "Drawdown_252", "Range_Pos_252", "Vol_Ratio", "Dist_SMA_50", "ATR_Pct")
 # Explicit reason codes recorded in the evidence detail (never a silent drop).

@@ -28,7 +28,7 @@ import json
 
 import numpy as np
 
-from v2 import scan_test_purpose as stp
+import v2_purpose as stp
 
 # Frozen copy of the registry windows (TestID -> {window: default}).
 WINDOW_DEFAULTS: dict[str, dict[str, int]] = {

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from v2 import v2_search as vs
+import v2_search as vs
 
 
 def test_tpe_search_returns_valid_candidates():

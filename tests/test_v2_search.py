@@ -4,8 +4,8 @@ from __future__ import annotations
 import pytest
 
 import scan_tests as Legacy
-from v2 import scan_test_purpose as stp
-from v2 import v2_search as vs
+import v2_purpose as stp
+import v2_search as vs
 
 
 def test_window_defaults_match_legacy_registry_exactly():

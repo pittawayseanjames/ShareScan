@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from v2 import v2_store as st
+import v2_store as st
 
 
 # ------------------------------------------------------------- atomic --------

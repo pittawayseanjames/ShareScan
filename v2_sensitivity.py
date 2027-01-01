@@ -26,9 +26,9 @@ from pathlib import Path
 
 import numpy as np
 
-from v2 import v2_eval as ve
-from v2 import v2_harness as vh
-from v2.v2_arena import Arena, TickerSeries, load_snapshot
+import v2_eval as ve
+import v2_harness as vh
+from v2_arena import Arena, TickerSeries, load_snapshot
 
 DEFAULT_DB = "database/datalayer.sqlite"
 BLOCKED_REASON = "database_absent"
@@ -209,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"schema": SENSITIVITY_SCHEMA, "sensitivity": Gate}, indent=2, sort_keys=True))
         return 2
     if not Args.tests.strip():
-        from v2 import scan_test_purpose as stp
+        import v2_purpose as stp
         Tests = list(stp.SCORED_IDS)
     else:
         Tests = [T.strip() for T in Args.tests.split(",") if T.strip()]
