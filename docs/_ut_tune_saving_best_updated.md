@@ -1,7 +1,16 @@
 # Historical parameter tuning (`ut_tune.py --segments`)
 
 Historical segments are exploratory parameter searches over data ending no later than
-31 December 2018. By default they only write a JSON report. Add `--auto-save-as` to create a new profile containing confirmed improvements.
+31 December 2018. By default they only write a JSON report. Two flags can save a new profile:
+
+- `--auto-save-as NAME` requires a confirmation period (`--train-years`, with or without
+  `--confirm-years`). It saves one combined profile containing only confirmed improvements.
+- `--save-best-as NAME` is only for runs without `--train-years` and `--confirm-years`.
+  It saves a provisional profile containing the selection winners that beat the current value
+  by more than the bootstrap standard error.
+
+You cannot use both flags in one run. A saved profile is never made the default, and the frozen
+source database is never changed.
 
 ## Candidate spacing and search width
 
@@ -156,6 +165,23 @@ exploratory and deliberately does not combine independent winners into a profile
 single-parameter search for each parameter you want to save. Each saved profile is based on
 the starting profile, so separate runs produce separate candidate profiles; they do not
 silently accumulate changes from earlier runs.
+
+### Save provisionally from an exploratory `--segments` run
+
+Use `--save-best-as` only for a run without `--train-years` and `--confirm-years`. This run has
+no confirmation period. The flag saves a new provisional profile with the selection winners
+that passed the selection gate (mean selection delta greater than its bootstrap standard
+error). If several fold winners qualify for one parameter, it keeps the value with the highest
+mean selection delta. If nothing qualifies, no profile is created. The supplied profile name
+must be new.
+
+The report records the result in `best_saved_profile` and marks the saved values as
+provisional. These values are not confirmed on a separate period. To keep settings that did not
+qualify, and to carry the results into the next stage, use `--auto-save-as` with a confirmation
+period as shown below instead.
+
+Do not add `--train-years` or `--confirm-years` when you use `--save-best-as`; the command
+returns an error in that case. Do not use both save flags in one run.
 
 ### Automatically carry confirmed improvements from `--segments`
 

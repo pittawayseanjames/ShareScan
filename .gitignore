@@ -9,3 +9,6 @@ download.lock.guard
 *.db
 .env
 .env.*
+v2_out/
+v2_summary/
+*.tmp
