@@ -74,6 +74,7 @@ import v2_events as ev
 import v2_search as vs
 import v2_signals as tsig
 import v2_store as st
+import v2_tuning as vt
 from v2_arena import (
     Arena, Fold, benchmark_available, benchmark_close, benchmark_coverage, load_snapshot, make_folds,
 )
@@ -92,6 +93,7 @@ REASON_MISSING_BENCHMARK = "missing_benchmark"
 REASON_MISSING_FLOOR = "missing_floor"
 REASON_CANDIDATE_ERROR = "candidate_error"
 _STOP = threading.Event()
+_ABORT_REASON = ""
 
 
 @dataclass(frozen=True)
@@ -130,6 +132,14 @@ class HarnessConfig:
     BeamTopK: int = 0                  # 0 = single pass; > 0 = two-stage beam
     BeamBufFrac: float = 0.15
     BeamMinSep: float = 0.15
+    # Tuning database / event cache / fake-data switches (empty TuningDb = disabled).
+    TuningDb: str = ""
+    FrozenDb: str = "database/datalayer_frozen.sqlite"
+    RecloneTuningDb: bool = False
+    RebuildEvents: bool = False
+    RerunFailed: bool = False
+    FakedataEnabled: bool = False
+    FakedataSeed: int = 0
 
     def __post_init__(self) -> None:
         if self.Mode not in ("eval", "walk", "plateau", "null"):
@@ -670,21 +680,126 @@ def candidate_tasks(
     return Tasks
 
 
-def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: str | None = None, BaseByTest: dict | None = None) -> dict:
+def _open_tuning_ctx(Arena_: Arena, Cfg: HarnessConfig, RunID: str, Version: str) -> dict | None:
+    """Open/clone the tuning DB, verify the event cache and start a tune_runs row."""
+    if not Cfg.TuningDb:
+        return None
+    Target = Path(Cfg.TuningDb)
+    Frozen = Path(Cfg.FrozenDb)
+    vt.ensure_tuning_db(Target, Frozen, Reclone=Cfg.RecloneTuningDb)
+    Conn = vt.connect_tuning(Target)
+    vt.ensure_schema(Conn)
+    SourceFp = vt.source_db_fingerprint(Frozen if Frozen.is_file() else Arena_.source)
+    Config = Cfg.event_config()
+    ConfigJson = json.dumps(vt._jsonable(Config), sort_keys=True, separators=(",", ":"))
+    ConfigHash = vt.events_config_hash(
+        Config, fakedata_enabled=Cfg.FakedataEnabled, fakedata_seed=Cfg.FakedataSeed,
+        source_fingerprint=SourceFp,
+    )
+    Events, CacheInfo = vt.ensure_event_cache(
+        Conn, ConfigHash, Config, lambda: build_events(Arena_, Config), ConfigJson=ConfigJson,
+        SourceFingerprint=SourceFp, FakedataEnabled=Cfg.FakedataEnabled, FakedataSeed=Cfg.FakedataSeed,
+        Rebuild=Cfg.RebuildEvents,
+    )
+    vt.start_run(Conn, RunID, ConfigHash, Cfg.Mode, Cfg.SignalSource, Version,
+                 Cfg.FakedataEnabled, Cfg.FakedataSeed, CliArgs={"config": asdict(Cfg)})
+    Done = vt.resume_done_hashes(
+        Conn, ConfigHash, Cfg.SignalSource, Version, Cfg.FakedataEnabled, Cfg.FakedataSeed,
+        RerunFailed=Cfg.RerunFailed,
+    )
+    return {"conn": Conn, "path": str(Target), "config_hash": ConfigHash, "events": Events,
+            "cache": CacheInfo, "done_hashes": Done, "source_fingerprint": SourceFp}
+
+
+def _write_tuning_summary(Cfg: HarnessConfig, RunID: str, Tuning: dict, Report: dict | None,
+                          Partial: bool, AbortReason: str, Status: str) -> str:
+    """Atomically write a compact run JSON summary (in the finally block)."""
+    Path_ = Path(Cfg.SummaryDir) / f"run_{RunID}_summary.json"
+    Summary = {
+        "schema": "sharescan_v2_run_summary_1", "run_id": RunID, "created_utc": st.utc_now(),
+        "config_hash": Tuning.get("config_hash", ""), "partial": bool(Partial),
+        "abort_reason": str(AbortReason), "status": str(Status),
+        "event_cache": dict(Tuning.get("cache") or {}),
+        "n_candidates": (Report or {}).get("n_candidates", 0),
+        "resumed_candidates": (Report or {}).get("resumed_candidates", 0),
+        "tests": (Report or {}).get("tests", []),
+        "summaries": (Report or {}).get("summaries", []),
+    }
+    st.atomic_write_json(Path_, Summary)
+    return str(Path_)
+
+
+def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: str | None = None,
+                BaseByTest: dict | None = None) -> dict:
     """Run one harness pass over already loaded data. Returns a report dict.
 
     With BeamTopK == 0 the pass is single-stage. With BeamTopK > 0 the pass is
     two-stage: Stage 1 (global candidates) ranked by stability_score, then
     Stage 2 local neighbors around up to BeamTopK diverse Stage-1 seeds. Total
     candidates stay within MaxCandidates.
+
+    When TuningDb is set the run also uses the tuning sidecar: on-demand clone,
+    config-keyed event cache, provenance-safe resume, tune_scores rows and an
+    atomic partial/abort summary written in the finally block. No promotion
+    ever runs automatically.
     """
+    RunID = RunID or st.utc_now().replace(":", "").replace("-", "")
+    Tuning = None
+    Report: dict | None = None
+    Partial = False
+    AbortReason = ""
+    Status = "complete"
+    try:
+        try:
+            if Cfg.TuningDb:
+                Version = SIGNAL_ENGINE_VERSION.get(Cfg.SignalSource, Cfg.SignalSource)
+                Tuning = _open_tuning_ctx(Arena_, Cfg, RunID, Version)
+            Report = _run_harness_inner(Arena_, TestIDs, Cfg, RunID, BaseByTest, Tuning)
+            Partial = bool(Report.get("partial"))
+            AbortReason = str(Report.get("abort_reason", ""))
+            Status = "aborted" if Partial else "complete"
+        except KeyboardInterrupt:
+            Partial = True
+            AbortReason = "keyboard_interrupt"
+            Status = "aborted"
+            Report = _partial_report(RunID, Cfg, TestIDs, AbortReason)
+        except BaseException as Exc:
+            Partial = True
+            AbortReason = f"error: {type(Exc).__name__}: {Exc}"
+            Status = "failed"
+            raise
+        return Report
+    finally:
+        if Tuning is not None:
+            try:
+                SummaryPath = _write_tuning_summary(Cfg, RunID, Tuning, Report, Partial, AbortReason, Status)
+                vt.finish_run(Tuning["conn"], RunID, Status, Partial, AbortReason, SummaryPath)
+            except Exception:
+                pass
+            finally:
+                try:
+                    Tuning["conn"].close()
+                except Exception:
+                    pass
+
+
+def _partial_report(RunID: str, Cfg: HarnessConfig, TestIDs: list[str], AbortReason: str) -> dict:
+    return {
+        "run_id": RunID, "mode": Cfg.Mode, "tests": list(TestIDs), "folds": [], "n_candidates": 0,
+        "n_result_rows": 0, "summaries": [], "partial": True, "stopped": True,
+        "abort_reason": AbortReason, "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
+        "resumed_candidates": 0,
+    }
+
+
+def _run_harness_inner(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: str,
+                       BaseByTest: dict | None, Tuning: dict | None) -> dict:
     if Cfg.Mode == "null" and Cfg.Nulls < 1:
         raise ValueError("null mode needs Nulls >= 1")
     for TestID in TestIDs:
         if TestID not in stp.PURPOSE_BY_ID:
             raise KeyError(f"unknown test id: {TestID}")
-    RunID = RunID or st.utc_now().replace(":", "").replace("-", "")
-    Events = build_events(Arena_, Cfg.event_config())
+    Events = Tuning["events"] if Tuning is not None else build_events(Arena_, Cfg.event_config())
     Folds = make_folds(Arena_.dates, NFolds=Cfg.NFolds, HorizonDays=Cfg.HorizonDays,
                        EmbargoDays=Cfg.EmbargoDays, SealedYears=Cfg.SealedYears, MinTrainDays=Cfg.MinTrainDays)
     Store = st.V2Store(Cfg.OutDir)
@@ -717,20 +832,33 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
     AllResults: list[dict] = []
     Summaries: list[str] = []
     Partial = False
+    AbortReason = ""
+    ResumedCount = 0
     CumulativeTrials = 0
     HitBoundByTest: dict[str, dict] = {}
     DeadlineMono = (time.monotonic() + Cfg.DeadlineSec) if Cfg.DeadlineSec else None
+
+    def _resume_filter(Tasks: list[tuple[str, str, dict, str]]) -> list[tuple[str, str, dict, str]]:
+        if Tuning is None or not Tuning.get("done_hashes"):
+            return Tasks
+        Done = Tuning["done_hashes"]
+        Keep = [T for T in Tasks if T[1] not in Done]
+        return Keep
+
     for TestID in TestIDs:
         if _done() or (DeadlineMono is not None and time.monotonic() > DeadlineMono):
             Partial = True
+            AbortReason = _ABORT_REASON or ("stopped" if _done() else "deadline")
             break
         Base = (BaseByTest or {}).get(TestID)
         HitBound = False
         HitWindows: list[str] = []
         if Beam:
             # ---- Stage 1: global candidates, ranked by stability score ----
-            S1Tasks = candidate_tasks([TestID], Cfg, RunID, BaseByTest, BoundsByName=Bounds,
-                                      Stage="stage1_global", MaxCandidates=Stage1N)
+            S1TasksAll = candidate_tasks([TestID], Cfg, RunID, BaseByTest, BoundsByName=Bounds,
+                                         Stage="stage1_global", MaxCandidates=Stage1N)
+            S1Tasks = _resume_filter(S1TasksAll)
+            ResumedCount += len(S1TasksAll) - len(S1Tasks)
             S1Results = run_candidates(Arena_, Events, Folds, S1Tasks, Cfg, DeadlineMono,
                                        Stage="stage1_global", BoundsFingerprint=Fp)
             S1Rows = add_plateau(_aggregate(TestID, S1Results, Cfg))
@@ -752,7 +880,7 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
                 Best1Params = FallbackParams
                 Known1 = {Res["candidate_hash"] for Res in S1Results}
                 FBHash = _task_hash(Cfg, TestID, FallbackParams)
-                if FBHash not in Known1:
+                if FBHash not in Known1 and not _resume_filter([(TestID, FBHash, FallbackParams, RunID)]) == []:
                     FBResults = run_candidates(Arena_, Events, Folds,
                                                [(TestID, FBHash, FallbackParams, RunID)], Cfg, DeadlineMono,
                                                Stage="stage1_global", BoundsFingerprint=Fp)
@@ -780,16 +908,22 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
                         continue
                     Known.add(H)
                     S2Tasks.append((TestID, H, P, RunID))
+                S2All = list(S2Tasks)
+                S2Tasks = _resume_filter(S2Tasks)
+                ResumedCount += len(S2All) - len(S2Tasks)
             S2Results = run_candidates(Arena_, Events, Folds, S2Tasks, Cfg, DeadlineMono,
                                        Stage="stage2_beam", BoundsFingerprint=Fp) if S2Tasks else []
             Results = S1Results + S2Results
         else:
-            MyTasks = candidate_tasks([TestID], Cfg, RunID, BaseByTest, BoundsByName=Bounds,
-                                      Stage="stage1_global", MaxCandidates=Cfg.MaxCandidates)
+            MyTasksAll = candidate_tasks([TestID], Cfg, RunID, BaseByTest, BoundsByName=Bounds,
+                                         Stage="stage1_global", MaxCandidates=Cfg.MaxCandidates)
+            MyTasks = _resume_filter(MyTasksAll)
+            ResumedCount += len(MyTasksAll) - len(MyTasks)
             Results = run_candidates(Arena_, Events, Folds, MyTasks, Cfg, DeadlineMono,
                                      Stage="stage1_global", BoundsFingerprint=Fp)
         if _done() or (DeadlineMono is not None and time.monotonic() > DeadlineMono):
             Partial = True
+            AbortReason = _ABORT_REASON or ("stopped" if _done() else "deadline")
         CumulativeTrials += len(Results)
         AllResults.extend(Results)
         Rows = _aggregate(TestID, Results, Cfg)
@@ -800,6 +934,19 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
             HitWindows = hit_bound_windows(TestID, RankedAll[0]["params"], Bounds)
             HitBound = bool(HitWindows)
         HitBoundByTest[TestID] = {"hit_bound": HitBound, "hit_bound_windows": HitWindows}
+        if Tuning is not None:
+            ScoreRows = []
+            for Res in Results:
+                for F in Res["folds"]:
+                    ScoreRows.append({
+                        "test_id": TestID, "candidate_hash": Res["candidate_hash"], "params": Res["params"],
+                        "fold": F.get("fold"), "status": F["status"],
+                        "top_x_avg_score": F.get("top_x_avg_score"), "peak_score": F.get("peak_score"),
+                        "lift": F.get("lift"), "missing_rate": F.get("missing_rate"),
+                        "null_p": F.get("null_p"), "hit_bound": HitBound,
+                        "detail": (F.get("detail") or Res.get("error") or ""),
+                    })
+            vt.record_scores(Tuning["conn"], RunID, ScoreRows)
         # evidence: one row per (candidate, fold) trial, failures and no-signal included
         Records = []
         for Res in Results:
@@ -833,13 +980,16 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
             Path_ = st.write_topx(SummaryDir, TestID, Ranked, TopX=Cfg.TopX, Score="top_x_avg_score",
                                   IncludeUnscored=True, Meta=Meta)
             Summaries.append(Path_.name)
-    RunMeta.update({"partial": Partial, "cumulative_trials": CumulativeTrials})
+    RunMeta.update({"partial": Partial, "cumulative_trials": CumulativeTrials, "abort_reason": AbortReason})
     Store.finish_run(RunID, Detail=RunMeta)
     Report = {
         "run_id": RunID, "mode": Cfg.Mode, "tests": list(TestIDs), "folds": [{"index": F.index, "train": list(F.train), "test": list(F.test),
                                                                               "purge_days": F.purge_days, "embargo_days": F.embargo_days} for F in Folds],
         "n_candidates": CumulativeTrials, "n_result_rows": len(AllResults), "summaries": Summaries,
-        "partial": Partial, "stopped": bool(_done()), "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
+        "partial": Partial, "stopped": bool(_done()) or bool(AbortReason), "abort_reason": AbortReason,
+        "resumed_candidates": ResumedCount,
+        "event_cache": dict(Tuning.get("cache") or {}) if Tuning is not None else {},
+        "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
         "signal_source": Cfg.SignalSource, "signal_engine_version": Version,
         "info_excluded": sorted(T for T in TestIDs if T in stp.INFO_IDS),
         "benchmark_coverage": benchmark_coverage(Arena_),
@@ -864,7 +1014,7 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
 # ------------------------------------------------------------ CLI -----------
 
 def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
-    Parser.add_argument("--db", required=True, help="SQLite database file (opened read-only)")
+    Parser.add_argument("--db", default=None, help="SQLite database file (opened read-only); not needed with --report")
     Parser.add_argument("--tests", default="", help="comma-separated registry test IDs (default: all 99 scored tests)")
     Parser.add_argument("--all", action="store_true", help="run all 99 scored tests")
     Parser.add_argument("--out-dir", default="v2_out", help="V2 output folder: evidence.jsonl, v2_store.sqlite")
@@ -905,6 +1055,17 @@ def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
     Parser.add_argument("--beam-top-k", type=int, default=0, help="0 = single pass; > 0 = two-stage beam search")
     Parser.add_argument("--beam-buf-frac", type=float, default=0.15, help="Stage-2 neighbor buffer as a share of the window range")
     Parser.add_argument("--beam-min-sep", type=float, default=0.15, help="minimum normalized seed separation for Stage-2 beams")
+    Parser.add_argument("--tuning-db", default=None, help=f"tuning sidecar database (default: database/{vt.TUNING_DB_NAME} when the frozen snapshot exists)")
+    Parser.add_argument("--frozen-db", default="database/datalayer_frozen.sqlite", help="frozen snapshot cloned on demand")
+    Parser.add_argument("--reclone-tuning-db", action="store_true", help="reclone the frozen snapshot into the tuning database")
+    Parser.add_argument("--rebuild-events", action="store_true", help="rebuild the cached event table for this config_hash")
+    Parser.add_argument("--rerun-failed", action="store_true", help="do not skip failed rows on resume")
+    Parser.add_argument("--fake", action="store_true", help="enable fake-data mode (tracked in config_hash)")
+    Parser.add_argument("--fake-seed", type=int, default=0, help="seed for fake-data mode")
+    Parser.add_argument("--report", action="store_true", help="write a JSON report from tune_runs + tune_scores without running")
+    Parser.add_argument("--report-out", default="", help="report path (default: print to stdout)")
+    Parser.add_argument("--only-best", action="store_true", help="report: keep only the best gated candidate per test")
+    Parser.add_argument("--beats-default", action="store_true", help="report: keep only candidates that beat the default baseline")
 
 
 def _window_bound_arg(Text: str) -> tuple[str, tuple[int, int]]:
@@ -934,6 +1095,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def config_from_args(Args: argparse.Namespace) -> HarnessConfig:
+    TuningDb = getattr(Args, "tuning_db", None)
+    if TuningDb is None:
+        TuningDb = f"database/{vt.TUNING_DB_NAME}" if Path(getattr(Args, "frozen_db", "database/datalayer_frozen.sqlite")).is_file() else ""
     return HarnessConfig(
         OutDir=Args.out_dir, SummaryDir=Args.summary_dir, Mode=Args.mode, NFolds=Args.folds,
         HorizonDays=Args.horizon_days, EmbargoDays=Args.embargo_days, SealedYears=Args.sealed_years,
@@ -947,12 +1111,21 @@ def config_from_args(Args: argparse.Namespace) -> HarnessConfig:
         BeamTopK=int(getattr(Args, "beam_top_k", 0) or 0),
         BeamBufFrac=float(getattr(Args, "beam_buf_frac", 0.15)),
         BeamMinSep=float(getattr(Args, "beam_min_sep", 0.15)),
+        TuningDb=str(TuningDb),
+        FrozenDb=str(getattr(Args, "frozen_db", "database/datalayer_frozen.sqlite")),
+        RecloneTuningDb=bool(getattr(Args, "reclone_tuning_db", False)),
+        RebuildEvents=bool(getattr(Args, "rebuild_events", False)),
+        RerunFailed=bool(getattr(Args, "rerun_failed", False)),
+        FakedataEnabled=bool(getattr(Args, "fake", False)),
+        FakedataSeed=int(getattr(Args, "fake_seed", 0) or 0),
     )
 
 
 def _install_signals() -> None:
     def Handler(Signum, Frame):
+        global _ABORT_REASON
         _STOP.set()
+        _ABORT_REASON = "sigint" if Signum == getattr(signal, "SIGINT", None) else "sigterm"
     for Sig in (getattr(signal, "SIGINT", None), getattr(signal, "SIGTERM", None)):
         if Sig is not None:
             try:
@@ -962,10 +1135,38 @@ def _install_signals() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global _ABORT_REASON
     Args = parse_args(argv)
     _STOP.clear()
+    _ABORT_REASON = ""
     _install_signals()
     Cfg = config_from_args(Args)
+    if Args.report:
+        Target = Args.tuning_db or f"database/{vt.TUNING_DB_NAME}"
+        try:
+            Conn = vt.connect_tuning(Target)
+        except (OSError, ValueError) as Exc:
+            print(f"error: {Exc}", file=sys.stderr)
+            return 2
+        try:
+            vt.ensure_schema(Conn)
+            if Args.report_out:
+                Report = vt.write_run_report(Conn, Args.run_id, Args.report_out, OnlyBest=Args.only_best,
+                                             BeatsDefault=Args.beats_default, MissingFloor=Args.missing_floor)
+                print(json.dumps({"report": Args.report_out, "counts": Report["counts"]}, sort_keys=True))
+            else:
+                Report = vt.build_run_report(Conn, Args.run_id, OnlyBest=Args.only_best,
+                                             BeatsDefault=Args.beats_default, MissingFloor=Args.missing_floor)
+                print(json.dumps(Report, indent=2))
+        except (KeyError, ValueError, OSError) as Exc:
+            print(f"error: {Exc}", file=sys.stderr)
+            return 2
+        finally:
+            Conn.close()
+        return 0
+    if not Args.db:
+        print("error: --db is required unless --report is used", file=sys.stderr)
+        return 2
     if Args.all or not Args.tests.strip():
         TestIDs = list(stp.SCORED_IDS)
     else:

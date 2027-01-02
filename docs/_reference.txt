@@ -131,6 +131,8 @@ V2 research harness (read-only database; writes only under v2_out/ and v2_summar
   v2_eval.py        evaluation helpers
   v2_sensitivity.py real-database slice sweeps and kill-gate (blocked when the database is absent)
   v2_store.py       isolated V2 store, JSONL evidence and atomic .tmp + fsync + os.replace writes
+  v2_tuning.py      tuning sidecar (database/tuning_datalayer.sqlite): on-demand frozen clone, tune_* tables, config-keyed event cache, provenance-safe resume, run JSON reports, gated candidate evaluation
+  ut_promote.py     reviewable promotion manifest (tuning DB default or --from-json) and separate --approve/--dry-run sync into database/datalayer.sqlite through dl_params, with pre-sync backup and rollback
   tools/promote_v2_params.py  reviewable promotion manifest from v2_summary/<test>_topx.json (score carry-forward; hit_bound must be False; quarantines Rel_Mom_60 and Range_Pos_252); never saves a profile
   Promotion ledger: docs/_v2_promotion_ledger.md records manual promotion decisions; no V2 sweep promotes a parameter by itself.
   Open-item decisions: tebvwap is not implemented and is not added; the latest/"now" row is never scored (only completed forward-horizon events are used); ut_tune_v2.py stays in place.
