@@ -47,8 +47,11 @@ def _fsync_dir(Folder: Path) -> None:
 
 
 def atomic_write_text(Path_: str | Path, Text: str, Encoding: str = "utf-8") -> Path:
-    """Write text to Path_ through Path_.tmp in the same folder: write, fsync, replace."""
-    Target = Path(Path_)
+    """Write text to Path_ through Path_.tmp in the same folder: write, fsync, replace.
+
+    Refuses legacy database target paths and fails closed on resolve errors.
+    """
+    Target = assert_safe_write_target(Path_)
     Target.parent.mkdir(parents=True, exist_ok=True)
     Tmp = Target.with_name(Target.name + ".tmp")
     try:
@@ -72,7 +75,7 @@ def atomic_write_json(Path_: str | Path, Obj: object, Indent: int = 2) -> Path:
 
 
 def atomic_write_bytes(Path_: str | Path, Data: bytes) -> Path:
-    Target = Path(Path_)
+    Target = assert_safe_write_target(Path_)
     Target.parent.mkdir(parents=True, exist_ok=True)
     Tmp = Target.with_name(Target.name + ".tmp")
     try:
@@ -125,14 +128,15 @@ class EvidenceLog:
     """Thread-safe JSONL append log with an fsync after every record."""
 
     def __init__(self, Path_: str | Path):
-        self.path = Path(Path_)
+        self.path = assert_safe_write_target(Path_)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
 
     def append(self, Record: dict) -> None:
         Line = json.dumps(Record, sort_keys=True, ensure_ascii=False, allow_nan=True) + "\n"
         with self._lock:
-            with open(self.path, "a", encoding="utf-8", newline="\n") as F:
+            Target = assert_safe_write_target(self.path)
+            with open(Target, "a", encoding="utf-8", newline="\n") as F:
                 F.write(Line)
                 F.flush()
                 os.fsync(F.fileno())
@@ -142,7 +146,8 @@ class EvidenceLog:
             return 0
         Lines = "".join(json.dumps(R, sort_keys=True, ensure_ascii=False, allow_nan=True) + "\n" for R in Records)
         with self._lock:
-            with open(self.path, "a", encoding="utf-8", newline="\n") as F:
+            Target = assert_safe_write_target(self.path)
+            with open(Target, "a", encoding="utf-8", newline="\n") as F:
                 F.write(Lines)
                 F.flush()
                 os.fsync(F.fileno())
@@ -216,11 +221,65 @@ def write_topx(
 
 # ------------------------------------------------------------- store ----------
 
+def _safe_resolved_path(DbPath: str | Path) -> Path:
+    Raw = Path(DbPath)
+    try:
+        return Raw.resolve(strict=False)
+    except (OSError, RuntimeError):
+        return Raw
+
+
+def _has_legacy_component(Path_: Path) -> bool:
+    for Part in Path_.parts:
+        Name = str(Part).lower()
+        if Name in ("", "/", "\\"):
+            continue
+        if Name in LEGACY_DB_NAMES or Name.startswith("datalayer"):
+            return True
+        Stem = Path(Name).stem.lower()
+        if Stem in LEGACY_DB_NAMES or Stem.startswith("datalayer"):
+            return True
+    return False
+
+
+def is_legacy_db_path(DbPath: str | Path) -> bool:
+    """True for raw or resolved paths that name a legacy datalayer* file, sidecar, or folder."""
+    Raw = Path(DbPath)
+    if _has_legacy_component(Raw):
+        return True
+    Resolved = _safe_resolved_path(Raw)
+    return Resolved != Raw and _has_legacy_component(Resolved)
+
+
+def assert_safe_write_target(Target: str | Path) -> Path:
+    """Resolve a write target; refuse legacy paths and fail closed on resolve errors.
+
+    Unlike is_legacy_db_path() (which fails open on resolve errors for a raw
+    non-legacy DB name), output targets must never swallow ELOOP/EACCES.
+    """
+    Raw = Path(Target)
+    if _has_legacy_component(Raw):
+        raise ValueError(
+            f"refusing legacy database path as write target: raw={Raw} resolved={_safe_resolved_path(Raw)}"
+        )
+    try:
+        Resolved = Raw.resolve(strict=False)
+    except (OSError, RuntimeError) as Exc:
+        raise OSError(f"cannot resolve output target {Raw}: {Exc}") from Exc
+    if _has_legacy_component(Resolved):
+        raise ValueError(
+            f"refusing legacy database path as write target: raw={Raw} resolved={Resolved}"
+        )
+    return Resolved
+
+
 def _assert_not_legacy(DbPath: str | Path) -> Path:
-    P = Path(DbPath)
-    if P.name.lower() in LEGACY_DB_NAMES or P.name.lower().startswith("datalayer"):
-        raise ValueError(f"refusing to use a legacy database as the V2 store: {P.name}")
-    return P
+    Raw = Path(DbPath)
+    try:
+        return assert_safe_write_target(Raw)
+    except ValueError as Exc:
+        Resolved = _safe_resolved_path(Raw)
+        raise ValueError(f"refusing to use a legacy database as the V2 store: raw={Raw} resolved={Resolved}") from Exc
 
 
 SCHEMA = (
@@ -239,8 +298,8 @@ class V2Store:
 
     def __init__(self, OutDir: str | Path, DbName: str = V2_STORE_NAME):
         self.out_dir = Path(OutDir)
-        self.out_dir.mkdir(parents=True, exist_ok=True)
         self.path = _assert_not_legacy(self.out_dir / DbName)
+        self.out_dir.mkdir(parents=True, exist_ok=True)
         Conn = self._connect()
         try:
             for Sql in SCHEMA:

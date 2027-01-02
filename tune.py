@@ -50,11 +50,13 @@ import argparse
 import concurrent.futures as cf
 import json
 import os
+import re
 import signal
 import sys
 import threading
 import time
 import traceback
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -65,9 +67,11 @@ import tn_events as ev
 import tn_search as vs
 import tn_signals as tsig
 import tn_store as st
+from tn_store import is_legacy_db_path
 from tn_arena import (
     Arena, Fold, benchmark_available, benchmark_coverage, benchmark_usable_bars,
-    load_snapshot, make_folds,
+    load_snapshot, make_folds, FAKEDATA_GENERATOR_VERSION, FAKEDATA_GENERATOR_METHOD,
+    STAGE_INITIAL_TUNING,
 )
 from tn_events import EventTable, build_events, circular_shift_null, shuffle_null
 from tn_outcomes import Costs
@@ -124,6 +128,7 @@ class HarnessConfig:
     SignalSource: str = "builtin"      # builtin or legacy
     TopX: int = 10
     ExcludeRelative: bool = False
+    FakeData: bool = False             # --fake: initial tuning only, read-only
 
     def __post_init__(self) -> None:
         if self.Mode not in ("eval", "walk", "plateau", "null"):
@@ -270,6 +275,40 @@ def diff_signal_sources(
         "max_abs_diff": MaxDiff, "n_mismatches": len(Mismatches), "mismatches": Mismatches[:20],
         "parity": bool(not Mismatches),
     }
+
+
+# ------------------------------------------------------------ fakedata ------
+
+def fakedata_provenance(Arena_: Arena, Cfg: HarnessConfig) -> dict:
+    """Audit payload for FAKEDATA readiness, synthesis mode and cache isolation."""
+    Audit = dict(getattr(Arena_, "fakedata_audit", {}) or {})
+    Modes = {str(T): str(D.get("mode", "")) for T, D in sorted(Audit.items())}
+    return {
+        "schema": "sharescan_v2_fakedata_provenance_v1",
+        "stage": STAGE_INITIAL_TUNING,
+        "fakedata_enabled": bool(Cfg.FakeData or Arena_.fakedata_enabled),
+        "generator_version": str(getattr(Arena_, "fakedata_generator_version", FAKEDATA_GENERATOR_VERSION)),
+        "generator_method": FAKEDATA_GENERATOR_METHOD,
+        "seed": int(getattr(Arena_, "fakedata_seed", 0)),
+        "modes": Modes,
+        "readiness": {
+            T: {"mode": D.get("mode"), "eligible_bars": D.get("eligible_bars", 0),
+                "anchor": D.get("anchor"), "anchor_day": D.get("anchor_day")}
+            for T, D in sorted(Audit.items())
+        },
+        "audit": Audit,
+    }
+
+
+def tuning_cache_key(Arena_: Arena, Cfg: HarnessConfig) -> str:
+    """Deterministic cache key: diverges on FAKEDATA flag, version, mode, seed, provenance."""
+    Prov = fakedata_provenance(Arena_, Cfg)
+    Prov["arena_cache_key"] = str(Arena_.cache_key)
+    Prov["harness_seed"] = int(Cfg.Seed)
+    Prov["harness_mode"] = str(Cfg.Mode)
+    Blob = json.dumps(Prov, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    import hashlib
+    return hashlib.sha256(Blob.encode("utf-8")).hexdigest()
 
 
 # ------------------------------------------------------------ scoring --------
@@ -576,11 +615,41 @@ def run_candidates(
     return [R for R in Results if R is not None]
 
 
+def validate_output_paths(
+    OutDir: str | Path | None,
+    SummaryDir: str | Path | None,
+    RegistryReport: str | Path | None = None,
+    ExtraTargets: list[str | Path] | None = None,
+) -> None:
+    """Refuse output, resume, evidence, summary, or report targets on legacy DB paths.
+
+    Resolution errors (ELOOP/EACCES) fail closed and propagate as OSError.
+    """
+    Targets: list[Path] = []
+    if OutDir:
+        Base = Path(OutDir)
+        Targets.extend((Base, Base / st.V2_STORE_NAME, Base / st.EVIDENCE_NAME))
+    if SummaryDir:
+        Base = Path(SummaryDir)
+        Targets.extend((Base, Base / "registry_coverage.json", Base / "benchmark_coverage.json"))
+    if RegistryReport:
+        Targets.append(Path(RegistryReport))
+    for Extra in ExtraTargets or ():
+        Targets.append(Path(Extra))
+    for P in Targets:
+        try:
+            st.assert_safe_write_target(P)
+        except ValueError as Exc:
+            raise ValueError(f"refusing legacy database path as output target: {P}") from Exc
+
+
 def resume_done_keys(OutDir: str | Path | None, Mode: str) -> set[tuple[str, str, str]]:
     """(test_id, candidate_hash, split_tag) rows already recorded with status 'ok'."""
     if not OutDir:
         return set()
     Store = Path(OutDir) / st.V2_STORE_NAME
+    if is_legacy_db_path(Store):
+        raise ValueError(f"refusing legacy database path as V2 resume store: {Store}")
     if not Store.is_file():
         return set()
     import sqlite3
@@ -604,11 +673,14 @@ def preflight_check(
     Source: str = "builtin",
     OutDir: str | Path | None = None,
     Mode: str = "eval",
+    Arena_: Arena | None = None,
 ) -> dict:
     """Startup pre-flight: resolve test IDs and the resume set before any DB load.
 
     Returns status 'ok' or 'blocked' with reason_code 'unknown_test_id' or
     'builtin_unsupported'. No file is created; the V2 store is read-only here.
+    When Arena_ is given, concrete benchmark failure reasons and arena
+    diagnostics are included in the output.
     """
     Unknown = [T for T in TestIDs if T not in stp.PURPOSE_BY_ID]
     if Unknown:
@@ -628,7 +700,7 @@ def preflight_check(
     Done = resume_done_keys(OutDir, Mode)
     DoneTests = sorted({T for T, _H, _M in Done})
     ResumeSkip = sum(1 for T in TestIDs if T in DoneTests)
-    return {
+    Out = {
         "status": "ok", "reason_code": "", "source": Source, "mode": Mode,
         "tests": list(TestIDs), "n_tests": len(TestIDs),
         "info_excluded": sorted(T for T in TestIDs if T in stp.INFO_IDS),
@@ -636,6 +708,12 @@ def preflight_check(
         "resumed_skip_tests": ResumeSkip,
         "registry_totals": tsig.registry_report()["totals"],
     }
+    if Arena_ is not None:
+        Out["arena_diagnostics"] = Arena_.quarantine_summary()
+        Out["benchmark_coverage"] = benchmark_coverage(Arena_)
+        Out["fakedata_enabled"] = bool(Arena_.fakedata_enabled)
+        Out["fakedata_modes"] = {T: D.get("mode") for T, D in sorted((Arena_.fakedata_audit or {}).items())}
+    return Out
 
 
 def candidate_tasks(TestIDs: list[str], Cfg: HarnessConfig, RunID: str, BaseByTest: dict | None = None) -> list[tuple[str, str, dict, str]]:
@@ -658,11 +736,14 @@ def run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: st
 def _run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: str | None = None, BaseByTest: dict | None = None) -> dict:
     if Cfg.Mode == "null" and Cfg.Nulls < 1:
         raise ValueError("null mode needs Nulls >= 1")
+    validate_output_paths(Cfg.OutDir, Cfg.SummaryDir)
     # Pre-flight: fail fast on unknown or unsupported IDs before any DB or file work.
-    Pre = preflight_check(TestIDs, Cfg.SignalSource, Cfg.OutDir, Cfg.Mode)
+    Pre = preflight_check(TestIDs, Cfg.SignalSource, Cfg.OutDir, Cfg.Mode, Arena_=Arena_)
     if Pre["status"] != "ok":
         raise UnsupportedTestError(Pre["reason_code"], Pre)
     RunID = RunID or st.utc_now().replace(":", "").replace("-", "")
+    Prov = fakedata_provenance(Arena_, Cfg)
+    CacheKey = tuning_cache_key(Arena_, Cfg)
     Events = build_events(Arena_, Cfg.event_config())
     Folds = make_folds(Arena_.dates, NFolds=Cfg.NFolds, HorizonDays=Cfg.HorizonDays,
                        EmbargoDays=Cfg.EmbargoDays, SealedYears=Cfg.SealedYears, MinTrainDays=Cfg.MinTrainDays)
@@ -670,7 +751,10 @@ def _run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: s
     Log = st.EvidenceLog(Path(Cfg.OutDir) / st.EVIDENCE_NAME)
     SummaryDir = Path(Cfg.SummaryDir)
     SummaryDir.mkdir(parents=True, exist_ok=True)
-    Store.start_run(RunID, Cfg.Mode, Detail={"tests": list(TestIDs), "folds": len(Folds), "config": asdict(Cfg)})
+    Store.start_run(RunID, Cfg.Mode, Detail={
+        "tests": list(TestIDs), "folds": len(Folds), "config": asdict(Cfg),
+        "stage": STAGE_INITIAL_TUNING, "cache_key": CacheKey, "fakedata": Prov,
+    })
     Tasks = candidate_tasks(TestIDs, Cfg, RunID, BaseByTest)
     # Hash-based resume: skip (test_id, params_hash, split_tag) already 'ok' in the store.
     Done = resume_done_keys(Cfg.OutDir, Cfg.Mode)
@@ -720,15 +804,61 @@ def _run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: s
             )
             Path_ = st.write_topx(SummaryDir, TestID, Ranked, TopX=Cfg.TopX, Score="top_x_avg_score", IncludeUnscored=True)
             Summaries.append(Path_.name)
-    Store.finish_run(RunID, Detail={"tests": list(TestIDs), "folds": len(Folds), "partial": Partial})
+    Stopped = bool(_done())
+    SummarySet = set(Summaries)
+    MissingSummaries = [T for T in TestIDs if f"{T}_topx.json" not in SummarySet]
+    ReasonTallies: Counter = Counter()
+    StatusTallies: Counter = Counter()
+    ShortCircuitHits = 0
+    for Res in AllResults:
+        for Text in [Res.get("error") or ""]:
+            for Code in re.findall(r"reason_code=([A-Za-z0-9_]+)", Text):
+                ReasonTallies[Code] += 1
+        for F in Res.get("folds", []):
+            StatusTallies[str(F.get("status") or "unknown")] += 1
+            DetailText = str(F.get("detail") or "")
+            for Code in re.findall(r"reason_code=([A-Za-z0-9_]+)", DetailText):
+                ReasonTallies[Code] += 1
+            if "short_circuit_no_signal" in DetailText:
+                ShortCircuitHits += 1
+    ResumeDoneRows = int(Pre.get("resume_done_rows", 0))
+    Incomplete = bool(Partial or ((not Stopped) and len(MissingSummaries) > 0))
+    PartialBreakdown = {
+        "incomplete": Incomplete,
+        "partial": bool(Partial), "stopped": Stopped,
+        "tests_requested": len(TestIDs), "tests_summarised": len(SummarySet),
+        "missing_summaries_count": len(MissingSummaries), "missing_summaries": MissingSummaries,
+        "resumed_skipped": int(ResumeSkipped), "resume_done_rows": ResumeDoneRows,
+        "skip_reason_tallies": dict(sorted(ReasonTallies.items())),
+        "short_circuit_hits": int(ShortCircuitHits),
+        "status_tallies": dict(sorted(StatusTallies.items())),
+        "unsupported_tests": list(Pre.get("unsupported") or []),
+        "unsupported_reason": str(Pre.get("reason_code") or ""),
+    }
+    Store.finish_run(RunID, Detail={
+        "tests": list(TestIDs), "folds": len(Folds), "partial": Partial,
+        "incomplete": Incomplete, "missing_summaries_count": len(MissingSummaries),
+        "resumed_skipped": int(ResumeSkipped), "resume_done_rows": ResumeDoneRows,
+        "skip_reason_tallies": dict(sorted(ReasonTallies.items())),
+        "stage": STAGE_INITIAL_TUNING, "cache_key": CacheKey, "fakedata": Prov,
+    })
     Report = {
         "run_id": RunID, "mode": Cfg.Mode, "tests": list(TestIDs), "folds": [{"index": F.index, "train": list(F.train), "test": list(F.test),
                                                                               "purge_days": F.purge_days, "embargo_days": F.embargo_days} for F in Folds],
         "n_candidates": len(Tasks), "n_result_rows": len(AllResults), "summaries": Summaries,
-        "resumed_skipped": ResumeSkipped, "preflight": Pre,
+        "resumed_skipped": ResumeSkipped, "resume_done_rows": ResumeDoneRows, "preflight": Pre,
+        "missing_summaries_count": len(MissingSummaries),
+        "partial_breakdown": PartialBreakdown,
         "registry_coverage": tsig.registry_report()["totals"],
         "benchmark_coverage": benchmark_coverage(Arena_),
-        "partial": Partial, "stopped": bool(_done()), "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
+        "arena_diagnostics": Arena_.quarantine_summary(),
+        "event_reason_counts": Events.reason_counts(),
+        "event_fakedata_tags": Events.fakedata_tag_counts(),
+        "stage": STAGE_INITIAL_TUNING,
+        "cache_key": CacheKey,
+        "fakedata_provenance": Prov,
+        "partial": Partial, "stopped": Stopped, "incomplete": Incomplete,
+        "out_dir": str(Cfg.OutDir), "summary_dir": str(Cfg.SummaryDir),
     }
     if Cfg.Mode == "walk":
         WalkPath = st.atomic_write_json(SummaryDir / f"walk_{RunID}.json", {
@@ -747,6 +877,8 @@ def _run_harness(Arena_: Arena, TestIDs: list[str], Cfg: HarnessConfig, RunID: s
 
 def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
     Parser.add_argument("--db", required=True, help="SQLite database file (opened read-only)")
+    Parser.add_argument("--strict-db", action="store_true",
+                        help="fail if --db is a legacy datalayer* path (default: warn and open read-only)")
     Parser.add_argument("--tests", default="", help="comma-separated registry test IDs (default: all 99 scored tests)")
     Parser.add_argument("--all", action="store_true", help="run all 99 scored tests")
     Parser.add_argument("--out-dir", default="v2_out", help="research output folder: evidence.jsonl, v2_store.sqlite")
@@ -781,6 +913,8 @@ def add_common_arguments(Parser: argparse.ArgumentParser) -> None:
     Parser.add_argument("--start", default=None, help="first bar date (ISO)")
     Parser.add_argument("--end", default=None, help="last bar date (ISO)")
     Parser.add_argument("--run-id", default=None)
+    Parser.add_argument("--fake", action="store_true",
+                        help="allow eligible FAKEDATA rows for initial tuning only (read-only)")
     Parser.add_argument("--registry-report", default=None, help="optional path for the registry coverage JSON")
 
 
@@ -800,6 +934,7 @@ def config_from_args(Args: argparse.Namespace) -> HarnessConfig:
         TopPct=Args.top_pct, MissingFloor=Args.missing_floor, MinEvents=Args.min_events,
         MaxCandidates=Args.max_candidates, Nulls=Args.nulls, NullMethod=Args.null_method, Seed=Args.seed,
         Threads=Args.threads, DeadlineSec=Args.deadline, SignalSource=Args.signal_source, TopX=Args.top_x,
+        FakeData=bool(Args.fake),
     )
 
 
@@ -823,23 +958,33 @@ def main(argv: list[str] | None = None) -> int:
         TestIDs = list(stp.SCORED_IDS)
     else:
         TestIDs = [T.strip() for T in Args.tests.split(",") if T.strip()]
+    try:
+        if is_legacy_db_path(Args.db):
+            if Args.strict_db:
+                raise ValueError(f"refusing legacy database path for --db with --strict-db: {Args.db}")
+            print(f"warning: --db {Args.db} is a legacy database path; opening read-only", file=sys.stderr)
+        validate_output_paths(Cfg.OutDir, Cfg.SummaryDir, Args.registry_report)
+    except (ValueError, OSError) as Exc:
+        print(f"error: {type(Exc).__name__}: {Exc}", file=sys.stderr)
+        return 1
     # Pre-flight before the database is opened: unsupported or unknown test IDs
     # fail fast with an explicit reason_code instead of zero-unique candidate rows.
-    Pre = preflight_check(TestIDs, Cfg.SignalSource, Cfg.OutDir, Cfg.Mode)
     try:
+        Pre = preflight_check(TestIDs, Cfg.SignalSource, Cfg.OutDir, Cfg.Mode)
         Cover = tsig.registry_report()
         st.atomic_write_json(Path(Cfg.SummaryDir) / "registry_coverage.json", Cover)
         if Args.registry_report:
             st.atomic_write_json(Path(Args.registry_report), Cover)
-    except OSError:
-        pass
+    except (ValueError, OSError) as Exc:
+        print(f"error: {type(Exc).__name__}: {Exc}", file=sys.stderr)
+        return 1
     if Pre["status"] != "ok":
         Blocked = {"status": "blocked", "reason_code": Pre["reason_code"], "preflight": Pre}
         print(json.dumps(Blocked, indent=2, sort_keys=True))
         return 2
     try:
         Arena_ = load_snapshot(Args.db, Start=Args.start, End=Args.end, ValidatedFrom=Args.validated_from,
-                               BenchmarkTicker=Args.benchmark)
+                               BenchmarkTicker=Args.benchmark, FakeData=bool(Args.fake), FakeDataSeed=int(Args.seed))
         if Args.benchmark and str(Args.benchmark).strip():
             BName = str(Args.benchmark).strip()
             NBars = benchmark_usable_bars(Arena_, BName)
@@ -851,13 +996,15 @@ def main(argv: list[str] | None = None) -> int:
                     return 2
                 print(f"warning: {Msg}; no benchmark-dependent tests requested, continuing", file=sys.stderr)
         Cov = benchmark_coverage(Arena_)
-        try:
-            st.atomic_write_json(Path(Cfg.SummaryDir) / "benchmark_coverage.json", Cov)
-        except OSError:
-            pass
+        st.atomic_write_json(Path(Cfg.SummaryDir) / "benchmark_coverage.json", Cov)
         Fallback = f"--benchmark {Cov['fallback']}" if Cov.get("fallback") else "none"
+        ReasonCounts = Cov.get("reason_counts") or {}
+        ReasonsText = ",".join(f"{K}:{V}" for K, V in sorted(ReasonCounts.items()))
         print(f"benchmark coverage: resolved={Cov['resolved']}/{Cov['tickers']} "
-              f"nan={Cov['nan']} fallback={Fallback}")
+              f"nan={Cov['nan']} fallback={Fallback} "
+              f"fallback_status={Cov.get('fallback_status', 'none')} "
+              f"fallback_resolved={Cov.get('fallback_resolved') or 'none'} "
+              f"failure_reasons={ReasonsText or 'none'}")
         Report = run_harness(Arena_, TestIDs, Cfg, RunID=Args.run_id)
         Report["benchmark_coverage"] = Cov
     except UnsupportedTestError as Exc:

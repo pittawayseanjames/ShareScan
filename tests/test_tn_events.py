@@ -8,7 +8,7 @@ import pytest
 
 from tn_arena import Arena, TickerSeries, to_day
 from tn_events import (
-    BAD, FLAT, GOOD, END_OF_HISTORY, MISSING_VOL, SMALL_COHORT,
+    BAD, FLAT, GOOD, END_OF_HISTORY, MISSING_VOL, MISSING_BENCHMARK, SMALL_COHORT, REASON_NAMES,
     EventConfig, build_events, circular_shift_null, matched_sample, shuffle_null,
 )
 from tn_outcomes import Costs, compute_outcome
@@ -124,6 +124,55 @@ def test_vol_labels_good_flat_bad():
     Flat = _arena({"FL": np.full(30, 100.0)}, Days)
     F = build_events(Flat, Cfg)
     assert set(F.label[F.valid_mask()].tolist()) == {FLAT}
+
+
+def test_relative_labels_censor_missing_benchmark_without_net_fallback():
+    Days = _days(20)
+    Cfg = _cfg(use_relative=True)
+    T = build_events(_arena({"UP": _trend(20, 0.02)}, Days), Cfg)
+    assert REASON_NAMES[MISSING_BENCHMARK] == "missing_benchmark"
+    Complete = T.reason[T.censored & (T.reason != END_OF_HISTORY)]
+    assert Complete.size > 0 and (Complete == MISSING_BENCHMARK).all()
+    assert T.censored.all()                       # no silent fallback to net_ret
+    assert not T.valid_mask().any()
+    assert T.reason_counts().get("missing_benchmark", 0) > 0
+    # use_relative=False keeps net-return labels and is not over-censored
+    Plain = build_events(_arena({"UP": _trend(20, 0.02)}, Days), _cfg(use_relative=False))
+    assert Plain.valid_mask().any()
+    assert not (Plain.reason[Plain.censored] == MISSING_BENCHMARK).any()
+    # with a usable benchmark, relative labels are valid
+    Bench = _arena({"UP": _trend(20, 0.02), "IDX": _trend(20, 0.01)}, Days)
+    Bench.tickers["UP"].benchmark = "IDX"
+    WithBench = build_events(Bench, Cfg)
+    UpRows = WithBench.ticker == "UP"
+    assert WithBench.valid_mask()[UpRows].any()
+    assert not (WithBench.reason[UpRows] == MISSING_BENCHMARK).any()
+    assert (WithBench.reason[WithBench.ticker == "IDX"] == MISSING_BENCHMARK).any()
+
+
+def test_cohort_relative_missing_benchmark_is_censored():
+    Days = _days(12)
+    Rates = np.linspace(-0.03, 0.05, 10)
+    Tickers_ = {f"T{I}": _trend(12, R) for I, R in enumerate(Rates)}
+    T = build_events(_arena(Tickers_, Days),
+                     _cfg(scale="cohort", min_cohort=5, use_relative=True))
+    assert T.censored.all()
+    assert T.reason_counts().get("missing_benchmark", 0) > 0
+    assert T.class_counts()["good"] + T.class_counts()["flat"] + T.class_counts()["bad"] == 0
+
+
+def test_right_censored_and_codes_forward_window_semantics():
+    Days = _days(12)
+    Close = _trend(12, 0.02)
+    S = _series("UP", Close, Days)
+    S.right_censored[-1] = True
+    S.codes[6] = "MANUAL;ZERO_VOLUME"            # allowed flags stay usable anchors
+    A = Arena(dates=Days, tickers={"UP": S})
+    T = build_events(A, _cfg())
+    Tail = T.anchor_pos >= 7                      # fewer than 5 forward bars remain
+    assert T.censored[Tail].all() and (T.reason[Tail] == END_OF_HISTORY).all()
+    Anchor = T[T.anchor_pos == 6]
+    assert len(Anchor) == 1 and not Anchor.censored[0]
 
 
 def test_censoring_end_of_history_explicit():

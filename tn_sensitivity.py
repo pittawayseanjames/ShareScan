@@ -29,6 +29,7 @@ import numpy as np
 import tn_eval as ve
 import tune as vh
 from tn_arena import Arena, TickerSeries, load_snapshot
+from tn_store import is_legacy_db_path
 
 DEFAULT_DB = "database/datalayer.sqlite"
 BLOCKED_REASON = "database_absent"
@@ -85,12 +86,31 @@ def slice_arena(Arena_: Arena, StartYear: int | None = None, EndYear: int | None
             continue
         Kw = {}
         for Field in ("day", "open", "high", "low", "close", "volume", "usable", "quarantine",
-                      "pre_validation", "right_censored", "era", "codes"):
-            Kw[Field] = getattr(S, Field)[Mask].copy()
+                      "pre_validation", "right_censored", "era", "codes", "fakedata"):
+            Arr = getattr(S, Field, None)
+            if Arr is None:
+                continue
+            if len(Arr) != Mask.size:
+                continue
+            Kw[Field] = Arr[Mask].copy()
         Tickers[Name] = replace(S, **Kw)
+    FakeSeries = {}
+    for Name, Arr in dict(getattr(Arena_, "fakedata_series", {}) or {}).items():
+        S = Arena_.tickers.get(Name)
+        if S is None or Name not in Tickers or len(Arr) != S.day.size:
+            continue
+        Mask = np.array([_keep(int(D)) for D in S.day.tolist()], dtype=bool)
+        FakeSeries[Name] = np.asarray(Arr)[Mask].copy()
     return Arena(
         dates=Dates, tickers=Tickers, validated_from=Arena_.validated_from,
         delist_gap_days=Arena_.delist_gap_days, source=Arena_.source,
+        benchmark_ticker=Arena_.benchmark_ticker,
+        scan_skipped=dict(getattr(Arena_, "scan_skipped", {})),
+        fakedata_enabled=bool(getattr(Arena_, "fakedata_enabled", False)),
+        fakedata_seed=int(getattr(Arena_, "fakedata_seed", 0)),
+        fakedata_generator_version=str(getattr(Arena_, "fakedata_generator_version", "")),
+        fakedata_audit=dict(getattr(Arena_, "fakedata_audit", {}) or {}),
+        fakedata_series=FakeSeries,
     )
 
 
@@ -178,32 +198,57 @@ def run_sensitivity(
     OutDir: str | Path = "v2_out",
     SummaryDir: str | Path = "v2_summary",
     BaseCfg: vh.HarnessConfig | None = None,
+    StrictDb: bool = False,
+    FakeData: bool = False,
+    FakeDataSeed: int = 0,
 ) -> dict:
-    """Run sensitivity sweeps when the real database exists; else return blocked."""
+    """Run sensitivity sweeps when the real database exists; else return blocked.
+
+    A legacy datalayer* --db warns by default (read-only open) and raises
+    ValueError with StrictDb=True. Output targets are validated before writes.
+    """
+    if is_legacy_db_path(DbPath) and StrictDb:
+        raise ValueError(f"refusing legacy database path for --db with --strict-db: {DbPath}")
+    vh.validate_output_paths(OutDir, SummaryDir)
     Gate = real_db_gate(DbPath)
     if Gate["status"] != "ready":
         return {"schema": SENSITIVITY_SCHEMA, "sensitivity": Gate}
-    Arena_ = load_snapshot(DbPath, Start=None, End=None)
+    Arena_ = load_snapshot(DbPath, Start=None, End=None, FakeData=bool(FakeData), FakeDataSeed=int(FakeDataSeed))
     Tests = list(TestIDs or [])
     Cfg = BaseCfg or vh.HarnessConfig()
     Reports = {}
     for Name, StartYear in SLICES:
         Sub = slice_arena(Arena_, StartYear=StartYear)
         SliceCfg = replace(
-            Cfg, Mode="eval",
+            Cfg, Mode="eval", FakeData=bool(FakeData or Cfg.FakeData),
             OutDir=str(Path(OutDir) / Name), SummaryDir=str(Path(SummaryDir) / Name),
         )
         Reports[Name] = vh.run_harness(Sub, Tests, SliceCfg, RunID=f"sensitivity_{Name}")
-    return {"schema": SENSITIVITY_SCHEMA, "sensitivity": {"status": "ran", "slices": list(Reports)}}
+    return {"schema": SENSITIVITY_SCHEMA, "sensitivity": {"status": "ran", "slices": list(Reports),
+            "fakedata": vh.fakedata_provenance(Arena_, replace(Cfg, FakeData=bool(FakeData or Cfg.FakeData)))}}
 
 
 def main(argv: list[str] | None = None) -> int:
     Parser = argparse.ArgumentParser(prog="tn_sensitivity", description="ShareScan sensitivity sweep and kill-gate")
     Parser.add_argument("--db", default=DEFAULT_DB)
+    Parser.add_argument("--strict-db", action="store_true",
+                        help="fail if --db is a legacy datalayer* path (default: warn and open read-only)")
     Parser.add_argument("--tests", default="", help="comma-separated test IDs (empty: all scored)")
     Parser.add_argument("--out-dir", default="v2_out")
     Parser.add_argument("--summary-dir", default="v2_summary")
+    Parser.add_argument("--fake", action="store_true",
+                        help="allow eligible FAKEDATA rows for initial tuning only (read-only)")
+    Parser.add_argument("--seed", type=int, default=0)
     Args = Parser.parse_args(argv)
+    try:
+        if is_legacy_db_path(Args.db):
+            if Args.strict_db:
+                raise ValueError(f"refusing legacy database path for --db with --strict-db: {Args.db}")
+            print(f"warning: --db {Args.db} is a legacy database path; opening read-only", file=sys.stderr)
+        vh.validate_output_paths(Args.out_dir, Args.summary_dir)
+    except (ValueError, OSError) as Exc:
+        print(f"error: {type(Exc).__name__}: {Exc}", file=sys.stderr)
+        return 1
     Gate = real_db_gate(Args.db)
     if Gate["status"] != "ready":
         print(json.dumps({"schema": SENSITIVITY_SCHEMA, "sensitivity": Gate}, indent=2, sort_keys=True))
@@ -213,7 +258,12 @@ def main(argv: list[str] | None = None) -> int:
         Tests = list(stp.SCORED_IDS)
     else:
         Tests = [T.strip() for T in Args.tests.split(",") if T.strip()]
-    Report = run_sensitivity(Args.db, Tests, Args.out_dir, Args.summary_dir)
+    try:
+        Report = run_sensitivity(Args.db, Tests, Args.out_dir, Args.summary_dir,
+                                 StrictDb=Args.strict_db, FakeData=bool(Args.fake), FakeDataSeed=int(Args.seed))
+    except (ValueError, OSError) as Exc:
+        print(f"error: {type(Exc).__name__}: {Exc}", file=sys.stderr)
+        return 1
     print(json.dumps(Report, indent=2, sort_keys=True))
     return 0
 

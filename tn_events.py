@@ -20,6 +20,7 @@ Censoring is explicit (censored=True, label 0) and never counts as FLAT:
                             end of data, long gap)
     MISSING_VOL = 2         not enough trailing returns for the volatility
     SMALL_COHORT = 3        cohort group below min_cohort on that date
+    MISSING_BENCHMARK = 4   use_relative=True and rel_ret is non-finite
 
 Labels are computed once and frozen: every candidate is scored on the same
 ground truth. Rows stay in a canonical order: ticker, anchor_pos.
@@ -31,7 +32,9 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from tn_arena import Arena, TickerSeries, era_of_year
+from tn_arena import (
+    Arena, TickerSeries, era_of_year, fakedata_mask, FAKEDATA_FULL_THRESHOLD,
+)
 from tn_outcomes import Costs, compute_outcome
 
 GOOD = 1
@@ -41,12 +44,23 @@ REASON_OK = 0
 END_OF_HISTORY = 1
 MISSING_VOL = 2
 SMALL_COHORT = 3
+MISSING_BENCHMARK = 4
+NO_USABLE_BARS = 5
 REASON_NAMES = {
     REASON_OK: "ok",
     END_OF_HISTORY: "end_of_history",
     MISSING_VOL: "missing_vol",
     SMALL_COHORT: "small_cohort",
+    MISSING_BENCHMARK: "missing_benchmark",
+    NO_USABLE_BARS: "no_usable_bars",
 }
+
+FAKEDATA_CLEAN = "CLEAN"
+FAKEDATA_PARTIAL = "PARTIAL_FAKEDATA"
+FAKEDATA_FULL = "FULL_FAKEDATA"
+FAKEDATA_CENSORED = "CENSORED_NO_USABLE_BARS"
+FAKEDATA_TAGS = (FAKEDATA_CLEAN, FAKEDATA_PARTIAL, FAKEDATA_FULL, FAKEDATA_CENSORED)
+BLOCKED_FAKEDATA_TAGS = (FAKEDATA_PARTIAL, FAKEDATA_FULL, FAKEDATA_CENSORED)
 
 
 @dataclass(frozen=True)
@@ -93,6 +107,9 @@ class EventTable:
     mae: np.ndarray               # float64
     mfe: np.ndarray               # float64
     n_obs: np.ndarray             # int16
+    fakedata_tag: np.ndarray      # object: CLEAN/PARTIAL_FAKEDATA/FULL_FAKEDATA/CENSORED_NO_USABLE_BARS
+    fakedata_bars: np.ndarray     # int16, FAKEDATA bars in the forward window
+    usable_bars: np.ndarray       # int16, usable bars in the forward window
     config: EventConfig | None = None
 
     def __len__(self) -> int:
@@ -115,6 +132,28 @@ class EventTable:
             "bad": int(np.sum(self.label[V] == BAD)),
             "censored": int(np.sum(~V)),
         }
+
+    def reason_counts(self) -> dict[str, int]:
+        Out: dict[str, int] = {}
+        for Code in self.reason.tolist():
+            Name = REASON_NAMES.get(int(Code), str(int(Code)))
+            Out[Name] = Out.get(Name, 0) + 1
+        return dict(sorted(Out.items()))
+
+    def fakedata_tag_counts(self) -> dict[str, int]:
+        Out: dict[str, int] = {}
+        for Tag in self.fakedata_tag.tolist():
+            Name = str(Tag)
+            Out[Name] = Out.get(Name, 0) + 1
+        return dict(sorted(Out.items()))
+
+    def clean_mask(self) -> np.ndarray:
+        """Valid events with no FAKEDATA bars in the horizon window."""
+        return self.valid_mask() & (self.fakedata_tag == FAKEDATA_CLEAN)
+
+    def accept_eligible_mask(self) -> np.ndarray:
+        """Only CLEAN valid events may ever reach final Accept/promotion."""
+        return self.clean_mask()
 
     def counts_by_decade(self) -> dict[int, dict[str, int]]:
         Out: dict[int, dict[str, int]] = {}
@@ -207,6 +246,8 @@ def build_events(
             continue
         Sig = _sigma_forward(S, Cfg.horizon, Cfg.vol_window) if Cfg.scale == "vol" else np.zeros(len(S))
         Pos, Day, Net, Rel, Mae, Mfe, NObs, Cens, Rsn, MfeKeep = [], [], [], [], [], [], [], [], [], []
+        Tags, FakeBars, UsableBars = [], [], []
+        FakeMask = fakedata_mask(S)
         for P in Usable:
             P = int(P)
             O = compute_outcome(Arena_, S, P, Cfg.horizon, Cfg.costs.round_trip(S), Cfg.stop, Cfg.target)
@@ -221,6 +262,20 @@ def build_events(
             NObs.append(O.n_obs)
             Cens.append(O.censored)
             Rsn.append(END_OF_HISTORY if O.censored else REASON_OK)
+            Follow = np.where(S.usable[P + 1:])[0] + P + 1
+            Win = Follow[: Cfg.horizon]
+            NUsable = int(Win.size)
+            NFake = int(FakeMask[Win].sum()) if NUsable else 0
+            UsableBars.append(NUsable)
+            FakeBars.append(NFake)
+            if NUsable == 0:
+                Tags.append(FAKEDATA_CENSORED)
+            elif NFake == 0:
+                Tags.append(FAKEDATA_CLEAN)
+            elif NFake / float(NUsable) >= FAKEDATA_FULL_THRESHOLD:
+                Tags.append(FAKEDATA_FULL)
+            else:
+                Tags.append(FAKEDATA_PARTIAL)
         if not Pos:
             continue
         Blocks.append({
@@ -231,11 +286,13 @@ def build_events(
             "n_obs": np.array(NObs, dtype=np.int16),
             "cens": np.array(Cens, dtype=bool), "reason": np.array(Rsn, dtype=np.int8),
             "sigma": Sig[np.array(Pos, dtype=np.int64)] if Cfg.scale == "vol" else np.full(len(Pos), np.nan),
+            "tags": np.array(Tags, dtype=object), "fake_bars": np.array(FakeBars, dtype=np.int16),
+            "usable_bars": np.array(UsableBars, dtype=np.int16),
         })
 
     # Column assembly
     Cols = {K: [] for K in ("ticker", "pos", "day", "venue", "label", "cens", "reason", "net", "rel",
-                            "sigma", "threshold", "mae", "mfe", "n_obs")}
+                            "sigma", "threshold", "mae", "mfe", "n_obs", "tags", "fake_bars", "usable_bars")}
     for B in Blocks:
         n = B["pos"].size
         Cols["ticker"].append(np.full(n, B["ticker"], dtype=object))
@@ -252,6 +309,9 @@ def build_events(
         Cols["sigma"].append(B["sigma"])
         Cols["label"].append(np.zeros(n, dtype=np.int8))
         Cols["threshold"].append(np.full(n, np.nan))
+        Cols["tags"].append(B["tags"])
+        Cols["fake_bars"].append(B["fake_bars"])
+        Cols["usable_bars"].append(B["usable_bars"])
     if not Blocks:
         Empty = np.empty(0)
         return EventTable(
@@ -259,7 +319,9 @@ def build_events(
             horizon=np.empty(0, dtype=np.int64), venue=np.empty(0, dtype=object), decade=np.empty(0, dtype=np.int64),
             label=np.empty(0, dtype=np.int8), censored=np.empty(0, dtype=bool), reason=np.empty(0, dtype=np.int8),
             net_ret=Empty, rel_ret=Empty, sigma=Empty, threshold=Empty, mae=Empty, mfe=Empty,
-            n_obs=np.empty(0, dtype=np.int16), config=Cfg,
+            n_obs=np.empty(0, dtype=np.int16),
+            fakedata_tag=np.empty(0, dtype=object), fakedata_bars=np.empty(0, dtype=np.int16),
+            usable_bars=np.empty(0, dtype=np.int16), config=Cfg,
         ).freeze()
     for K in Cols:
         Cols[K] = np.concatenate(Cols[K]) if Cols[K] else np.empty(0)
@@ -274,25 +336,33 @@ def build_events(
     Sigma = Cols["sigma"]
     Threshold = Cols["threshold"]
 
+    if Cfg.use_relative:
+        # Relative-labelled tables never silently fall back to net_ret: a
+        # non-finite rel_ret is an explicit MISSING_BENCHMARK censoring.
+        NoBench = (~Cens) & ~np.isfinite(Rel)
+        Cens[NoBench] = True
+        Reason[NoBench] = MISSING_BENCHMARK
+
     if Cfg.scale == "vol":
         BadScale = (~Cens) & ~np.isfinite(Sigma)
         Cens[BadScale] = True
         Reason[BadScale] = MISSING_VOL
         for I in np.where(~Cens)[0]:
-            Use = Rel[I] if (Cfg.use_relative and np.isfinite(Rel[I])) else Net[I]
+            Use = Rel[I] if Cfg.use_relative else Net[I]
             Thr = max(Cfg.min_move, Cfg.k_sigma * Sigma[I])
             Threshold[I] = Thr
             Label[I] = GOOD if Use >= Thr else (BAD if Use <= -Thr else FLAT)
     else:
-        Use = np.where(Cfg.use_relative & np.isfinite(Rel), Rel, Net)
+        Use = np.where(Cfg.use_relative, Rel, Net)
         for D in np.unique(Day):
             for V in np.unique(Venue[Day == D]):
                 Group = np.where((Day == D) & (Venue == V))[0]
-                L, C_, R_ = _cohort_labels(Use[Group], ~Cens[Group], np.zeros(Group.size), V,
+                WasCens = Cens[Group].copy()
+                L, C_, R_ = _cohort_labels(Use[Group], ~WasCens, np.zeros(Group.size), V,
                                            Cfg.cohort_top, Cfg.cohort_bottom, Cfg.min_cohort)
                 Label[Group] = L
-                Cens[Group] = C_
-                Reason[Group] = R_
+                Cens[Group] = WasCens | C_
+                Reason[Group] = np.where(WasCens, Reason[Group], R_)
                 # record the effective band for the diagnostics
                 if np.any(L == GOOD):
                     Threshold[Group[L == GOOD]] = np.nanmin(Use[Group[L == GOOD]])
@@ -321,6 +391,9 @@ def build_events(
         mae=Cols["mae"][KeyOrder],
         mfe=Cols["mfe"][KeyOrder],
         n_obs=Cols["n_obs"][KeyOrder],
+        fakedata_tag=Cols["tags"][KeyOrder],
+        fakedata_bars=Cols["fake_bars"][KeyOrder],
+        usable_bars=Cols["usable_bars"][KeyOrder],
         config=Cfg,
     ).freeze()
 

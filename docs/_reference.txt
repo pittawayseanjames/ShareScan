@@ -6,7 +6,7 @@ and that the notes name only files that exist.
 
 1. WHAT IT IS
 -------------
-A personal Python and SQLite system (called FinScan in the code) that runs on an Android tablet in Termux, Python 3.13. It keeps daily prices, and some
+A personal Python and SQLite system (called ShareScan in the code) that runs on an Android tablet in Termux, Python 3.13. It keeps daily prices, and some
 15-minute prices, for about 960 US and London shares and funds, checks and repairs them, works out 33 indicators for every day, and scores the
 newest day of each share for a short-term recovery.
 
@@ -119,6 +119,17 @@ Utilities
   ut_tune.py        tuning CLI: --build, --report, --search, --segments, --freeze, --final-test, --sync, --v2
   ut_tune_research.py  parameter search, freeze, final test, sync
   ut_tune_segments.py  historical rolling folds (ends by 2018), optional --auto-save-as / --save-best-as
+  tune.py           ShareScan V2 research CLI: eval/walk/plateau/null; --fake for initial tuning only
+  tn_arena.py       ShareScan V2 read-only snapshot loader, quarantine/pre-validation flags, benchmark coverage and FAKEDATA synthesis
+  tn_events.py      ShareScan V2 frozen event table, censoring, FAKEDATA provenance tags and null labels
+  tn_outcomes.py    ShareScan V2 forward outcome and path metrics
+  tn_signals.py     ShareScan V2 native signal engine for the 106 registry IDs; scanner path masks FAKEDATA
+  tn_search.py      ShareScan V2 candidate generation and hashing
+  tn_store.py       ShareScan V2 isolated store, evidence log and atomic summaries
+  tn_eval.py        ShareScan V2 D4.12 cooldown, cluster counts and Stage 3 gate
+  tn_sensitivity.py ShareScan V2 sensitivity sweeps and kill gate
+  tn_purpose.py     ShareScan V2 test purpose catalogue
+  scan_test_purpose.py ShareScan V2 per-test purpose metadata
   ut_tune_v2.py     V2 independent per-test research (ut_tune.py --v2): historical search space, forward outcomes, evidence in database/datalayer_test_research.sqlite (v2_runs, v2_configs, v2_evidence); no profile is saved or promoted
   ytest.py          ad-hoc data/provider diagnostic; not a pytest test
   ytest2.py         ad-hoc data/provider diagnostic; not a pytest test

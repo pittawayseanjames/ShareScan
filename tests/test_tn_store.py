@@ -1,6 +1,7 @@
 """Synthetic tests for tn_store: atomic writes, top-x dedupe, evidence log, isolated store."""
 from __future__ import annotations
 
+import errno
 import json
 import os
 
@@ -159,3 +160,110 @@ def test_store_is_separate_file_from_legacy(tmp_path):
     Names = sorted(P.name for P in tmp_path.iterdir())
     assert Names == [st.V2_STORE_NAME]
     assert (tmp_path / st.V2_STORE_NAME).is_file()
+
+
+def test_is_legacy_db_path_names_sidecars_and_folders(tmp_path):
+    Names = list(st.LEGACY_DB_NAMES) + [
+        "DATALAYER.SQLITE", "datalayer_tuning.sqlite", "datalayer_test_research.sqlite",
+        "datalayer.sqlite-wal", "datalayer_tuning.sqlite-shm",
+    ]
+    for Name in Names:
+        assert st.is_legacy_db_path(tmp_path / "database" / Name)
+        assert st.is_legacy_db_path(str(tmp_path / "database" / Name))
+    assert st.is_legacy_db_path(tmp_path / "datalayer")
+    assert st.is_legacy_db_path(tmp_path / "datalayer" / "v2_out")
+    assert not st.is_legacy_db_path(tmp_path / "database" / "other.sqlite")
+    assert not st.is_legacy_db_path(tmp_path / "v2_out" / st.V2_STORE_NAME)
+
+
+def test_is_legacy_db_path_symlinks_and_dangling_targets(tmp_path):
+    DbDir = tmp_path / "database"
+    DbDir.mkdir()
+    Target = DbDir / "datalayer.sqlite"
+    Target.write_text("x", encoding="utf-8")
+    Link = tmp_path / "alias.sqlite"
+    Link.symlink_to(Target)
+    assert st.is_legacy_db_path(Link)
+    Dangling = tmp_path / "dangling.sqlite"
+    Dangling.symlink_to(tmp_path / "missing" / "datalayer.sqlite")
+    assert st.is_legacy_db_path(Dangling)
+    DirLink = tmp_path / "database_link"
+    DirLink.symlink_to(DbDir, target_is_directory=True)
+    assert st.is_legacy_db_path(DirLink / "datalayer.sqlite")
+
+
+def test_is_legacy_db_path_handles_looping_symlink_and_oserror(tmp_path, monkeypatch):
+    First, Second = tmp_path / "loop_a", tmp_path / "loop_b"
+    First.symlink_to(Second)
+    Second.symlink_to(First)
+    assert st.is_legacy_db_path(First) is False
+
+    def Boom(self, strict=False):
+        raise OSError("cannot resolve")
+
+    monkeypatch.setattr(st.Path, "resolve", Boom)
+    assert st.is_legacy_db_path("plain.sqlite") is False
+    assert st.is_legacy_db_path("database/datalayer.sqlite") is True
+    assert st.is_legacy_db_path(tmp_path / "datalayer" / "x.sqlite") is True
+
+
+def test_assert_not_legacy_reports_raw_and_resolved_and_returns_resolved(tmp_path):
+    Target = tmp_path / "database" / "datalayer.sqlite"
+    Target.parent.mkdir()
+    Target.write_text("x", encoding="utf-8")
+    Link = tmp_path / "store_link.sqlite"
+    Link.symlink_to(Target)
+    with pytest.raises(ValueError) as Exc:
+        st._assert_not_legacy(Link)
+    Msg = str(Exc.value)
+    assert "raw=" in Msg and "resolved=" in Msg
+    assert str(Target.resolve()) in Msg
+    Out = tmp_path / "out"
+    Out.mkdir()
+    assert st._assert_not_legacy(Out / st.V2_STORE_NAME) == (Out / st.V2_STORE_NAME).resolve()
+
+
+def test_direct_write_helpers_refuse_legacy_targets(tmp_path):
+    LegacyDir = tmp_path / "database"
+    LegacyDir.mkdir()
+    Legacy = LegacyDir / "datalayer.sqlite"
+    Legacy.write_text("legacy data", encoding="utf-8")
+    Link = tmp_path / "alias.sqlite"
+    Link.symlink_to(Legacy)
+    Calls = [
+        lambda: st.atomic_write_text(Legacy, "x"),
+        lambda: st.atomic_write_json(Link, {"a": 1}),
+        lambda: st.atomic_write_bytes(Legacy, b"x"),
+        lambda: st.EvidenceLog(Legacy),
+        lambda: st.write_topx(tmp_path / "database" / "datalayer_out", "t", [_row("a", 0.5)]),
+    ]
+    for Call in Calls:
+        with pytest.raises(ValueError, match="legacy"):
+            Call()
+    assert Legacy.read_text(encoding="utf-8") == "legacy data"
+    assert not (tmp_path / "database" / "datalayer_out").exists()
+
+
+@pytest.mark.parametrize("Errno", [errno.ELOOP, errno.EACCES])
+def test_write_helpers_fail_closed_on_resolve_oserror(tmp_path, monkeypatch, Errno):
+    def Boom(self, strict=False):
+        raise OSError(Errno, "resolve failed")
+
+    monkeypatch.setattr(st.Path, "resolve", Boom)
+    Target = tmp_path / "out.json"
+    with pytest.raises(OSError, match="cannot resolve output target"):
+        st.atomic_write_json(Target, {"a": 1})
+    assert not Target.exists()
+    with pytest.raises(OSError):
+        st.V2Store(tmp_path / "out")
+
+
+def test_store_refuses_symlink_to_legacy_database(tmp_path):
+    Target = tmp_path / "database" / "datalayer.sqlite"
+    Target.parent.mkdir()
+    Target.write_text("x", encoding="utf-8")
+    Out = tmp_path / "out"
+    Out.mkdir()
+    (Out / st.V2_STORE_NAME).symlink_to(Target)
+    with pytest.raises(ValueError):
+        st.V2Store(Out)

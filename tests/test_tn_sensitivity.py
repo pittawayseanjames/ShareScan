@@ -5,6 +5,7 @@ import datetime as dt
 import json
 
 import numpy as np
+import pytest
 
 import tn_sensitivity as sens
 from tn_arena import Arena, TickerSeries
@@ -38,6 +39,32 @@ def test_missing_real_database_is_blocked_with_reason_code(tmp_path, capsys):
     Payload = json.loads(capsys.readouterr().out)
     assert Payload["sensitivity"]["status"] == "blocked"
     assert Payload["sensitivity"]["reason_code"] == "database_absent"
+
+
+def test_main_legacy_db_warns_by_default_and_strict_fails(tmp_path, capsys):
+    Legacy = tmp_path / "database" / "datalayer.sqlite"
+    Legacy.parent.mkdir()
+    Code = sens.main(["--db", str(Legacy), "--out-dir", str(tmp_path / "o"), "--summary-dir", str(tmp_path / "s")])
+    Cap = capsys.readouterr()
+    assert Code == 2
+    assert "warning:" in Cap.err and "legacy database" in Cap.err and "read-only" in Cap.err
+    assert not Legacy.exists()
+    Code2 = sens.main(["--db", str(Legacy), "--strict-db", "--out-dir", str(tmp_path / "o"), "--summary-dir", str(tmp_path / "s")])
+    Cap2 = capsys.readouterr()
+    assert Code2 == 1
+    assert "strict-db" in Cap2.err and "refusing legacy database path" in Cap2.err
+    assert not (tmp_path / "o").exists() and not (tmp_path / "s").exists()
+    with pytest.raises(ValueError, match="strict-db"):
+        sens.run_sensitivity(Legacy, StrictDb=True)
+
+
+def test_slice_arena_preserves_benchmark_and_skip_fields():
+    A = _arena()
+    A.benchmark_ticker = "ACWI"
+    A.scan_skipped["ACWI"] = "quarantined"
+    Sub = sens.slice_arena(A, StartYear=1995, EndYear=1995)
+    assert Sub.benchmark_ticker == "ACWI"
+    assert Sub.scan_skipped == {"ACWI": "quarantined"}
 
 
 def test_real_db_gate_ready_does_not_create_database(tmp_path):

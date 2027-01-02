@@ -68,6 +68,12 @@ VERDICTS = (UNVERIFIED, REJECT, PROVISIONAL, ACCEPT)
 
 AUDIT_SCHEMA = "sharescan_v2_stage3_audit_v1"
 
+# FAKEDATA provenance gate tags (CR-FINSCAN-V2-FAKEDATA-001).
+FAKEDATA_PARTIAL = "PARTIAL_FAKEDATA"
+FAKEDATA_FULL = "FULL_FAKEDATA"
+FAKEDATA_CENSORED = "CENSORED_NO_USABLE_BARS"
+FAKEDATA_BLOCKED = (FAKEDATA_PARTIAL, FAKEDATA_FULL, FAKEDATA_CENSORED)
+
 _REQUIRED_COLUMNS = ("rule_id", "ticker", "trade_date", "signal_fires")
 
 
@@ -407,10 +413,16 @@ def compute_cluster_counts(
         Counted = DF["counted_independent"].fillna(False).astype(bool)
     else:
         Counted = Fires
+    # Non-CLEAN FAKEDATA rows never contribute to promoted cluster counts.
+    FakeBlocked = pd.Series(False, index=DF.index)
+    if "fakedata_tag" in DF.columns:
+        FakeBlocked = DF["fakedata_tag"].astype(str).isin(FAKEDATA_BLOCKED)
+    Promotable = Counted & ~FakeBlocked
     Raw = int(Fires.sum())
-    Post = int(Counted.sum())
+    Post = int(Promotable.sum())
+    FakeExcluded = int((Counted & FakeBlocked).sum())
     if "trade_date" in DF.columns:
-        Dates = pd.to_datetime(DF.loc[Counted, "trade_date"], errors="coerce")
+        Dates = pd.to_datetime(DF.loc[Promotable, "trade_date"], errors="coerce")
         Effective = int(Dates.dropna().nunique())
     else:
         Effective = 0
@@ -425,6 +437,7 @@ def compute_cluster_counts(
         "raw_count": Raw,
         "post_cooldown_count": Post,
         "effective_count": Effective,
+        "fakedata_excluded_count": FakeExcluded,
         "trials_count": T,
         "selection_source": str(selection_source),
         "decay": D,
@@ -498,6 +511,26 @@ def evaluate_stage3_gate(
     Reasons: list[str] = []
     Verdict: str
 
+    def _fakedata_blocked() -> bool:
+        Tags = M.get("fakedata_tag", M.get("fakedata_tags"))
+        if Tags is not None:
+            if isinstance(Tags, (str, bytes)):
+                Tags = [Tags]
+            try:
+                if any(str(T) in FAKEDATA_BLOCKED for T in Tags):
+                    return True
+            except TypeError:
+                pass
+        for Key in ("partial_fakedata_count", "full_fakedata_count", "fakedata_blocked_count"):
+            try:
+                if float(M.get(Key) or 0) > 0:
+                    return True
+            except (TypeError, ValueError):
+                pass
+        return bool(M.get("fakedata_not_clean"))
+
+    FakeBlocked = _fakedata_blocked()
+
     if Eff is None or Eff < float(Cfg.min_effective_count):
         Verdict = UNVERIFIED
         Reasons.append("insufficient_effective_count" if Eff is not None else "missing_effective_count")
@@ -518,6 +551,9 @@ def evaluate_stage3_gate(
     elif Ret < float(Cfg.min_val_test_retention) - float(Cfg.eps):
         Verdict = REJECT
         Reasons.append("val_test_retention_below_min")
+    elif FakeBlocked:
+        Verdict = PROVISIONAL
+        Reasons.append("fakedata_not_accept_eligible")
     elif Trials > float(Cfg.max_trials_for_accept):
         Verdict = PROVISIONAL
         Reasons.append("high_trials_cap")
@@ -531,6 +567,7 @@ def evaluate_stage3_gate(
         "oos_expectancy_ok": bool(Oos is not None and Oos > float(Cfg.min_oos_expectancy) + float(Cfg.eps)),
         "val_test_retention_ok": bool(Ret is not None and Ret >= float(Cfg.min_val_test_retention) - float(Cfg.eps)),
         "within_trial_cap": bool(Trials is not None and Trials <= float(Cfg.max_trials_for_accept)),
+        "fakedata_clean": bool(not FakeBlocked),
     }
     MetricsOut = {
         "effective_count": Eff if Eff is not None else M.get("effective_count"),

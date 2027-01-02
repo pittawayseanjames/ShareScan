@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 
 import tn_purpose as stp
-from tn_arena import Arena, benchmark_close
+from tn_arena import Arena, benchmark_close, fakedata_mask
 
 NaN = float("nan")
 RANGE_WINDOW = 252
@@ -1248,7 +1248,9 @@ def _frame(Arena_: Arena, Ticker: str) -> pd.DataFrame | None:
     S = Arena_.tickers.get(Ticker)
     if S is None:
         return None
-    U = np.where(S.usable)[0]
+    # Scanner guard: mask FAKEDATA before reading any numeric slot, regardless
+    # of any tuning opt-in flag on the arena.
+    U = np.where(S.usable & ~fakedata_mask(S))[0]
     if U.size == 0:
         return None
     Close = S.close[U].astype(float)
@@ -1257,7 +1259,7 @@ def _frame(Arena_: Arena, Ticker: str) -> pd.DataFrame | None:
         "Low": S.low[U].astype(float), "Close": Close, "Volume": S.volume[U].astype(float),
     })
     T["Ret_1"] = T["Close"].pct_change()
-    Bench = benchmark_close(Arena_, Ticker, S.day[U])
+    Bench = benchmark_close(Arena_, Ticker, S.day[U], AllowFakeData=False)
     if Bench is None:
         T["Bench_Close"] = np.full(U.size, np.nan)
         T["Bench_Ret_1"] = np.full(U.size, np.nan)
@@ -1321,6 +1323,8 @@ def signal_at(Arena_: Arena, Ticker: str, Pos: int, TestID: str, Params: dict) -
     S = Arena_.tickers.get(Ticker)
     if S is None or Pos < 0 or Pos >= len(S) or not S.usable[Pos]:
         return NaN
+    if bool(fakedata_mask(S)[Pos]):
+        return NaN                       # scanner path always masks FAKEDATA
     if TestID not in HANDLERS:
         raise KeyError(f"no builtin signal for {TestID}")
     Arr = series_for(Arena_, Ticker, TestID, Params)

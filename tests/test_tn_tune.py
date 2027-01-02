@@ -373,3 +373,147 @@ def test_main_runs_on_synthetic_db(tmp_path, Arena_):
     assert (tmp_path / "sum" / "Mom_20_topx.json").is_file()
     assert (tmp_path / "sum" / "Drawdown_252_topx.json").is_file()
     assert (tmp_path / "out" / "evidence.jsonl").is_file()
+
+
+def _legacy_cli_db(tmp_path, Arena_):
+    Db = tmp_path / "database" / "datalayer.sqlite"
+    Db.parent.mkdir()
+    _write_cli_db(Db, Arena_)
+    return Db
+
+
+def test_main_legacy_db_warns_by_default(tmp_path, Arena_, capsys):
+    Db = _legacy_cli_db(tmp_path, Arena_)
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20"))
+    Cap = capsys.readouterr()
+    assert Code == 0
+    assert "warning:" in Cap.err and "legacy database" in Cap.err and "read-only" in Cap.err
+    assert (tmp_path / "out" / "evidence.jsonl").is_file()
+
+
+def test_main_legacy_db_strict_fails_before_writes(tmp_path, Arena_, capsys):
+    Db = _legacy_cli_db(tmp_path, Arena_)
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20", ["--strict-db"]))
+    Cap = capsys.readouterr()
+    assert Code == 1
+    assert "strict-db" in Cap.err and "refusing legacy database path" in Cap.err
+    assert not (tmp_path / "out").exists()
+    assert not (tmp_path / "sum").exists()
+
+
+@pytest.mark.parametrize("TargetArg", ["out", "sum"])
+def test_main_rejects_legacy_output_and_summary_symlinks(tmp_path, Arena_, capsys, TargetArg):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Legacy = tmp_path / "database" / "datalayer.sqlite"
+    Legacy.parent.mkdir()
+    Legacy.write_text("legacy data", encoding="utf-8")
+    Link = tmp_path / TargetArg
+    Link.symlink_to(Legacy)
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20"))
+    Cap = capsys.readouterr()
+    assert Code == 1
+    assert "refusing legacy database path as output target" in Cap.err
+    assert Legacy.read_text(encoding="utf-8") == "legacy data"
+    Other = "sum" if TargetArg == "out" else "out"
+    assert not (tmp_path / Other).exists()
+
+
+def test_partial_breakdown_reports_counts_and_reason_tallies(Arena_, tmp_path):
+    vh._STOP.set()
+    try:
+        Report = vh.run_harness(Arena_, ["Mom_20", "Vol_Ratio"], _cfg(tmp_path, MaxCandidates=2), RunID="pb1")
+    finally:
+        vh._STOP.clear()
+    BD = Report["partial_breakdown"]
+    assert BD["incomplete"] and BD["partial"] and BD["stopped"]
+    assert BD["missing_summaries_count"] == 2 and Report["missing_summaries_count"] == 2
+    assert BD["tests_requested"] == 2 and BD["tests_summarised"] == 0
+    assert "resumed_skipped" in BD and "resume_done_rows" in BD
+    assert isinstance(BD["skip_reason_tallies"], dict)
+    assert "right_censored" in Report["arena_diagnostics"]
+    assert "codes_nonempty" in Report["arena_diagnostics"]
+    assert isinstance(Report["event_reason_counts"], dict)
+    assert "benchmark_coverage" in Report["preflight"]
+    # no_signal run surfaces skip reason tallies (not partial, but still reported)
+    Report2 = vh.run_harness(Arena_, ["Mom_20"], _cfg(tmp_path / "ns", MinEvents=100000, MaxCandidates=2), RunID="pb2")
+    BD2 = Report2["partial_breakdown"]
+    assert BD2["skip_reason_tallies"].get("insufficient_events", 0) > 0
+    assert not BD2["partial"]
+
+
+def test_preflight_includes_benchmark_failure_reasons(Arena_):
+    Pre = vh.preflight_check(["W1_Bench_Vol_Percentile"], "builtin", None, "eval", Arena_=Arena_)
+    assert Pre["status"] == "ok"
+    Cov = Pre["benchmark_coverage"]
+    assert set(Cov["failure_reasons"]) == set(Arena_.tickers)
+    assert all(V == "absent_in_arena" for V in Cov["failure_reasons"].values())
+    assert Cov["reason_counts"]["absent_in_arena"] == len(Arena_.tickers)
+    assert Cov["fallback_status"] == "none"
+
+
+def test_main_rejects_legacy_registry_report_target(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Legacy = tmp_path / "database" / "datalayer.sqlite"
+    Legacy.parent.mkdir()
+    Legacy.write_text("legacy data", encoding="utf-8")
+    Link = tmp_path / "registry_report.json"
+    Link.symlink_to(Legacy)
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20", ["--registry-report", str(Link)]))
+    Cap = capsys.readouterr()
+    assert Code == 1
+    assert "refusing legacy database path as output target" in Cap.err
+    assert Legacy.read_text(encoding="utf-8") == "legacy data"
+    assert not (tmp_path / "out").exists() and not (tmp_path / "sum").exists()
+
+
+def test_main_writes_valid_registry_report_and_benchmark_failures(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Reg = tmp_path / "registry.json"
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20", ["--benchmark", "NOPE", "--registry-report", str(Reg)]))
+    Cap = capsys.readouterr()
+    assert Code == 0
+    assert Reg.is_file() and json.loads(Reg.read_text(encoding="utf-8"))["totals"]["total"] == 106
+    assert "fallback_status=configured_absent_in_arena" in Cap.out
+    Report = json.loads(Cap.out[Cap.out.index("{"):])
+    Cov = Report["benchmark_coverage"]
+    assert Cov["fallback_requested"] == "NOPE" and Cov["fallback_resolved"] is None
+    assert Cov["reason_counts"].get("absent_in_arena", 0) == Cov["nan"]
+    assert set(Cov["failure_reasons"]) == set(Arena_.tickers)
+    assert Report["preflight"]["benchmark_coverage"]["fallback_status"] == "configured_absent_in_arena"
+
+
+def test_main_fails_closed_on_output_resolve_oserror(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    LoopA, LoopB = tmp_path / "loop_a", tmp_path / "loop_b"
+    LoopA.symlink_to(LoopB)
+    LoopB.symlink_to(LoopA)
+    Args = _cli_args(Db, tmp_path, "Mom_20")
+    Args[Args.index("--out-dir") + 1] = str(LoopA)
+    Code = vh.main(Args)
+    Cap = capsys.readouterr()
+    assert Code == 1
+    assert "error:" in Cap.err
+    assert not (tmp_path / "sum").exists()
+
+
+def test_resume_store_rejects_legacy_symlink(tmp_path, Arena_, capsys):
+    Db = tmp_path / "t.sqlite"
+    _write_cli_db(Db, Arena_)
+    Legacy = tmp_path / "database" / "datalayer.sqlite"
+    Legacy.parent.mkdir()
+    Legacy.write_text("legacy data", encoding="utf-8")
+    Out = tmp_path / "out"
+    Out.mkdir()
+    (Out / st.V2_STORE_NAME).symlink_to(Legacy)
+    with pytest.raises(ValueError):
+        vh.resume_done_keys(Out, "eval")
+    Code = vh.main(_cli_args(Db, tmp_path, "Mom_20"))
+    Cap = capsys.readouterr()
+    assert Code == 1
+    assert "refusing legacy database path as output target" in Cap.err
+    assert Legacy.read_text(encoding="utf-8") == "legacy data"
+    assert not (tmp_path / "sum").exists()

@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from tn_arena import Arena, TickerSeries
+from tn_arena import Arena, TickerSeries, benchmark_close, benchmark_name
 
 FUND_WORDS = ("etf", "etc", "fund", "trust", "closed-end", "investment")
 
@@ -68,17 +68,19 @@ class Outcome:
 
 
 def _benchmark_return(Arena_: Arena, Series: TickerSeries, StartDay: int, EndDay: int) -> float | None:
-    """Benchmark close-to-close return between two dates, or None if not available."""
-    Name = Series.benchmark
-    if not Name or Name not in Arena_.tickers:
+    """Benchmark close-to-close return between two dates, or None if not available.
+
+    Uses the same resolution as benchmark_close(), including the share's own
+    benchmark field, the arena fallback ticker, and the no-self-benchmark rule.
+    Trailing as-of closes make this agree with benchmark_close().
+    """
+    if benchmark_name(Arena_, Series.ticker) is None:
         return None
-    B = Arena_.tickers[Name]
-    I0 = B.index_on_or_after(StartDay)
-    I1 = B.index_on_or_after(EndDay)
-    if I0 >= len(B) or I1 >= len(B) or not B.usable[I0] or not B.usable[I1]:
+    Close = benchmark_close(Arena_, Series.ticker, np.array([int(StartDay), int(EndDay)], dtype=np.int64))
+    if Close is None or not bool(np.all(np.isfinite(Close))):
         return None
-    A, Z = float(B.close[I0]), float(B.close[I1])
-    if not (np.isfinite(A) and np.isfinite(Z)) or A <= 0:
+    A, Z = float(Close[0]), float(Close[1])
+    if A <= 0:
         return None
     return Z / A - 1.0
 
