@@ -131,6 +131,8 @@ V2 research harness (read-only database; writes only under v2_out/ and v2_summar
   v2_eval.py        evaluation helpers
   v2_sensitivity.py real-database slice sweeps and kill-gate (blocked when the database is absent)
   v2_store.py       isolated V2 store, JSONL evidence and atomic .tmp + fsync + os.replace writes
+  tools/promote_v2_params.py  reviewable promotion manifest from v2_summary/<test>_topx.json (score carry-forward; hit_bound must be False; quarantines Rel_Mom_60 and Range_Pos_252); never saves a profile
+  Promotion ledger: docs/_v2_promotion_ledger.md records manual promotion decisions; no V2 sweep promotes a parameter by itself.
   Open-item decisions: tebvwap is not implemented and is not added; the latest/"now" row is never scored (only completed forward-horizon events are used); ut_tune_v2.py stays in place.
   ytest.py          ad-hoc data/provider diagnostic; not a pytest test
   ytest2.py         ad-hoc data/provider diagnostic; not a pytest test
