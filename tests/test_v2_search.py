@@ -168,3 +168,98 @@ def test_base_override_is_validated_and_used():
 def test_unknown_method_is_refused():
     with pytest.raises(ValueError):
         vs.generate_candidates("Vol_Ratio", Method="magic")
+
+
+def test_bounds_by_name_enforces_custom_lo_and_hi():
+    Bound = {"n": (12, 30)}
+    assert vs.validate_params("Mom_20", {"n": 12}, BoundsByName=Bound) == {"n": 12}
+    assert vs.validate_params("Mom_20", {"n": 30}, BoundsByName=Bound) == {"n": 30}
+    with pytest.raises(ValueError):
+        vs.validate_params("Mom_20", {"n": 11}, BoundsByName=Bound)
+    with pytest.raises(ValueError):
+        vs.validate_params("Mom_20", {"n": 31}, BoundsByName=Bound)
+    # default bounds are still refused when a tighter custom lower bound is set
+    Lo, _Hi = vs.bounds_for("n", 20)
+    if Lo < 12:
+        with pytest.raises(ValueError):
+            vs.validate_params("Mom_20", {"n": Lo}, BoundsByName=Bound)
+
+
+def test_bounds_by_name_rejects_bad_bounds_and_unknown_window():
+    with pytest.raises(ValueError):
+        vs.validate_params("Mom_20", {"n": 20}, BoundsByName={"n": (30, 12)})
+    with pytest.raises(ValueError):
+        vs.validate_params("Mom_20", {"n": 20}, BoundsByName={"n": (12.5, 30)})
+    with pytest.raises(ValueError):
+        vs.validate_params("Mom_20", {"n": 20}, BoundsByName={"other": (1, 5)})
+    with pytest.raises(ValueError):
+        vs.validate_params("Mom_20", {"n": 20}, BoundsByName={"n": (0, 5)})
+
+
+def test_order_rules_beat_bounds_overrides():
+    # custom bounds allow short=60 and long=60, but ORDER_RULES still refuse equality
+    Bound = {"short": (10, 100), "long": (10, 100)}
+    assert vs.validate_params("Vol_Ratio", {"short": 20, "long": 60}, BoundsByName=Bound)
+    with pytest.raises(ValueError):
+        vs.validate_params("Vol_Ratio", {"short": 60, "long": 60}, BoundsByName=Bound)
+    with pytest.raises(ValueError):
+        vs.validate_params("Vol_Ratio", {"short": 80, "long": 60}, BoundsByName=Bound)
+    # generate_candidates never emits an ORDER_RULES violation under overrides
+    Cands = vs.generate_candidates("Vol_Ratio", MaxCandidates=10, BoundsByName=Bound)
+    assert Cands and all(10 <= C["short"] < C["long"] <= 100 for C in Cands)
+
+
+def test_generate_candidates_respects_bounds_by_name():
+    Bound = {"n": (12, 28)}
+    Cands = vs.generate_candidates("Mom_20", MaxCandidates=5, BoundsByName=Bound)
+    assert Cands and all(12 <= C["n"] <= 28 for C in Cands)
+    assert all(vs.validate_params("Mom_20", C, BoundsByName=Bound) == C for C in Cands)
+    TwoD = vs.generate_candidates("Vol_Ratio", MaxCandidates=8, BoundsByName={"short": (10, 30), "long": (40, 90)})
+    assert TwoD and all(10 <= C["short"] <= 30 and 40 <= C["long"] <= 90 and C["short"] < C["long"] for C in TwoD)
+
+
+def test_neighborhood_candidates_dedupe_bounds_and_cap():
+    Bound = {"n": (10, 40)}
+    Seeds = [{"n": 20}]
+    Cands = vs.generate_neighborhood_candidates("Mom_20", Seeds, BufFrac=0.5, MaxCandidates=20, TopK=1, BoundsByName=Bound)
+    H = [vs.candidate_key("Mom_20", C) for C in Cands]
+    assert len(H) == len(set(H))
+    assert all(10 <= C["n"] <= 40 for C in Cands)
+    assert all(vs.validate_params("Mom_20", C, BoundsByName=Bound) == C for C in Cands)
+    assert len(Cands) <= 20
+    # neighbors are on one axis only
+    assert {"n": 20} in Cands
+
+
+def test_neighborhood_topk_diversity_skips_near_duplicate_seeds():
+    Bound = {"n": (10, 100)}
+    NearDup = [{"n": 40}, {"n": 41}, {"n": 42}]
+    One = vs.generate_neighborhood_candidates("Mom_20", NearDup, BufFrac=0.1, MaxCandidates=20, TopK=1, MinSepFrac=0.2, BoundsByName=Bound)
+    Hashes = {vs.candidate_key("Mom_20", C) for C in One}
+    assert vs.candidate_key("Mom_20", {"n": 40}) in Hashes
+    assert vs.candidate_key("Mom_20", {"n": 41}) not in Hashes
+    assert vs.candidate_key("Mom_20", {"n": 42}) not in Hashes
+    Far = [{"n": 20}, {"n": 80}]
+    Two = vs.generate_neighborhood_candidates("Mom_20", Far, BufFrac=0.1, MaxCandidates=20, TopK=2, MinSepFrac=0.2, BoundsByName=Bound)
+    H2 = {vs.candidate_key("Mom_20", C) for C in Two}
+    assert vs.candidate_key("Mom_20", {"n": 20}) in H2
+    assert vs.candidate_key("Mom_20", {"n": 80}) in H2
+
+
+def test_neighborhood_candidates_validate_seeds_and_order_rules():
+    with pytest.raises(ValueError):
+        vs.generate_neighborhood_candidates("Mom_20", [{"n": 999}], BoundsByName={"n": (10, 20)})
+    # neighbor that would break short < long is dropped, not emitted
+    Cands = vs.generate_neighborhood_candidates("Vol_Ratio", [{"short": 20, "long": 22}], BufFrac=0.2,
+                                                MaxCandidates=20, TopK=1,
+                                                BoundsByName={"short": (10, 40), "long": (20, 60)})
+    assert all(C["short"] < C["long"] for C in Cands)
+    H = [vs.candidate_key("Vol_Ratio", C) for C in Cands]
+    assert len(H) == len(set(H))
+
+
+def test_bounds_fingerprint_is_order_independent():
+    A = vs.bounds_fingerprint({"n": (10, 40), "base": (20, 90)})
+    B = vs.bounds_fingerprint({"base": (20, 90), "n": (10, 40)})
+    C = vs.bounds_fingerprint({"n": (10, 41), "base": (20, 90)})
+    assert A == B and A != C and vs.bounds_fingerprint(None) == ""

@@ -6,7 +6,7 @@ and that the notes name only files that exist.
 
 1. WHAT IT IS
 -------------
-A personal Python and SQLite system (called FinScan in the code) that runs on an Android tablet in Termux, Python 3.13. It keeps daily prices, and some
+A personal Python and SQLite system (called ShareScan in the code) that runs on an Android tablet in Termux, Python 3.13. It keeps daily prices, and some
 15-minute prices, for about 960 US and London shares and funds, checks and repairs them, works out 33 indicators for every day, and scores the
 newest day of each share for a short-term recovery.
 
@@ -119,7 +119,19 @@ Utilities
   ut_tune.py        tuning CLI: --build, --report, --search, --segments, --freeze, --final-test, --sync, --v2
   ut_tune_research.py  parameter search, freeze, final test, sync
   ut_tune_segments.py  historical rolling folds (ends by 2018), optional --auto-save-as / --save-best-as
-  ut_tune_v2.py     V2 independent per-test research (ut_tune.py --v2): historical search space, forward outcomes, evidence in database/datalayer_test_research.sqlite (v2_runs, v2_configs, v2_evidence); no profile is saved or promoted
+  ut_tune_v2.py     V2 independent per-test research (ut_tune.py --v2): historical search space, forward outcomes, evidence in database/datalayer_test_research.sqlite (v2_runs, v2_configs, v2_evidence); no profile is saved or promoted. Kept for now; v2_harness.py does not remove or replace it
+V2 research harness (read-only database; writes only under v2_out/ and v2_summary/)
+  v2_arena.py       read-once snapshot loader, benchmark lookup, fold maker and fold slicer
+  v2_purpose.py     purpose catalogue and the 7 Info-only IDs (never scored)
+  v2_search.py      per-test search space, optional window-bounds overrides, neighborhood candidates and candidate_key (source/version aware)
+  v2_signals.py     builtin signal engine for all 106 registry IDs; strictly trailing, no legacy import
+  v2_events.py      frozen ternary event table; only bars with a complete forward horizon enter it
+  v2_outcomes.py    forward outcome and cost helpers
+  v2_harness.py     CLI runner: eval/walk/plateau/null, two-stage stability beam search, window-bounds overrides, Info-only skips, atomic summaries and evidence
+  v2_eval.py        evaluation helpers
+  v2_sensitivity.py real-database slice sweeps and kill-gate (blocked when the database is absent)
+  v2_store.py       isolated V2 store, JSONL evidence and atomic .tmp + fsync + os.replace writes
+  Open-item decisions: tebvwap is not implemented and is not added; the latest/"now" row is never scored (only completed forward-horizon events are used); ut_tune_v2.py stays in place.
   ytest.py          ad-hoc data/provider diagnostic; not a pytest test
   ytest2.py         ad-hoc data/provider diagnostic; not a pytest test
   ytest3.py         ad-hoc data/provider diagnostic; not a pytest test

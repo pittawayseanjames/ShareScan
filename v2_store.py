@@ -108,6 +108,8 @@ def trial_record(
     NullP: float | None = None,
     Detail: str = "",
     CreatedUTC: str | None = None,
+    Stage: str = "",
+    BoundsFingerprint: str = "",
 ) -> dict:
     """Build one trial record with every key present."""
     if Status not in VALID_STATUS:
@@ -118,6 +120,7 @@ def trial_record(
         "fold": Fold, "status": Status, "top_x_avg_score": TopXAvgScore, "peak_score": PeakScore,
         "n_events": NEvents, "missing_rate": MissingRate, "null_p": NullP, "detail": Detail,
         "created_utc": CreatedUTC or utc_now(),
+        "stage": str(Stage), "bounds_fingerprint": str(BoundsFingerprint),
     }
 
 
@@ -197,10 +200,13 @@ def write_topx(
     Score: str = "top_x_avg_score",
     Key: str = "candidate_hash",
     IncludeUnscored: bool = False,
+    Meta: dict | None = None,
 ) -> Path:
     """Deduplicated, sorted, capped summary written atomically to <Name>_topx.json.
     With IncludeUnscored=True, candidates without a score (no_signal, failed)
-    follow the ranked rows, so every candidate is visible in the summary."""
+    follow the ranked rows, so every candidate is visible in the summary.
+    Meta adds run/summary metadata fields (stage, bounds, cumulative trials,
+    hit_bound) without overriding the fixed payload keys."""
     if TopX < 1:
         raise ValueError("TopX must be >= 1")
     Unique = dedupe_topx(Rows, Score, Key)
@@ -211,6 +217,9 @@ def write_topx(
         "count_unscored": len(Unscored),
         "rows": Unique[: int(TopX)] + Unscored,
     }
+    for K, V in (Meta or {}).items():
+        if K not in Payload:
+            Payload[K] = V
     return atomic_write_json(Path(SummaryDir) / f"{Name}_topx.json", Payload)
 
 
@@ -229,9 +238,13 @@ SCHEMA = (
     "CREATE TABLE IF NOT EXISTS v2_trials (id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL, mode TEXT NOT NULL, "
     "test_id TEXT NOT NULL, candidate_hash TEXT NOT NULL, params_json TEXT NOT NULL, fold INTEGER, status TEXT NOT NULL, "
     "top_x_avg_score REAL, peak_score REAL, n_events INTEGER, missing_rate REAL, null_p REAL, "
-    "detail TEXT NOT NULL DEFAULT '', created_utc TEXT NOT NULL);",
+    "detail TEXT NOT NULL DEFAULT '', created_utc TEXT NOT NULL, "
+    "stage TEXT NOT NULL DEFAULT '', bounds_fingerprint TEXT NOT NULL DEFAULT '');",
     "CREATE INDEX IF NOT EXISTS ix_v2_trials_test ON v2_trials (test_id, candidate_hash);",
 )
+
+# Columns added after the first schema: existing stores are migrated in place.
+_MIGRATIONS = (("stage", "TEXT NOT NULL DEFAULT ''"), ("bounds_fingerprint", "TEXT NOT NULL DEFAULT ''"))
 
 
 class V2Store:
@@ -245,6 +258,10 @@ class V2Store:
         try:
             for Sql in SCHEMA:
                 Conn.execute(Sql)
+            Have = {str(R[1]) for R in Conn.execute("PRAGMA table_info(v2_trials)")}
+            for Col, Decl in _MIGRATIONS:
+                if Col not in Have:
+                    Conn.execute(f"ALTER TABLE v2_trials ADD COLUMN {Col} {Decl}")
             Conn.commit()
         finally:
             Conn.close()
@@ -283,12 +300,13 @@ class V2Store:
         try:
             Cur = Conn.execute(
                 "INSERT INTO v2_trials (run_id, mode, test_id, candidate_hash, params_json, fold, status, top_x_avg_score, "
-                "peak_score, n_events, missing_rate, null_p, detail, created_utc) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "peak_score, n_events, missing_rate, null_p, detail, created_utc, stage, bounds_fingerprint) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (Trial["run_id"], Trial["mode"], Trial["test_id"], Trial["candidate_hash"],
                  json.dumps(Trial.get("params") or {}, sort_keys=True), Trial.get("fold"), Trial["status"],
                  Trial.get("top_x_avg_score"), Trial.get("peak_score"), Trial.get("n_events"),
                  Trial.get("missing_rate"), Trial.get("null_p"), Trial.get("detail", ""),
-                 Trial.get("created_utc") or utc_now()),
+                 Trial.get("created_utc") or utc_now(), Trial.get("stage", ""), Trial.get("bounds_fingerprint", "")),
             )
             Conn.commit()
             return int(Cur.lastrowid)
@@ -306,10 +324,11 @@ class V2Store:
                              json.dumps(T.get("params") or {}, sort_keys=True), T.get("fold"), T["status"],
                              T.get("top_x_avg_score"), T.get("peak_score"), T.get("n_events"),
                              T.get("missing_rate"), T.get("null_p"), T.get("detail", ""),
-                             T.get("created_utc") or utc_now()))
+                             T.get("created_utc") or utc_now(), T.get("stage", ""), T.get("bounds_fingerprint", "")))
             Conn.executemany(
                 "INSERT INTO v2_trials (run_id, mode, test_id, candidate_hash, params_json, fold, status, top_x_avg_score, "
-                "peak_score, n_events, missing_rate, null_p, detail, created_utc) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "peak_score, n_events, missing_rate, null_p, detail, created_utc, stage, bounds_fingerprint) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 Rows,
             )
             Conn.commit()
@@ -343,6 +362,48 @@ class V2Store:
     def topx_rows(self, TestID: str, Score: str = "top_x_avg_score") -> list[dict]:
         """Deduplicated candidate rows for one test, best score per candidate."""
         return dedupe_topx(self.trials(TestID), Score=Score)
+
+    def resume_done_keys(
+        self,
+        TestID: str,
+        BoundsFingerprint: str = "",
+        Stage: str = "",
+        Mode: str = "",
+        Statuses: tuple[str, ...] = ("ok",),
+    ) -> set[str]:
+        """Candidate hashes already evaluated under the exact same scope.
+
+        The scope is (candidate_hash, bounds_fingerprint, stage, mode), so a
+        resume never skips a candidate that was evaluated under different
+        bounds, in another stage, or in another mode. candidate_hash itself
+        is unchanged.
+        """
+        Sql = "SELECT DISTINCT candidate_hash FROM v2_trials WHERE test_id=? AND bounds_fingerprint=? AND stage=? AND mode=?"
+        Args: list = [TestID, str(BoundsFingerprint), str(Stage), str(Mode)]
+        if Statuses:
+            Sql += " AND status IN (" + ",".join("?" for _ in Statuses) + ")"
+            Args.extend(Statuses)
+        Conn = self._connect()
+        try:
+            return {str(R[0]) for R in Conn.execute(Sql, Args)}
+        finally:
+            Conn.close()
+
+    def runs(self) -> list[dict]:
+        """All run records with their parsed detail metadata."""
+        Conn = self._connect()
+        try:
+            Out = []
+            for R in Conn.execute("SELECT * FROM v2_runs ORDER BY started_utc, run_id"):
+                D = dict(R)
+                try:
+                    D["detail"] = json.loads(D.pop("detail_json") or "{}")
+                except (TypeError, ValueError):
+                    D["detail"] = {}
+                Out.append(D)
+            return Out
+        finally:
+            Conn.close()
 
     def summary_counts(self) -> dict[str, int]:
         Conn = self._connect()

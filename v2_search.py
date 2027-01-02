@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from typing import Mapping
 
 import numpy as np
 
@@ -154,6 +155,8 @@ SPECIAL_BOUNDS: dict[str, tuple[int, int]] = {"fwd": (2, 40), "recent": (5, 120)
 
 DEFAULT_MAX_CANDIDATES = 17
 
+# Optional per-window bounds override: window name -> (lo, hi).
+BoundsMap = Mapping[str, tuple[int, int]]
 
 def params_default(TestID: str) -> dict[str, int]:
     """Copy of the frozen window defaults for one test. Raises KeyError if unknown."""
@@ -172,6 +175,44 @@ def bounds_for(Name: str, Default: int) -> tuple[int, int]:
     return Lo, Hi
 
 
+def _clean_bound(Name: str, Bound) -> tuple[int, int]:
+    """Validate one override bound: two integers with lo <= hi and lo >= 1."""
+    try:
+        Lo, Hi = Bound
+    except (TypeError, ValueError) as Exc:
+        raise ValueError(f"bounds for {Name!r} must be a (lo, hi) pair, got {Bound!r}") from Exc
+    if isinstance(Lo, bool) or isinstance(Hi, bool) or not isinstance(Lo, (int, np.integer)) or not isinstance(Hi, (int, np.integer)):
+        raise ValueError(f"bounds for {Name!r} must be integers, got {Bound!r}")
+    Lo, Hi = int(Lo), int(Hi)
+    if Lo < 1:
+        raise ValueError(f"bounds for {Name!r}: lo must be >= 1, got {Lo}")
+    if Lo > Hi:
+        raise ValueError(f"bounds for {Name!r}: lo={Lo} must be <= hi={Hi}")
+    return Lo, Hi
+
+
+def effective_bounds(TestID: str, BoundsByName: BoundsMap | None = None) -> dict[str, tuple[int, int]]:
+    """Effective bounds per window of one test: bound overrides, else bounds_for()."""
+    if TestID not in WINDOW_DEFAULTS:
+        raise KeyError(f"unknown test id: {TestID}")
+    Allowed = WINDOW_DEFAULTS[TestID]
+    Out = {Name: bounds_for(Name, Default) for Name, Default in Allowed.items()}
+    for Name, Bound in (BoundsByName or {}).items():
+        if Name not in Allowed:
+            raise ValueError(f"{TestID}: bounds override for unknown window {Name!r}")
+        Out[Name] = _clean_bound(Name, Bound)
+    return Out
+
+
+def bounds_fingerprint(BoundsByName: BoundsMap | None = None) -> str:
+    """Short stable fingerprint of a bounds override map ('' when there is none)."""
+    if not BoundsByName:
+        return ""
+    Pairs = sorted((str(K), int(V[0]), int(V[1])) for K, V in BoundsByName.items())
+    Blob = json.dumps(Pairs, sort_keys=True)
+    return hashlib.sha1(Blob.encode("utf-8")).hexdigest()[:16]
+
+
 def check_order(Params: dict[str, int]) -> list[str]:
     """Ordering violations for a parameter dict (empty list when valid)."""
     Out: list[str] = []
@@ -183,11 +224,16 @@ def check_order(Params: dict[str, int]) -> list[str]:
     return Out
 
 
-def validate_params(TestID: str, Params: dict[str, int]) -> dict[str, int]:
-    """Check keys, integer type, bounds and ordering. Returns a clean dict."""
+def validate_params(TestID: str, Params: dict[str, int], BoundsByName: BoundsMap | None = None) -> dict[str, int]:
+    """Check keys, integer type, bounds and ordering. Returns a clean dict.
+
+    BoundsByName optionally overrides the [lo, hi] bounds of named windows
+    (both the lower and the upper bound). ORDER_RULES always take precedence.
+    """
     if TestID not in WINDOW_DEFAULTS:
         raise KeyError(f"unknown test id: {TestID}")
     Allowed = WINDOW_DEFAULTS[TestID]
+    Bounds = effective_bounds(TestID, BoundsByName)
     Clean: dict[str, int] = {}
     for Key, Value in (Params or {}).items():
         if Key not in Allowed:
@@ -195,7 +241,7 @@ def validate_params(TestID: str, Params: dict[str, int]) -> dict[str, int]:
         if isinstance(Value, bool) or not isinstance(Value, (int, np.integer)):
             raise ValueError(f"{TestID}: window {Key!r} must be an integer, got {Value!r}")
         V = int(Value)
-        Lo, Hi = bounds_for(Key, Allowed[Key])
+        Lo, Hi = Bounds[Key]
         if V < Lo or V > Hi:
             raise ValueError(f"{TestID}: window {Key}={V} outside bounds [{Lo}, {Hi}]")
         Clean[Key] = V
@@ -208,9 +254,24 @@ def validate_params(TestID: str, Params: dict[str, int]) -> dict[str, int]:
     return Clean
 
 
-def candidate_key(TestID: str, Params: dict[str, int]) -> str:
-    """Canonical candidate hash: SHA-1 of the test ID and sorted parameters."""
-    Blob = json.dumps({"test": TestID, "params": {K: int(Params[K]) for K in sorted(Params)}}, sort_keys=True)
+def candidate_key(
+    TestID: str,
+    Params: dict[str, int],
+    Source: str | None = None,
+    EngineVersion: str | None = None,
+) -> str:
+    """Canonical candidate hash: SHA-1 of the test ID and sorted parameters.
+
+    When Source / EngineVersion are supplied they are part of the hash, so a
+    signal-engine or signal-source change cannot reuse stale failed rows.
+    Calls without them keep the original parameter-only hash.
+    """
+    Payload = {"test": TestID, "params": {K: int(Params[K]) for K in sorted(Params)}}
+    if Source is not None:
+        Payload["source"] = str(Source)
+    if EngineVersion is not None:
+        Payload["engine_version"] = str(EngineVersion)
+    Blob = json.dumps(Payload, sort_keys=True)
     return hashlib.sha1(Blob.encode("utf-8")).hexdigest()
 
 
@@ -289,18 +350,21 @@ def generate_candidates(
     MaxCandidates: int = DEFAULT_MAX_CANDIDATES,
     Method: str = "auto",
     Seed: int = 0,
+    BoundsByName: BoundsMap | None = None,
 ) -> list[dict[str, int]]:
     """Joint candidate list for one test.
 
     Dim 0 -> [{}]. Dim 1 -> bounded grid. Dim 2-4 -> Sobol points mapped to
     integer bounds, invalid points dropped. Method="auto" picks the generator;
     Method="tpe" uses Optuna TPE when optuna is installed (raises RuntimeError
-    otherwise). Every returned candidate passes validate_params().
+    otherwise). Every returned candidate passes validate_params(). BoundsByName
+    optionally overrides the [lo, hi] bounds of named windows.
     """
     if TestID not in WINDOW_DEFAULTS:
         raise KeyError(f"unknown test id: {TestID}")
+    Bounds = effective_bounds(TestID, BoundsByName)
     if Base is not None:
-        Base = validate_params(TestID, Base)
+        Base = validate_params(TestID, Base, BoundsByName=BoundsByName)
     Defaults = Base or params_default(TestID)
     Dim = _dim_of(TestID)
     if MaxCandidates < 1:
@@ -310,11 +374,11 @@ def generate_candidates(
 
     Names = sorted(Defaults)
     if Method == "tpe":
-        return _tpe_candidates(TestID, Defaults, Names, MaxCandidates, Seed)
+        return _tpe_candidates(TestID, Defaults, Names, MaxCandidates, Seed, BoundsByName=BoundsByName)
 
     if Dim == 1:
         Name = Names[0]
-        Lo, Hi = bounds_for(Name, Defaults[Name])
+        Lo, Hi = Bounds[Name]
         if Method == "auto" or Method == "grid":
             return [{Name: V} for V in _grid(Defaults[Name], Lo, Hi, max(2, MaxCandidates))]
 
@@ -323,11 +387,11 @@ def generate_candidates(
     if Dim > len(_SOBOL_DIRECTION):
         raise ValueError(f"{TestID}: {Dim} windows; Sobol supports 1..4. Give an explicit candidate list.")
 
-    Bounds = [bounds_for(N, Defaults[N]) for N in Names]
+    BoundList = [Bounds[N] for N in Names]
     Out: list[dict[str, int]] = []
     Seen: set[str] = set()
     # the current values are always a candidate
-    Validate = validate_params(TestID, Defaults)
+    Validate = validate_params(TestID, Defaults, BoundsByName=BoundsByName)
     Out.append(Validate)
     Seen.add(candidate_key(TestID, Validate))
     Attempts = 0
@@ -340,10 +404,10 @@ def generate_candidates(
             if len(Out) >= Need:
                 break
             P: dict[str, int] = {}
-            for Name, (Lo, Hi) in zip(Names, Bounds):
+            for Name, (Lo, Hi) in zip(Names, BoundList):
                 P[Name] = int(min(Hi, Lo + int(Row[Names.index(Name)] * (Hi - Lo + 1))))
             try:
-                Clean = validate_params(TestID, P)
+                Clean = validate_params(TestID, P, BoundsByName=BoundsByName)
             except ValueError:
                 continue
             Key = candidate_key(TestID, Clean)
@@ -354,7 +418,100 @@ def generate_candidates(
     return Out
 
 
-def _tpe_candidates(TestID: str, Defaults: dict[str, int], Names: list[str], MaxCandidates: int, Seed: int) -> list[dict[str, int]]:
+def generate_neighborhood_candidates(
+    TestID: str,
+    Seeds: list[dict[str, int]],
+    BufFrac: float = 0.15,
+    MaxCandidates: int = DEFAULT_MAX_CANDIDATES,
+    TopK: int = 3,
+    MinSepFrac: float = 0.15,
+    BoundsByName: BoundsMap | None = None,
+) -> list[dict[str, int]]:
+    """Local Stage-2 candidates: 1-axis integer buffer neighbors of up to TopK seeds.
+
+    Every seed is validated first. Seeds are selected in order, keeping a seed
+    only when it is at least MinSepFrac away in normalized parameter space
+    (L2 over [0, 1] coordinates) from every seed already selected, so
+    near-duplicate winners do not consume the beam. Each selected seed and its
+    one-axis +/- buffer neighbors are clamped to the effective bounds, checked
+    with validate_params (ORDER_RULES still apply) and deduplicated by
+    candidate_key(). Total output is capped at MaxCandidates.
+    """
+    if TestID not in WINDOW_DEFAULTS:
+        raise KeyError(f"unknown test id: {TestID}")
+    if MaxCandidates < 0:
+        raise ValueError("MaxCandidates must be >= 0")
+    if TopK < 1:
+        raise ValueError("TopK must be >= 1")
+    if BufFrac < 0:
+        raise ValueError("BufFrac must be >= 0")
+    if MinSepFrac < 0:
+        raise ValueError("MinSepFrac must be >= 0")
+    Bounds = effective_bounds(TestID, BoundsByName)
+    CleanSeeds = [validate_params(TestID, Seed, BoundsByName=BoundsByName) for Seed in Seeds]
+    if MaxCandidates == 0 or not CleanSeeds:
+        return []
+    Names = sorted(WINDOW_DEFAULTS[TestID])
+
+    def Coords(Params: dict[str, int]) -> np.ndarray:
+        Out = []
+        for Name in Names:
+            Lo, Hi = Bounds[Name]
+            Out.append((float(Params[Name]) - Lo) / float(Hi - Lo) if Hi > Lo else 0.0)
+        return np.asarray(Out, dtype=np.float64)
+
+    Selected: list[dict[str, int]] = []
+    SelectedKeys: set[str] = set()
+    SelectedCoords: list[np.ndarray] = []
+    for Seed in CleanSeeds:
+        if len(Selected) >= TopK:
+            break
+        Key = candidate_key(TestID, Seed)
+        if Key in SelectedKeys:
+            continue
+        Coord = Coords(Seed)
+        if SelectedCoords:
+            Dist = min(float(np.linalg.norm(Coord - C)) for C in SelectedCoords)
+            if Dist < MinSepFrac:
+                continue
+        Selected.append(Seed)
+        SelectedKeys.add(Key)
+        SelectedCoords.append(Coord)
+
+    Out: list[dict[str, int]] = []
+    Seen: set[str] = set()
+
+    def Add(Params: dict[str, int]) -> None:
+        if len(Out) >= MaxCandidates:
+            return
+        try:
+            Clean = validate_params(TestID, Params, BoundsByName=BoundsByName)
+        except ValueError:
+            return
+        Key = candidate_key(TestID, Clean)
+        if Key in Seen:
+            return
+        Seen.add(Key)
+        Out.append(Clean)
+
+    for Seed in Selected:
+        if len(Out) >= MaxCandidates:
+            break
+        Add(dict(Seed))
+        for Name in Names:
+            Lo, Hi = Bounds[Name]
+            Delta = max(1, int(round(float(BufFrac) * float(Hi - Lo))))
+            for Step in (Delta, -Delta):
+                Val = int(min(Hi, max(Lo, int(Seed[Name]) + Step)))
+                if Val == int(Seed[Name]):
+                    continue
+                Neighbor = dict(Seed)
+                Neighbor[Name] = Val
+                Add(Neighbor)
+    return Out
+
+
+def _tpe_candidates(TestID: str, Defaults: dict[str, int], Names: list[str], MaxCandidates: int, Seed: int, BoundsByName: BoundsMap | None = None) -> list[dict[str, int]]:
     try:
         import optuna  # type: ignore
     except Exception as Exc:  # pragma: no cover - optional dependency
@@ -362,16 +519,17 @@ def _tpe_candidates(TestID: str, Defaults: dict[str, int], Names: list[str], Max
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     Sampler = optuna.samplers.TPESampler(seed=int(Seed))
     Study = optuna.create_study(direction="maximize", sampler=Sampler)
-    Bounds = [bounds_for(N, Defaults[N]) for N in Names]
-    Out: list[dict[str, int]] = [validate_params(TestID, Defaults)]
+    Bounds = effective_bounds(TestID, BoundsByName)
+    BoundList = [Bounds[N] for N in Names]
+    Out: list[dict[str, int]] = [validate_params(TestID, Defaults, BoundsByName=BoundsByName)]
     Seen = {candidate_key(TestID, Out[0])}
     while len(Out) < MaxCandidates and len(Study.trials) < MaxCandidates * 8:
         Trial = Study.ask()
         P = {}
-        for Name, (Lo, Hi) in zip(Names, Bounds):
+        for Name, (Lo, Hi) in zip(Names, BoundList):
             P[Name] = Trial.suggest_int(Name, Lo, Hi)
         try:
-            Clean = validate_params(TestID, P)
+            Clean = validate_params(TestID, P, BoundsByName=BoundsByName)
         except ValueError:
             Study.tell(Trial, float("-inf"))
             continue

@@ -93,14 +93,33 @@ def test_eval_records_trials_and_dedup_summary(Arena_, tmp_path):
     assert not list((tmp_path / "sum").glob("*.tmp"))
 
 
-def test_unsupported_builtin_test_is_recorded_as_failed(Arena_, tmp_path):
-    Report = vh.run_harness(Arena_, ["M2_Down_Volume_Dryup"], _cfg(tmp_path, MaxCandidates=2), RunID="r2")
+def test_info_only_test_is_skipped_without_failure(Arena_, tmp_path):
+    Report = vh.run_harness(Arena_, ["O3_Bench_Trend"], _cfg(tmp_path, MaxCandidates=2), RunID="r2")
     Rows = _evidence(tmp_path)
-    assert Rows and all(R["status"] == "failed" for R in Rows)
-    assert all("no builtin signal" in R["detail"] for R in Rows)
-    assert all("reason_code=builtin_unsupported" in R["detail"] for R in Rows)
-    Data = json.loads((tmp_path / "sum" / "M2_Down_Volume_Dryup_topx.json").read_text(encoding="utf-8"))
-    assert all(R["status"] == "failed" for R in Data["rows"])
+    assert Rows and all(R["status"] == "no_signal" for R in Rows)
+    assert all("reason_code=info_only" in R["detail"] for R in Rows)
+    Data = json.loads((tmp_path / "sum" / "O3_Bench_Trend_topx.json").read_text(encoding="utf-8"))
+    assert all(R["status"] == "no_signal" and R["folds_failed"] == 0 for R in Data["rows"])
+    assert all(R["folds_no_signal"] == 1 and R["folds_total"] == 1 for R in Data["rows"])
+    assert "O3_Bench_Trend" in Report["info_excluded"]
+
+
+def test_family_route_smoke_for_cr_ids(Arena_):
+    for TestID in ("T2_Gap_Fade", "T9_Skew_60", "AD11_Zero_Return_Share", "AC9_Liquidity_Change",
+                   "W1_Vol_Percentile", "O1_Market_Adj_Recovery", "AE1_Autocorr_1", "U5_Time_At_Level"):
+        assert TestID in vh.BUILTIN_TESTS
+        P = vh.vs.params_default(TestID)
+        Value = vh.signal_builtin(Arena_, "T4", 80, TestID, P)
+        assert Value == Value or np.isnan(Value)
+
+
+def test_candidate_hash_includes_signal_source_and_version():
+    P = {"n": 20}
+    Builtin = vh.vs.candidate_key("Mom_20", P, Source="builtin", EngineVersion=vh.SIGNAL_ENGINE_VERSION["builtin"])
+    Legacy = vh.vs.candidate_key("Mom_20", P, Source="legacy", EngineVersion=vh.SIGNAL_ENGINE_VERSION["legacy"])
+    DifferentVersion = vh.vs.candidate_key("Mom_20", P, Source="builtin", EngineVersion="other")
+    assert len({Builtin, Legacy, DifferentVersion}) == 3
+    assert Builtin == vh.vs.candidate_key("Mom_20", P, Source="builtin", EngineVersion=vh.SIGNAL_ENGINE_VERSION["builtin"])
 
 
 def test_too_few_events_gives_no_signal(Arena_, tmp_path):
@@ -111,6 +130,8 @@ def test_too_few_events_gives_no_signal(Arena_, tmp_path):
     assert Data["rows"] and all(R["status"] == "no_signal" for R in Data["rows"])
     assert all(R.get("top_x_avg_score") is None for R in Data["rows"])
     assert Data["count_unscored"] == len(Data["rows"])
+    assert all(R["folds_failed"] == 0 for R in Data["rows"])
+    assert any(R["folds_no_signal"] > 0 for R in Data["rows"])
 
 
 def test_plateau_mode_gives_neighbor_agreement(Arena_, tmp_path):
@@ -234,6 +255,135 @@ def test_cli_parse_and_config():
 
 def test_main_missing_db_returns_error(tmp_path):
     assert vh.main(["--db", str(tmp_path / "missing.sqlite"), "--tests", "Mom_20", "--out-dir", str(tmp_path / "o"), "--summary-dir", str(tmp_path / "s")]) == 1
+
+
+def test_window_bounds_cli_and_config_validation(tmp_path):
+    Args = vh.parse_args(["--db", "x.sqlite", "--window-bounds", "n=10:40", "--window-bounds", "base=20:90",
+                          "--beam-top-k", "2", "--beam-buf-frac", "0.2", "--beam-min-sep", "0.1"])
+    Cfg = vh.config_from_args(Args)
+    assert Cfg.bounds_map() == {"n": (10, 40), "base": (20, 90)}
+    assert Cfg.BeamTopK == 2 and Cfg.BeamBufFrac == 0.2 and Cfg.BeamMinSep == 0.1
+    with pytest.raises(SystemExit):
+        vh.parse_args(["--db", "x.sqlite", "--window-bounds", "n=40:10"])
+    with pytest.raises(SystemExit):
+        vh.parse_args(["--db", "x.sqlite", "--window-bounds", "n=abc"])
+    with pytest.raises(SystemExit):
+        vh.parse_args(["--db", "x.sqlite", "--window-bounds", "badformat"])
+    with pytest.raises(ValueError):
+        _cfg(tmp_path, BeamTopK=-1)
+
+
+def test_bounds_override_limits_generated_candidates(Arena_, tmp_path):
+    Cfg = _cfg(tmp_path, MaxCandidates=4, WindowBounds=(("n", (15, 25)),))
+    vh.run_harness(Arena_, ["Mom_20"], Cfg, RunID="b1")
+    Rows = _evidence(tmp_path)
+    assert Rows and all(15 <= R["params"]["n"] <= 25 for R in Rows)
+    assert all(R["bounds_fingerprint"] == vh.vs.bounds_fingerprint({"n": (15, 25)}) for R in Rows)
+    Data = json.loads((tmp_path / "sum" / "Mom_20_topx.json").read_text(encoding="utf-8"))
+    assert Data["bounds_override"] == {"n": [15, 25]}
+    assert Data["bounds_fingerprint"] == Rows[0]["bounds_fingerprint"]
+    with pytest.raises(ValueError):
+        vh.run_harness(Arena_, ["Mom_20"], _cfg(tmp_path, MaxCandidates=2, WindowBounds=(("n", (16, 26)),)), RunID="b2")
+
+
+def test_order_violation_under_bounds_override_raises(Arena_, tmp_path):
+    # bounds allow short >= long but ORDER_RULES still refuse every candidate
+    Cfg = _cfg(tmp_path, MaxCandidates=4, WindowBounds=(("short", (50, 60)), ("long", (50, 60))))
+    with pytest.raises(ValueError):
+        vh.run_harness(Arena_, ["Vol_Ratio"], Cfg, RunID="b3")
+
+
+def test_beam_two_stage_records_cumulative_trials_and_stages(Arena_, tmp_path):
+    Cfg = _cfg(tmp_path, MaxCandidates=6, BeamTopK=2, MinEvents=5)
+    Report = vh.run_harness(Arena_, ["Mom_20"], Cfg, RunID="beam1")
+    assert Report["stage"] == "stage2_beam"
+    assert Report["cumulative_trials"] == Report["n_candidates"]
+    assert Report["cumulative_trials"] <= 6
+    Rows = _evidence(tmp_path)
+    Stages = {R["stage"] for R in Rows}
+    assert "stage1_global" in Stages
+    assert all(S in ("stage1_global", "stage2_beam") for S in Stages)
+    Store = st.V2Store(tmp_path / "out")
+    Run = [R for R in Store.runs() if R["run_id"] == "beam1"][0]
+    assert Run["detail"]["stage"] == "stage2_beam"
+    assert Run["detail"]["cumulative_trials"] == Report["cumulative_trials"]
+    assert Run["detail"]["bounds_override"] == {}
+    Data = json.loads((tmp_path / "sum" / "Mom_20_topx.json").read_text(encoding="utf-8"))
+    assert Data["stage"] == "stage2_beam"
+    assert Data["cumulative_trials"] > 0
+    assert "hit_bound" in Data and "hit_bound_windows" in Data
+
+
+def test_beam_budget_split():
+    assert vh.beam_budget(17) == (11, 6)
+    assert vh.beam_budget(2) == (1, 1)
+    assert vh.beam_budget(1) == (1, 0)
+    assert vh.beam_budget(0) == (0, 0)
+
+
+def test_stage1_ranking_is_deterministic_and_stability_based():
+    RowA = {"candidate_hash": "aaa", "folds_ok": 5, "folds_total": 5, "missing_rate": 0.0,
+            "fold_sign_consistency": 1.0, "worst_lift": 0.1, "peak_score": 0.02, "neighbor_agreement": 1.0,
+            "top_x_avg_score": 0.01}
+    RowB = {"candidate_hash": "bbb", "folds_ok": 5, "folds_total": 5, "missing_rate": 0.0,
+            "fold_sign_consistency": 1.0, "worst_lift": 0.1, "peak_score": 0.02, "neighbor_agreement": 1.0,
+            "top_x_avg_score": 0.09}
+    RowC = {"candidate_hash": "ccc", "folds_ok": 1, "folds_total": 5, "missing_rate": 0.8,
+            "fold_sign_consistency": 0.0, "worst_lift": -0.5, "peak_score": 0.5, "neighbor_agreement": 0.0,
+            "top_x_avg_score": 0.5}
+    Ranked = vh.rank_stage1_rows([RowC, RowA, RowB])
+    # equal stability and peak -> candidate_hash breaks the tie; peak alone does not win
+    assert [R["candidate_hash"] for R in Ranked[:2]] == ["aaa", "bbb"]
+    assert Ranked[-1]["candidate_hash"] == "ccc"
+    assert [R["candidate_hash"] for R in vh.rank_stage1_rows([RowB, RowC, RowA])] == ["aaa", "bbb", "ccc"]
+    assert vh.stability_score(RowA) > vh.stability_score(RowC)
+
+
+def test_beam_flags_hit_bound_on_edge_winner(Arena_, tmp_path):
+    Cfg = _cfg(tmp_path, MaxCandidates=4, BeamTopK=1, WindowBounds=(("n", (20, 20)),))
+    Report = vh.run_harness(Arena_, ["Mom_20"], Cfg, RunID="edge1")
+    assert Report["hit_bound_by_test"]["Mom_20"]["hit_bound"] is True
+    assert Report["hit_bound_by_test"]["Mom_20"]["hit_bound_windows"] == ["n"]
+    Data = json.loads((tmp_path / "sum" / "Mom_20_topx.json").read_text(encoding="utf-8"))
+    assert Data["hit_bound"] is True and Data["hit_bound_windows"] == ["n"]
+    assert all(R["params"] == {"n": 20} for R in Data["rows"])
+    assert _evidence(tmp_path)
+
+
+def test_beam_falls_back_when_stage1_has_no_scored_candidate(Arena_, tmp_path):
+    # MinEvents huge -> every candidate is no_signal; fallback must not crash
+    Cfg = _cfg(tmp_path, MaxCandidates=4, BeamTopK=2, MinEvents=100000)
+    Report = vh.run_harness(Arena_, ["Mom_20"], Cfg, RunID="fb1")
+    Rows = _evidence(tmp_path)
+    assert Rows and all(R["status"] == "no_signal" for R in Rows)
+    assert {"n": 20} in [R["params"] for R in Rows]
+    assert Report["cumulative_trials"] <= 4
+    assert (tmp_path / "sum" / "Mom_20_topx.json").is_file()
+
+
+def test_beam_is_deterministic_across_dirs(Arena_, tmp_path):
+    CfgA = _cfg(tmp_path / "a", MaxCandidates=6, BeamTopK=2)
+    CfgB = _cfg(tmp_path / "b", MaxCandidates=6, BeamTopK=2)
+    vh.run_harness(Arena_, ["Mom_20"], CfgA, RunID="d1")
+    vh.run_harness(Arena_, ["Mom_20"], CfgB, RunID="d1")
+    RowsA = _evidence(tmp_path / "a")
+    RowsB = _evidence(tmp_path / "b")
+    KeyA = [(R["candidate_hash"], R["stage"], R["fold"]) for R in RowsA]
+    KeyB = [(R["candidate_hash"], R["stage"], R["fold"]) for R in RowsB]
+    assert KeyA == KeyB
+
+
+def test_resume_done_keys_are_scoped_by_bounds_stage_and_mode(tmp_path):
+    Store = st.V2Store(tmp_path / "o")
+    for Mode, Fp, Stage, H in (("eval", "", "stage1_global", "h1"), ("eval", "fp1", "stage1_global", "h2"),
+                               ("eval", "", "stage2_beam", "h3"), ("plateau", "", "stage1_global", "h4")):
+        Store.record(st.trial_record("r", Mode, "Mom_20", H, {"n": 20}, Status="ok", TopXAvgScore=0.1,
+                                     Stage=Stage, BoundsFingerprint=Fp))
+    assert Store.resume_done_keys("Mom_20", "", "stage1_global", "eval") == {"h1"}
+    assert Store.resume_done_keys("Mom_20", "fp1", "stage1_global", "eval") == {"h2"}
+    assert Store.resume_done_keys("Mom_20", "", "stage2_beam", "eval") == {"h3"}
+    assert Store.resume_done_keys("Mom_20", "", "stage1_global", "plateau") == {"h4"}
+    assert Store.resume_done_keys("Mom_20", "other", "stage1_global", "eval") == set()
 
 
 def test_main_runs_on_synthetic_db(tmp_path, Arena_):
